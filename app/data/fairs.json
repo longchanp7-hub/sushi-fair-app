@@ -1648,26 +1648,6 @@
       "endDate": "2026-12-16",
       "items": [
         {
-          "name": "寒ぶり",
-          "price": 110,
-          "priceType": "from",
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-16",
-          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
-          "saleStatus": "active",
-          "scrapeStatus": "ok"
-        },
-        {
-          "name": "まずは各",
-          "price": 110,
-          "priceType": "listed",
-          "startDate": "2026-11-26",
-          "endDate": "2026-12-16",
-          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
-          "saleStatus": "active",
-          "scrapeStatus": "ok"
-        },
-        {
           "name": "国産 活〆寒ぶり",
           "price": 176,
           "priceType": "from",
@@ -1678,7 +1658,7 @@
           "scrapeStatus": "ok"
         },
         {
-          "name": "~高知県産柚子とポン酢ジュレ~",
+          "name": "国産 活〆寒ぶり ～高知県産柚子とポン酢ジュレ～",
           "price": 110,
           "priceType": "listed",
           "startDate": "2026-11-26",
@@ -1698,7 +1678,7 @@
           "scrapeStatus": "ok"
         },
         {
-          "name": "焦がし醤油炙り",
+          "name": "国産 活〆寒ぶり 焦がし醤油炙り",
           "price": 209,
           "priceType": "from",
           "startDate": "2026-11-26",
@@ -1738,7 +1718,7 @@
           "scrapeStatus": "ok"
         },
         {
-          "name": "~漬け・はらみ・ぶつ盛り~",
+          "name": "国産 活〆寒ぶり味わい小丼 ～漬け・はらみ・ぶつ盛り～",
           "price": 869,
           "priceType": "listed",
           "startDate": "2026-11-26",
@@ -1748,7 +1728,7 @@
           "scrapeStatus": "ok"
         },
         {
-          "name": "~漬け・はらみ・ぶつ盛り~",
+          "name": "国産 活〆寒ぶり味わい小丼セット ～漬け・はらみ・ぶつ盛り～",
           "price": 1289,
           "priceType": "listed",
           "startDate": "2026-11-26",
@@ -1785,7 +1765,7 @@
       "group": "national",
       "representativeImageUrl": null,
       "representativeImageSource": "unavailable_for_current_fair",
-      "representativeImageProduct": "寒ぶり",
+      "representativeImageProduct": "国産 活〆寒ぶり",
       "representativeImagePage": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
       "qualityState": "verified",
       "qualityCheckedAt": "2026-11-28T03:20:45.865Z",
@@ -2556,26 +2536,6 @@
           "scopeNote": "対象店舗・店内／持ち帰り・数量限定などの条件は公式告知で確認してください。",
           "items": [
             {
-              "name": "寒ぶり",
-              "price": 110,
-              "priceType": "from",
-              "startDate": "2026-11-26",
-              "endDate": "2026-12-16",
-              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
-              "saleStatus": "active",
-              "scrapeStatus": "ok"
-            },
-            {
-              "name": "まずは各",
-              "price": 110,
-              "priceType": "listed",
-              "startDate": "2026-11-26",
-              "endDate": "2026-12-16",
-              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
-              "saleStatus": "active",
-              "scrapeStatus": "ok"
-            },
-            {
               "name": "国産 活〆寒ぶり",
               "price": 176,
               "priceType": "from",
@@ -2586,7 +2546,7 @@
               "scrapeStatus": "ok"
             },
             {
-              "name": "~高知県産柚子とポン酢ジュレ~",
+              "name": "国産 活〆寒ぶり ～高知県産柚子とポン酢ジュレ～",
               "price": 110,
               "priceType": "listed",
               "startDate": "2026-11-26",
@@ -2606,7 +2566,7 @@
               "scrapeStatus": "ok"
             },
             {
-              "name": "焦がし醤油炙り",
+              "name": "国産 活〆寒ぶり 焦がし醤油炙り",
               "price": 209,
               "priceType": "from",
               "startDate": "2026-11-26",
@@ -2646,7 +2606,7 @@
               "scrapeStatus": "ok"
             },
             {
-              "name": "~漬け・はらみ・ぶつ盛り~",
+              "name": "国産 活〆寒ぶり味わい小丼 ～漬け・はらみ・ぶつ盛り～",
               "price": 869,
               "priceType": "listed",
               "startDate": "2026-11-26",
@@ -2656,7 +2616,7 @@
               "scrapeStatus": "ok"
             },
             {
-              "name": "~漬け・はらみ・ぶつ盛り~",
+              "name": "国産 活〆寒ぶり味わい小丼セット ～漬け・はらみ・ぶつ盛り～",
               "price": 1289,
               "priceType": "listed",
               "startDate": "2026-11-26",

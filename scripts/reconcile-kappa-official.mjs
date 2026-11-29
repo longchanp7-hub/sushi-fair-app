@@ -31,11 +31,38 @@ const clean=(v)=>String(v||'').replace(/\s+/g,' ').trim();
 const todayJst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const source=(entry,url)=>entry?.sourceUrl===url&&entry.itemStatus==='parsed'&&!entry.retainedFromPrevious&&entry.items?.length>0;
 
+export function repairKanburi(row) {
+  const sourceUrl='https://prtimes.jp/main/html/rd/p/000001262.000018731.html';
+  if(row?.sourceUrl!==sourceUrl||row.startDate!=='2026-11-26'||row.endDate!=='2026-12-16'||!Array.isArray(row.items)||row.retainedFromPrevious)return false;
+  // Reviewed against the manufacturer's item-detail section, not the introductory prose.
+  // Apply only to the exact known malformed extraction; never overwrite changed source data.
+  const expected=[
+    ['寒ぶり',110,'from'],['まずは各',110,'listed'],['国産 活〆寒ぶり',176,'from'],
+    ['~高知県産柚子とポン酢ジュレ~',110,'listed'],['国産 活〆寒ぶり 島寿司風',110,'listed'],
+    ['焦がし醤油炙り',209,'from'],['国産 活〆寒ぶり 白鉄火巻',253,'listed'],
+    ['国産 活〆寒ぶりはらみの漁師風',209,'listed'],['贅沢“大切り”三昧',407,'from'],
+    ['~漬け・はらみ・ぶつ盛り~',869,'listed'],['~漬け・はらみ・ぶつ盛り~',1289,'listed'],['冬の旨ネタ5貫プレート',759,'listed']
+  ];
+  const fingerprint=row.items.map(i=>[i.name,i.price,i.priceType]);
+  if(JSON.stringify(fingerprint)!==JSON.stringify(expected)||!row.items.every(i=>i.sourceUrl===sourceUrl&&i.startDate===row.startDate&&i.endDate===row.endDate))return false;
+  const titles={
+    3:'国産 活〆寒ぶり ～高知県産柚子とポン酢ジュレ～',
+    5:'国産 活〆寒ぶり 焦がし醤油炙り',
+    9:'国産 活〆寒ぶり味わい小丼 ～漬け・はらみ・ぶつ盛り～',
+    10:'国産 活〆寒ぶり味わい小丼セット ～漬け・はらみ・ぶつ盛り～'
+  };
+  row.items=row.items.slice(2).map((item,i)=>({...item,name:titles[i+2]||item.name}));
+  if(row.representativeImageProduct==='寒ぶり')row.representativeImageProduct=row.items[0].name;
+  return true;
+}
+
 // Only the dated, identified official release may replace the national top-level fair.
 // The official announcement inventory itself is maintained independently upstream.
 export function reconcileKappaOfficial(data,today=todayJst()){
   const chain=(data.chains||[]).find(c=>c.chain==='kappasushi');
   if(!chain||chain.campaignCoverage?.state!=='complete'||!Array.isArray(chain.campaignCatalog))return {promoted:false,nagano:false,reason:'campaign_inventory_not_complete'};
+  for(const row of chain.campaignCatalog)repairKanburi(row);
+  repairKanburi(chain);
   let promoted=false,nagano=false;
   const uni=chain.campaignCatalog.find(c=>source(c,UNI_URL));
   if(uni&&uni.startDate===TARGET_FIRST&&uni.endDate===TARGET_LAST
@@ -161,6 +188,12 @@ function selfTest(){
   assert.equal(reconcileKappaOfficial(tomorrow,'2026-11-26').promoted,true);
   assert.equal(tomorrow.chains[0].fairName,'かっぱの国産 活〆寒ぶり祭り');
   assert.equal(tomorrow.chains[0].items.length,12);
+  const broken={sourceUrl:'https://prtimes.jp/main/html/rd/p/000001262.000018731.html',startDate:'2026-11-26',endDate:'2026-12-16',items:[["寒ぶり",110,"from"],["まずは各",110,"listed"],["国産 活〆寒ぶり",176,"from"],["~高知県産柚子とポン酢ジュレ~",110,"listed"],["国産 活〆寒ぶり 島寿司風",110,"listed"],["焦がし醤油炙り",209,"from"],["国産 活〆寒ぶり 白鉄火巻",253,"listed"],["国産 活〆寒ぶりはらみの漁師風",209,"listed"],["贅沢“大切り”三昧",407,"from"],["~漬け・はらみ・ぶつ盛り~",869,"listed"],["~漬け・はらみ・ぶつ盛り~",1289,"listed"],["冬の旨ネタ5貫プレート",759,"listed"]].map(([name,price,priceType])=>({name,price,priceType,sourceUrl:'https://prtimes.jp/main/html/rd/p/000001262.000018731.html',startDate:'2026-11-26',endDate:'2026-12-16'}))};
+  const drift=structuredClone(broken);drift.items[2].price=177;
+  assert.equal(repairKanburi(drift),false,'Never override changed prices');
+  assert.equal(repairKanburi(broken),true);
+  assert.deepEqual(broken.items.map(i=>[i.name,i.price,i.priceType]),[["国産 活〆寒ぶり",176,"from"],["国産 活〆寒ぶり ～高知県産柚子とポン酢ジュレ～",110,"listed"],["国産 活〆寒ぶり 島寿司風",110,"listed"],["国産 活〆寒ぶり 焦がし醤油炙り",209,"from"],["国産 活〆寒ぶり 白鉄火巻",253,"listed"],["国産 活〆寒ぶりはらみの漁師風",209,"listed"],["贅沢“大切り”三昧",407,"from"],["国産 活〆寒ぶり味わい小丼 ～漬け・はらみ・ぶつ盛り～",869,"listed"],["国産 活〆寒ぶり味わい小丼セット ～漬け・はらみ・ぶつ盛り～",1289,"listed"],["冬の旨ネタ5貫プレート",759,"listed"]]);
+  assert.equal(repairKanburi(broken),false,'Repair is idempotent');
   console.log('Kappa official current fair and Nagano phase separation self-tests passed.');
 }
 
