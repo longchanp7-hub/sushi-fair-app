@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-29T02:11:17.120Z",
+  "updatedAt": "2026-11-30T02:44:48.653Z",
   "timezone": "Asia/Tokyo",
   "locationModel": {
     "mode": "manual_prefecture_city",
@@ -12,61 +12,9 @@
       "chain": "sushiro",
       "storeName": "選択地域",
       "fairName": "バター醤油×旨ネタ！ バター醤油すし",
-      "startDate": "2026-11-11",
+      "startDate": "2026-11-20",
       "endDate": "2026-12-06",
       "items": [
-        {
-          "name": "ジャンボとろサーモン",
-          "price": 110,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_207.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "びん長ねぎとろ包み",
-          "price": 120,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4040.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "ジャンボとろサーモン チーズマヨ炙り",
-          "price": 180,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4036.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "プチプチ！ジャンボとろサーモン",
-          "price": 180,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4037.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
         {
           "name": "生キングサーモン",
           "price": 180,
@@ -76,59 +24,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261126_4050.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "とろあじと炙りニシン盛り合わせ",
-          "price": 200,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4035.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "濃厚うに包み",
-          "price": 200,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_240.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "生本ずわい蟹",
-          "price": 220,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260805_000306.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "炙り本ずわい蟹",
-          "price": 240,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4034.png",
-          "lastSeenAt": "2026-11-29",
+          "lastSeenAt": "2026-11-30",
           "missingSince": null,
           "graceUntil": null
         },
@@ -141,227 +37,9 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261126_4051.png",
-          "lastSeenAt": "2026-11-29",
+          "lastSeenAt": "2026-11-30",
           "missingSince": null,
           "graceUntil": null
-        },
-        {
-          "name": "かに身の天ぷらにぎり",
-          "price": 280,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_2248.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "牡蠣フライにぎり タルタルのせ",
-          "price": 280,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_3415.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "濃厚うにまぜそば",
-          "price": 480,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_3141.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "ディップ IN ポテト 明太子チーズソース",
-          "price": 230,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5019.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "ディップ IN ポテト バジルチーズソース",
-          "price": 230,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5018.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "かにクリーミーコロッケ",
-          "price": 220,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_3008.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "きのこあんかけうどん 明太子のせ",
-          "price": 360,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5024.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "まぜまぜ！おさつッペ",
-          "price": 270,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5023.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "彩りいなり(まぐろユッケ・サーモンバジル)",
-          "price": 180,
-          "startDate": "2026-10-28",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261028_4024.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "ぷるもち栗わらびと栗ソースのアイス",
-          "price": 280,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5022.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "とろサーモンマヨ巻",
-          "price": 180,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4039.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "煮あなご 江戸前煮詰めがけ",
-          "price": 360,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_2624.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "漬けうにとローストビーフあらぎりわさび",
-          "price": 360,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4030.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "貝づくし5種盛り",
-          "price": 720,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_2585.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "香り豊かな紅茶とミルクのパフェ",
-          "price": 360,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_5021.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
-        },
-        {
-          "name": "炙り豚とろ",
-          "price": 200,
-          "startDate": "2026-11-11",
-          "endDate": "2026-11-29",
-          "saleStatus": "active",
-          "scrapeStatus": "not_listed_reference_store",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_4038.png",
-          "lastSeenAt": "2026-11-29",
-          "missingSince": null,
-          "graceUntil": null,
-          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
         },
         {
           "name": "炙りまるごと帆立バター醤油",
@@ -396,7 +74,7 @@
       ],
       "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
       "storeUrl": "https://www.akindo-sushiro.co.jp/shop/detail.php?id=142",
-      "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_207.png",
+      "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261126_4050.png",
       "status": "ok",
       "message": null,
       "referenceStoreName": "豊橋新栄店",
@@ -425,7 +103,7 @@
           "itemStatus": "unavailable",
           "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
           "scopeNote": "スシロー公式「おすすめ」掲載中のコラボ告知です。商品・価格は画像掲載のため一覧未取得として主フェアと分離表示します。",
-          "lastConfirmedAt": "2026-11-29T02:11:09.856Z"
+          "lastConfirmedAt": "2026-11-30T02:44:31.528Z"
         },
         {
           "id": "sushiro-4534",
@@ -466,7 +144,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
           "scopeNote": "スシロー公式「おすすめ」掲載中の商品です。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-11-29T02:11:09.905Z"
+          "lastConfirmedAt": "2026-11-30T02:44:32.226Z"
         }
       ],
       "officialCampaignTitle": "バター醤油×旨ネタ！ バター醤油すし",
@@ -477,529 +155,585 @@
         "炙りえびバター醤油",
         "炙りまるごと帆立バター醤油"
       ],
-      "campaignDiscoveryAt": "2026-11-29T02:11:09.959Z",
+      "campaignDiscoveryAt": "2026-11-30T02:44:32.660Z",
       "group": "national",
-      "representativeImageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_207.png",
+      "representativeImageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261126_4050.png",
       "representativeImageSource": "official_food_or_fair_image",
-      "representativeImageProduct": "ジャンボとろサーモン",
+      "representativeImageProduct": "生キングサーモン",
       "representativeImagePage": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.186Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.727Z"
     },
     {
       "chain": "hamazushi",
       "storeName": "選択地域",
-      "fairName": "＃はま寿司の旨ねた冬祭り",
-      "startDate": "2026-11-17",
+      "fairName": "はま寿司のうにと旨ねた秋祭り",
+      "startDate": "2026-09-25",
       "endDate": null,
       "items": [
         {
-          "name": "あぶらがれい",
+          "name": "うにつつみ",
           "price": 110,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
-          "name": "国産 まいたけの天ぷら握り",
+          "name": "大切りまぐろはらみ",
           "price": 110,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
-          "name": "炙りあぶらがれいゆず塩",
+          "name": "炙り大切りまぐろはらみゆず塩",
           "price": 110,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
-          "name": "広島県産牡蠣のカキフライつつみ",
-          "price": 110,
-          "startDate": "2026-11-17",
+          "name": "えび 大分県産かぼすおろし",
+          "price": 176,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "広島県産牡蠣のカキフライつつみ（タルタルソース）",
-          "price": 110,
-          "startDate": "2026-11-17",
+          "name": "アカイカ 大分県産かぼすおろし",
+          "price": 176,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "広島県産牡蠣のカキフライつつみ（お好みソース）",
-          "price": 110,
-          "startDate": "2026-11-17",
+          "name": "合鴨 大分県産かぼすおろし",
+          "price": 176,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "炙り北海道噴火湾産大粒ほたて焦がし醤油",
+          "name": "生ハム 大分県産かぼすおろし",
           "price": 176,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-        },
-        {
-          "name": "炙り北海道産さんま塩レモン",
-          "price": 176,
-          "startDate": "2026-11-17",
-          "endDate": null,
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-        },
-        {
-          "name": "えび天握りシャキシャキ葱チリソース",
-          "price": 176,
-          "startDate": "2026-11-17",
-          "endDate": null,
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "いか天握りシャキシャキ葱チリソース",
+          "name": "旨だしたまご 大分県産かぼすおろし",
           "price": 176,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
           "name": "厳選まぐろ中とろ",
           "price": 176,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
           "name": "炙り厳選まぐろ中とろゆず塩",
           "price": 176,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
           "name": "特製漬け中とろ",
           "price": 176,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
-          "name": "大えびフライ握り（タルタルソース）",
-          "price": 319,
-          "startDate": "2026-11-17",
+          "name": "活〆まだい 大分県産かぼすおろし",
+          "price": 231,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "大えびフライ握り（お好みソース）",
-          "price": 319,
-          "startDate": "2026-11-17",
+          "name": "活〆はまち 大分県産かぼすおろし",
+          "price": 231,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
+        },
+        {
+          "name": "なすの揚げびたし握りおろし盛り",
+          "price": 231,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
+          "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
+        },
+        {
+          "name": "炙り地中海産大切り本鮪中とろゆず塩",
+          "price": 319,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+        },
+        {
+          "name": "時鮭",
+          "price": 319,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
           "name": "重ね厳選まぐろ中とろ",
           "price": 319,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
           "name": "炙り重ね厳選まぐろ中とろゆず塩",
           "price": 319,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
         },
         {
-          "name": "焼豚増量 濃厚北海道味噌ラーメン",
+          "name": "一本穴子",
+          "price": 528,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+        },
+        {
+          "name": "焼豚増量 横浜家系ラーメン",
           "price": 506,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "北海道味噌バターコーンラーメン",
+          "name": "辛旨とんこつ醤油ラーメン",
           "price": 506,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "特製辛味噌担々麺",
-          "price": 506,
-          "startDate": "2026-11-17",
+          "name": "長崎県産あじのアジフライ（お好みソース）",
+          "price": 242,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+        },
+        {
+          "name": "長崎県産あじのアジフライ",
+          "price": 242,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+        },
+        {
+          "name": "追加トッピング 大根おろし＆かぼす",
+          "price": 132,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "五目中華茶碗蒸し",
-          "price": 319,
-          "startDate": "2026-11-17",
+          "name": "ブルーベリーチーズケーキ風パルフェ",
+          "price": 473,
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
-          "name": "広島県産牡蠣のカキフライ3個（タルタルソース）",
-          "price": 429,
-          "startDate": "2026-11-17",
-          "endDate": null,
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-        },
-        {
-          "name": "広島県産牡蠣のカキフライ3個（お好みソース）",
-          "price": 429,
-          "startDate": "2026-11-17",
-          "endDate": null,
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-        },
-        {
-          "name": "おつまみチーズ餃子",
+          "name": "和栗モンブラン",
           "price": 297,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+        },
+        {
+          "name": "冷凍ぶどう",
+          "price": 176,
+          "startDate": "2026-09-25",
+          "endDate": null,
+          "saleStatus": "active",
+          "scrapeStatus": "ok",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         },
         {
           "name": "純米酒 晴雲",
           "price": 924,
-          "startDate": "2026-11-17",
+          "startDate": "2026-09-25",
           "endDate": null,
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
           "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
         }
       ],
       "sourceUrl": "https://www.hama-sushi.co.jp/menu/",
       "storeUrl": "https://maps.hama-sushi.co.jp/jp/detail/4208.html",
-      "imageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_261116.jpg",
+      "imageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_260924.jpg",
       "status": "ok",
       "message": null,
-      "officialCampaignTitle": "＃はま寿司の旨ねた冬祭り",
-      "officialCampaignUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+      "officialCampaignTitle": "はま寿司のうにと旨ねた秋祭り",
+      "officialCampaignUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
       "fairNameSource": "official_topic_page",
       "campaignPhase": "active",
-      "representativeImageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_261116.jpg",
+      "representativeImageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_260924.jpg",
       "representativeImageSource": "official_food_or_fair_image",
       "representativeImageProduct": "厳選まぐろ中とろ",
-      "representativeImagePage": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+      "representativeImagePage": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
       "campaigns": [
         {
-          "id": "hamazushi-1116000877",
-          "fairName": "＃はま寿司の旨ねた冬祭り",
-          "officialCampaignTitle": "＃はま寿司の旨ねた冬祭り",
-          "officialCampaignUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
-          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
-          "startDate": "2026-11-17",
+          "id": "hamazushi-0924000859",
+          "fairName": "はま寿司のうにと旨ねた秋祭り",
+          "officialCampaignTitle": "はま寿司のうにと旨ねた秋祭り",
+          "officialCampaignUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
+          "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
+          "startDate": "2026-09-25",
           "endDate": null,
           "campaignPhase": "active",
           "category": "fair",
           "items": [
             {
-              "name": "あぶらがれい",
+              "name": "うにつつみ",
               "price": 110,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
-              "name": "国産 まいたけの天ぷら握り",
+              "name": "大切りまぐろはらみ",
               "price": 110,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
-              "name": "炙りあぶらがれいゆず塩",
+              "name": "炙り大切りまぐろはらみゆず塩",
               "price": 110,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
-              "name": "広島県産牡蠣のカキフライつつみ",
-              "price": 110,
-              "startDate": "2026-11-17",
+              "name": "えび 大分県産かぼすおろし",
+              "price": 176,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "広島県産牡蠣のカキフライつつみ（タルタルソース）",
-              "price": 110,
-              "startDate": "2026-11-17",
+              "name": "アカイカ 大分県産かぼすおろし",
+              "price": 176,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "広島県産牡蠣のカキフライつつみ（お好みソース）",
-              "price": 110,
-              "startDate": "2026-11-17",
+              "name": "合鴨 大分県産かぼすおろし",
+              "price": 176,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "炙り北海道噴火湾産大粒ほたて焦がし醤油",
+              "name": "生ハム 大分県産かぼすおろし",
               "price": 176,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-            },
-            {
-              "name": "炙り北海道産さんま塩レモン",
-              "price": 176,
-              "startDate": "2026-11-17",
-              "endDate": null,
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-            },
-            {
-              "name": "えび天握りシャキシャキ葱チリソース",
-              "price": 176,
-              "startDate": "2026-11-17",
-              "endDate": null,
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "いか天握りシャキシャキ葱チリソース",
+              "name": "旨だしたまご 大分県産かぼすおろし",
               "price": 176,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
               "name": "厳選まぐろ中とろ",
               "price": 176,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
               "name": "炙り厳選まぐろ中とろゆず塩",
               "price": 176,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
               "name": "特製漬け中とろ",
               "price": 176,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
-              "name": "大えびフライ握り（タルタルソース）",
-              "price": 319,
-              "startDate": "2026-11-17",
+              "name": "活〆まだい 大分県産かぼすおろし",
+              "price": 231,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "大えびフライ握り（お好みソース）",
-              "price": 319,
-              "startDate": "2026-11-17",
+              "name": "活〆はまち 大分県産かぼすおろし",
+              "price": 231,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
+            },
+            {
+              "name": "なすの揚げびたし握りおろし盛り",
+              "price": 231,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
+              "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
+            },
+            {
+              "name": "炙り地中海産大切り本鮪中とろゆず塩",
+              "price": 319,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+            },
+            {
+              "name": "時鮭",
+              "price": 319,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
               "name": "重ね厳選まぐろ中とろ",
               "price": 319,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
               "name": "炙り重ね厳選まぐろ中とろゆず塩",
               "price": 319,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
             },
             {
-              "name": "焼豚増量 濃厚北海道味噌ラーメン",
+              "name": "一本穴子",
+              "price": 528,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+            },
+            {
+              "name": "焼豚増量 横浜家系ラーメン",
               "price": 506,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "北海道味噌バターコーンラーメン",
+              "name": "辛旨とんこつ醤油ラーメン",
               "price": 506,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "特製辛味噌担々麺",
-              "price": 506,
-              "startDate": "2026-11-17",
+              "name": "長崎県産あじのアジフライ（お好みソース）",
+              "price": 242,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+            },
+            {
+              "name": "長崎県産あじのアジフライ",
+              "price": 242,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+            },
+            {
+              "name": "追加トッピング 大根おろし＆かぼす",
+              "price": 132,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "五目中華茶碗蒸し",
-              "price": 319,
-              "startDate": "2026-11-17",
+              "name": "ブルーベリーチーズケーキ風パルフェ",
+              "price": 473,
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
-              "name": "広島県産牡蠣のカキフライ3個（タルタルソース）",
-              "price": 429,
-              "startDate": "2026-11-17",
-              "endDate": null,
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-            },
-            {
-              "name": "広島県産牡蠣のカキフライ3個（お好みソース）",
-              "price": 429,
-              "startDate": "2026-11-17",
-              "endDate": null,
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html"
-            },
-            {
-              "name": "おつまみチーズ餃子",
+              "name": "和栗モンブラン",
               "price": 297,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html"
+            },
+            {
+              "name": "冷凍ぶどう",
+              "price": 176,
+              "startDate": "2026-09-25",
+              "endDate": null,
+              "saleStatus": "active",
+              "scrapeStatus": "ok",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             },
             {
               "name": "純米酒 晴雲",
               "price": 924,
-              "startDate": "2026-11-17",
+              "startDate": "2026-09-25",
               "endDate": null,
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/1116000877.html",
+              "sourceUrl": "https://www.hama-sushi.co.jp/topics/2026/0924000859.html",
               "availabilityNote": "お持ち帰り不可。店舗・数量などの販売条件は公式告知を確認してください。"
             }
           ],
           "itemStatus": "parsed",
           "imageUrl": "https://www.hama-sushi.co.jp/assets/common/img/og_images_hs.png",
           "scopeNote": "はま寿司公式トピックス掲載のフェアです。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-11-29T02:11:06.180Z"
+          "lastConfirmedAt": "2026-11-30T02:44:24.162Z"
         }
       ],
       "dataScope": "national_official_topic",
@@ -1014,7 +748,7 @@
       },
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.186Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.727Z"
     },
     {
       "chain": "kurasushi",
@@ -1626,7 +1360,7 @@
           "itemStatus": "parsed",
           "scopeNote": "くら寿司公式プレスリリース掲載の期間限定フェアです。店舗により価格・取扱いが異なる場合があります。",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-11-29T02:11:10.339Z"
+          "lastConfirmedAt": "2026-11-30T02:44:38.276Z"
         }
       ],
       "officialReleaseUrl": "https://www.kurasushi.co.jp/author/009089.html",
@@ -1638,7 +1372,7 @@
       "campaignPhase": "active",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.187Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.728Z"
     },
     {
       "chain": "kappasushi",
@@ -1768,7 +1502,7 @@
       "representativeImageProduct": "国産 活〆寒ぶり",
       "representativeImagePage": "https://prtimes.jp/main/html/rd/p/000001262.000018731.html",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.190Z",
+      "qualityCheckedAt": "2026-11-30T02:44:48.731Z",
       "campaignCatalog": [
         {
           "id": "kappasushi-2dbb97647c5380990067",
@@ -1783,7 +1517,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.604Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.709Z"
         },
         {
           "id": "kappasushi-3e33a8e3fafc0251c6c4",
@@ -1798,7 +1532,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.634Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.063Z"
         },
         {
           "id": "kappasushi-43cdfcb3a167b86e6f1b",
@@ -1813,7 +1547,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.572Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.275Z"
         },
         {
           "id": "kappasushi-5e6eaad542793c43e07f",
@@ -1828,7 +1562,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.609Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.393Z"
         },
         {
           "id": "kappasushi-677df4c568f21f8cc778",
@@ -1843,7 +1577,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.538Z"
+          "lastConfirmedAt": "2026-11-30T02:44:50.494Z"
         },
         {
           "id": "kappasushi-7d464d684500c2aaf497",
@@ -1858,7 +1592,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.592Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.542Z"
         },
         {
           "id": "kappasushi-7e367fdb0f8907d38fe9",
@@ -1873,7 +1607,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.583Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.296Z"
         },
         {
           "id": "kappasushi-832a948ec53486227ad9",
@@ -1888,7 +1622,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.569Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.225Z"
         },
         {
           "id": "kappasushi-89f7abf772b600724371",
@@ -1903,7 +1637,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.585Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.763Z"
         },
         {
           "id": "kappasushi-a3849a1ade316eb2cc49",
@@ -1918,7 +1652,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.589Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.154Z"
         },
         {
           "id": "kappasushi-be35672cc952a1c93368",
@@ -1933,7 +1667,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.615Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.146Z"
         },
         {
           "id": "kappasushi-e8227f0a18372f708997",
@@ -1948,7 +1682,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:18.544Z"
+          "lastConfirmedAt": "2026-11-30T02:44:50.568Z"
         },
         {
           "id": "kappasushi-ce029b045a48e17acbcb",
@@ -1963,7 +1697,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.595Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.102Z"
         },
         {
           "id": "kappasushi-301e4c80c6a2df7d34b6",
@@ -2049,7 +1783,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:20.224Z"
+          "lastConfirmedAt": "2026-11-30T02:44:55.219Z"
         },
         {
           "id": "kappasushi-8f4e400346253bfe6ce1",
@@ -2064,7 +1798,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.575Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.137Z"
         },
         {
           "id": "kappasushi-7d1290241f5a9336e7c4",
@@ -2079,7 +1813,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.895Z"
+          "lastConfirmedAt": "2026-11-30T02:44:54.305Z"
         },
         {
           "id": "kappasushi-8282a1a883a35d32a56d",
@@ -2094,37 +1828,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.780Z"
-        },
-        {
-          "id": "kappasushi-23f478f0fd1c73c1d949",
-          "fairName": "11月ワクワクレシート応募キャンペーン",
-          "sourceUrl": "https://www.kappasushi.jp/cp/202611/wakuwaku-campaign",
-          "indexUrl": "https://www.kappasushi.jp/campaign_list/",
-          "startDate": "2026-11-04",
-          "endDate": "2026-11-29",
-          "campaignPhase": "active",
-          "category": "other",
-          "scopeNote": "対象店舗・店内／持ち帰り・数量限定などの条件は公式告知で確認してください。",
-          "items": [],
-          "itemStatus": "unavailable",
-          "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.577Z"
-        },
-        {
-          "id": "kappasushi-903fa94d6985c6e6733c",
-          "fairName": "抽選で2名様に10万円分の旅行券が当たる! かっぱ寿司「11月ワクワクレシート応募キャンペーン」開催 税込5,000円以上のレシートで応募",
-          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001245.000018731.html",
-          "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
-          "startDate": "2026-11-04",
-          "endDate": "2026-11-29",
-          "campaignPhase": "active",
-          "category": "other",
-          "scopeNote": "対象店舗・店内／持ち帰り・数量限定などの条件は公式告知で確認してください。",
-          "items": [],
-          "itemStatus": "unavailable",
-          "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.666Z"
+          "lastConfirmedAt": "2026-11-30T02:44:54.550Z"
         },
         {
           "id": "kappasushi-0b5bed09c0ba0608e11a",
@@ -2180,7 +1884,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.683Z"
+          "lastConfirmedAt": "2026-11-30T02:44:54.184Z"
         },
         {
           "id": "kappasushi-cc288f633d95b5dc8a75",
@@ -2195,7 +1899,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.548Z"
+          "lastConfirmedAt": "2026-11-30T02:44:50.046Z"
         },
         {
           "id": "kappasushi-0085f81029d0da4def0b",
@@ -2261,7 +1965,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.467Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.672Z"
         },
         {
           "id": "kappasushi-0183844cd719be43ed14",
@@ -2317,7 +2021,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.407Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.586Z"
         },
         {
           "id": "kappasushi-04e2e17e02bdddd5ee42",
@@ -2343,7 +2047,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.714Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.861Z"
         },
         {
           "id": "kappasushi-3de3448ec76918ebd95f",
@@ -2389,7 +2093,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.964Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.891Z"
         },
         {
           "id": "kappasushi-5045a0f0f97004a1c1aa",
@@ -2404,7 +2108,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.560Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.173Z"
         },
         {
           "id": "kappasushi-77018afcb548c38a5e05",
@@ -2460,7 +2164,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.655Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.711Z"
         },
         {
           "id": "kappasushi-856eef519d2d29519d5f",
@@ -2496,7 +2200,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.705Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.218Z"
         },
         {
           "id": "kappasushi-8a87aa01c83f06652cf8",
@@ -2522,7 +2226,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.673Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.020Z"
         },
         {
           "id": "kappasushi-8a9704d2ec5245d636be",
@@ -2638,7 +2342,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.173Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.246Z"
         },
         {
           "id": "kappasushi-93925bf0d2048b41fe52",
@@ -2684,7 +2388,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.204Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.346Z"
         },
         {
           "id": "kappasushi-9b178efccc9f95913445",
@@ -2699,7 +2403,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.563Z"
+          "lastConfirmedAt": "2026-11-30T02:44:50.970Z"
         },
         {
           "id": "kappasushi-c3a9e4bddb4a99c2f09b",
@@ -2714,7 +2418,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.565Z"
+          "lastConfirmedAt": "2026-11-30T02:44:51.036Z"
         },
         {
           "id": "kappasushi-c855741a2c3f8a03a4bd",
@@ -2800,7 +2504,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.361Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.509Z"
         },
         {
           "id": "kappasushi-e15c3574c33f9768cdd0",
@@ -2846,7 +2550,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.532Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.953Z"
         },
         {
           "id": "kappasushi-b2ed5bacaa761fc46824",
@@ -2861,7 +2565,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.238Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.746Z"
         },
         {
           "id": "kappasushi-087ca098dd39fb7854f8",
@@ -2876,7 +2580,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:18.602Z"
+          "lastConfirmedAt": "2026-11-30T02:44:52.396Z"
         },
         {
           "id": "kappasushi-b6c4cab1774593b6c998",
@@ -2932,7 +2636,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.835Z"
+          "lastConfirmedAt": "2026-11-30T02:44:54.147Z"
         },
         {
           "id": "kappasushi-eed1f686a68ed3373a97",
@@ -3048,7 +2752,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.340Z"
+          "lastConfirmedAt": "2026-11-30T02:44:53.302Z"
         },
         {
           "id": "kappasushi-1692c66ff898ff8cc6bb",
@@ -3063,13 +2767,13 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:19.582Z"
+          "lastConfirmedAt": "2026-11-30T02:44:54.007Z"
         }
       ],
       "campaignCoverage": {
         "version": 1,
         "state": "complete",
-        "attemptedAt": "2026-11-29T02:11:17.347Z",
+        "attemptedAt": "2026-11-30T02:44:48.908Z",
         "indices": [
           {
             "url": "https://www.kappasushi.jp/campaign_list/",
@@ -3088,7 +2792,6 @@
           "https://prtimes.jp/main/html/rd/p/000001231.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001243.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001244.000018731.html",
-          "https://prtimes.jp/main/html/rd/p/000001245.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001248.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001251.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001252.000018731.html",
@@ -3115,7 +2818,6 @@
           "https://www.kappasushi.jp/2027/kappa-no-fukubukuro",
           "https://www.kappasushi.jp/autumn2026/oden",
           "https://www.kappasushi.jp/cp/202609/nongshim",
-          "https://www.kappasushi.jp/cp/202611/wakuwaku-campaign",
           "https://www.kappasushi.jp/cp/20261105/tomica",
           "https://www.kappasushi.jp/cp/gochisushi",
           "https://www.kappasushi.jp/cp/kappa-no-tabeho",
@@ -3131,7 +2833,6 @@
           "kappasushi-087ca098dd39fb7854f8",
           "kappasushi-0b5bed09c0ba0608e11a",
           "kappasushi-1692c66ff898ff8cc6bb",
-          "kappasushi-23f478f0fd1c73c1d949",
           "kappasushi-2dbb97647c5380990067",
           "kappasushi-301e4c80c6a2df7d34b6",
           "kappasushi-3de3448ec76918ebd95f",
@@ -3151,7 +2852,6 @@
           "kappasushi-8a87aa01c83f06652cf8",
           "kappasushi-8a9704d2ec5245d636be",
           "kappasushi-8f4e400346253bfe6ce1",
-          "kappasushi-903fa94d6985c6e6733c",
           "kappasushi-93925bf0d2048b41fe52",
           "kappasushi-9b178efccc9f95913445",
           "kappasushi-a3849a1ade316eb2cc49",
@@ -4783,8 +4483,7 @@
             "startDate": "2026-09-03",
             "endDate": null,
             "publishedAt": "2026-08-31T14:00:01+09:00",
-            "excludedReason": "current_status_unconfirmed",
-            "title": "香り立つ、秋のごちそう。旬のまいたけ、豊かな旨み。人気のまいたけ天にぎりをはじめ、季節の味わいが今年も勢ぞろい!寿司・茶碗蒸し・天ぷら・うどんで楽しむ、国産まいたけ商品4品を期間限定で販売"
+            "excludedReason": "feed_older_than_90_days"
           },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001208.000018731.html",
@@ -4807,8 +4506,7 @@
             "startDate": "2026-09-03",
             "endDate": null,
             "publishedAt": "2026-08-31T11:00:02+09:00",
-            "excludedReason": "current_status_unconfirmed",
-            "title": "秋の行楽や集まりにぴったり!中とろ・大切りまぐろを味わえる「秋の彩り11種セット」と、 大とろ・うに・いくらを堪能できる「秋の豪華贅沢行楽セット」!さらに食卓を彩るオードブルやサイドメニューもご用意!"
+            "excludedReason": "feed_older_than_90_days"
           },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001210.000018731.html",
@@ -5121,9 +4819,14 @@
           },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001245.000018731.html",
+            "identity": "https://prtimes.jp/main/html/rd/p/000001245.000018731.html",
             "fairName": "抽選で2名様に10万円分の旅行券が当たる! かっぱ寿司「11月ワクワクレシート応募キャンペーン」開催 税込5,000円以上のレシートで応募",
-            "expected": true,
-            "id": "kappasushi-903fa94d6985c6e6733c"
+            "indexText": "抽選で2名様に10万円分の旅行券が当たる! かっぱ寿司「11月ワクワクレシート応募キャンペーン」開催 税込5,000円以上のレシートで応募 [カッパ・クリエイト株式会社] コロワイドグループのかっぱ寿司(カッパ・クリエイト株式会社/本社:神奈川県横浜市/代表取締役社長:山角 豪)は、2026年11月4日(水)~11月29日(日)(予定)の期間、「11月ワクワクレシート応募キャン...",
+            "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
+            "startDate": "2026-11-04",
+            "endDate": "2026-11-29",
+            "publishedAt": "2026-11-02T11:00:02+09:00",
+            "excludedReason": "ended"
           },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001246.000018731.html",
@@ -5366,9 +5069,14 @@
           },
           {
             "sourceUrl": "https://www.kappasushi.jp/cp/202611/wakuwaku-campaign",
+            "identity": "https://www.kappasushi.jp/cp/202611/wakuwaku-campaign",
             "fairName": "11月ワクワクレシート応募キャンペーン",
-            "expected": true,
-            "id": "kappasushi-23f478f0fd1c73c1d949"
+            "indexText": "2026.11.4~11.2911月ワクワクレシート応募キャンペーン 2026.11.4~11.2911月ワクワクレシート応募キャンペーン",
+            "indexUrl": "https://www.kappasushi.jp/campaign_list/",
+            "startDate": "2026-11-04",
+            "endDate": "2026-11-29",
+            "fromOfficialList": true,
+            "excludedReason": "ended"
           },
           {
             "sourceUrl": "https://www.kappasushi.jp/cp/20261105/tomica",
@@ -5417,9 +5125,7 @@
         "feedLookbackDays": 90,
         "openEndedReleaseReviewAfterDays": 14,
         "unconfirmedUrls": [
-          "https://prtimes.jp/main/html/rd/p/000001207.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001208.000018731.html",
-          "https://prtimes.jp/main/html/rd/p/000001209.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001213.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001215.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001216.000018731.html",
@@ -5940,7 +5646,7 @@
       "group": "national",
       "campaignPhase": "active",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.190Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.731Z"
     },
     {
       "chain": "totomaru",
@@ -6059,7 +5765,7 @@
       "representativeImageProduct": "回転寿司の日",
       "representativeImagePage": "https://www.comline.co.jp/totomaru/menu/",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.190Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.731Z"
     },
     {
       "chain": "musashimaru",
@@ -6107,7 +5813,7 @@
       "representativeImageProduct": "釣り魚の調理例",
       "representativeImagePage": "https://www.634-jp.com/lovefish.html",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-11-29T02:11:17.190Z"
+      "qualityCheckedAt": "2026-11-30T02:44:48.731Z"
     },
     {
       "chain": "tokubei",
@@ -6339,7 +6045,7 @@
       "representativeImageProduct": "ぶり、八角、かきなど冬のごちそう満載！「ぶりと北海祭り」",
       "representativeImagePage": "https://www.nigirinotokubei.com/info/11410/",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-11-29T02:11:17.190Z",
+      "qualityCheckedAt": "2026-11-30T02:44:48.732Z",
       "campaignCatalog": [
         {
           "id": "tokubei-1b9cc2cec8aaa94a277b",
@@ -6354,7 +6060,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:24.932Z"
+          "lastConfirmedAt": "2026-11-30T02:45:02.281Z"
         },
         {
           "id": "tokubei-a3d524875fef0adbb4e6",
@@ -6369,7 +6075,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-11-29T02:11:27.160Z",
+          "lastConfirmedAt": "2026-11-30T02:45:03.395Z",
           "kind": "recurrence_summary"
         },
         {
@@ -6385,7 +6091,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:26.198Z"
+          "lastConfirmedAt": "2026-11-30T02:45:03.017Z"
         },
         {
           "id": "tokubei-7158933b134135684d57",
@@ -6591,7 +6297,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:23.249Z"
+          "lastConfirmedAt": "2026-11-30T02:44:59.507Z"
         },
         {
           "id": "tokubei-7213e9ba3b54e8b2a5ea",
@@ -6606,7 +6312,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:24.415Z"
+          "lastConfirmedAt": "2026-11-30T02:45:01.442Z"
         },
         {
           "id": "tokubei-f8774b0138f1f13da368",
@@ -6621,7 +6327,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:24.568Z"
+          "lastConfirmedAt": "2026-11-30T02:45:01.771Z"
         },
         {
           "id": "tokubei-recurring-coupon-2026-11-19",
@@ -6633,20 +6339,6 @@
           "campaignPhase": "active",
           "category": "benefit",
           "scopeNote": "19日に配布された券を受け取った方のみ対象。翌20日～翌月18日まで使用可、毎月9日・19日・29日は使用不可。新しい200円券の配布は19日だけです。",
-          "items": [],
-          "itemStatus": "unavailable",
-          "metadataStatus": "parsed"
-        },
-        {
-          "id": "tokubei-recurring-day-2026-11-29",
-          "kind": "monthly_benefit",
-          "fairName": "徳兵衛の日｜29日アトムポイント3倍",
-          "sourceUrl": "https://www.nigirinotokubei.com/info/10346",
-          "startDate": "2026-11-29",
-          "endDate": "2026-11-29",
-          "campaignPhase": "active",
-          "category": "benefit",
-          "scopeNote": "毎月29日はアトムアプリ共通来店ポイント3倍。天王店・扶桑店・関店・桑名店・今伊勢店・稲沢店はアトムアプリを運用しておらず、内容が異なります。",
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed"
@@ -6675,7 +6367,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:23.633Z"
+          "lastConfirmedAt": "2026-11-30T02:44:59.148Z"
         },
         {
           "id": "tokubei-recurring-day-2026-12-09",
@@ -6876,7 +6568,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-11-29T02:11:23.101Z"
+          "lastConfirmedAt": "2026-11-30T02:44:59.000Z"
         },
         {
           "id": "tokubei-recurring-day-2026-12-19",
@@ -6935,7 +6627,7 @@
       "campaignCoverage": {
         "version": 1,
         "state": "complete",
-        "attemptedAt": "2026-11-29T02:11:20.415Z",
+        "attemptedAt": "2026-11-30T02:44:55.652Z",
         "indices": [
           {
             "url": "https://www.nigirinotokubei.com/",
@@ -6981,18 +6673,6 @@
             "fairName": "『9』のつく日はおトクな『徳兵衛の日』",
             "expected": true,
             "id": "tokubei-a3d524875fef0adbb4e6"
-          },
-          {
-            "sourceUrl": "https://www.nigirinotokubei.com/info/10719",
-            "identity": "https://www.nigirinotokubei.com/info/10719",
-            "fairName": "直営全店!11月は第2・3土曜日「生本まぐろ解体ショー」開催決定!毎週土曜日(一部店舗除く)",
-            "indexText": "2026.11.03更新 直営全店!11月は第2・3土曜日「生本まぐろ解体ショー」開催決定!毎週土曜日(一部店舗除く) 2026.11.03更新 直営全店!11月は第2・3土曜日「生本まぐろ解体ショー」開催決定!毎週土曜日(一部店舗除く)",
-            "indexUrl": "https://www.nigirinotokubei.com/",
-            "startDate": null,
-            "endDate": null,
-            "fromOfficialList": false,
-            "excludedReason": "not_food_campaign",
-            "title": "直営全店!11月は第2・3土曜日「生本まぐろ解体ショー」開催決定!毎週土曜日(一部店舗除く)"
           },
           {
             "sourceUrl": "https://www.nigirinotokubei.com/info/10850",
@@ -7052,6 +6732,18 @@
             "fairName": "縁起の良い末広がり【9888セット】ご予約承り中!2026年12月1日(火)より販売開始",
             "expected": true,
             "id": "tokubei-95207eb1618898873798"
+          },
+          {
+            "sourceUrl": "https://www.nigirinotokubei.com/info/11530",
+            "identity": "https://www.nigirinotokubei.com/info/11530",
+            "fairName": "【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます",
+            "indexText": "2026.11.30更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます 2026.11.30更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます",
+            "indexUrl": "https://www.nigirinotokubei.com/",
+            "startDate": null,
+            "endDate": null,
+            "fromOfficialList": false,
+            "excludedReason": "not_food_campaign",
+            "title": "【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます"
           }
         ],
         "horizonDays": 45,
@@ -7062,12 +6754,11 @@
       "recurringDayCoverage": {
         "state": "verified",
         "sourceUrl": "https://www.nigirinotokubei.com/info/10346",
-        "checkedAt": "2026-11-29T02:11:28.144Z",
+        "checkedAt": "2026-11-30T02:45:04.409Z",
         "verifiedSnapshotAt": "2026-10-23",
         "usingRecentSnapshot": false,
         "failures": [],
         "upcomingDays": [
-          "2026-11-29",
           "2026-12-09",
           "2026-12-19",
           "2026-12-29",
@@ -7083,7 +6774,7 @@
   ],
   "qualityGate": {
     "version": 2,
-    "checkedAt": "2026-11-29T02:11:17.190Z",
+    "checkedAt": "2026-11-30T02:44:48.732Z",
     "fallbackChains": [
       "tokubei"
     ],
