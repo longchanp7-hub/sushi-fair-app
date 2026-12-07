@@ -5821,15 +5821,6 @@
       "endDate": null,
       "items": [
         {
-          "name": "魚魚丸 2027年迎春おせち『月華千",
-          "price": null,
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.comline.co.jp/totomaru/menu/",
-          "startDate": null,
-          "endDate": null
-        },
-        {
           "name": "サーモン親子の秋化粧",
           "price": null,
           "saleStatus": "active",
@@ -5900,13 +5891,6 @@
           "endDate": null,
           "items": [
             {
-              "name": "魚魚丸 2027年迎春おせち『月華千",
-              "price": null,
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.comline.co.jp/totomaru/menu/"
-            },
-            {
               "name": "サーモン親子の秋化粧",
               "price": null,
               "saleStatus": "active",
@@ -5963,13 +5947,6 @@
       ],
       "menuHighlights": [
         {
-          "name": "魚魚丸 2027年迎春おせち『月華千",
-          "price": null,
-          "sourceUrl": "https://www.comline.co.jp/totomaru/menu/",
-          "sourceType": "official_menu_item",
-          "imageUrl": "https://www.comline.co.jp/totomaru/menu/img/20260918_autumn-menu01.png"
-        },
-        {
           "name": "サーモン親子の秋化粧",
           "price": null,
           "sourceUrl": "https://www.comline.co.jp/totomaru/menu/",
@@ -6000,7 +5977,7 @@
       "priceNote": "店舗・入荷状況により取扱いが異なる場合があります。",
       "representativeImageUrl": "https://www.comline.co.jp/totomaru/menu/img/20260918_autumn-menu01.png",
       "representativeImageSource": "official_food_or_fair_image",
-      "representativeImageProduct": "魚魚丸 2027年迎春おせち『月華千",
+      "representativeImageProduct": "サーモン親子の秋化粧",
       "representativeImagePage": "https://www.comline.co.jp/totomaru/menu/",
       "qualityState": "verified",
       "qualityCheckedAt": "2026-12-06T02:23:08.522Z"
@@ -6303,39 +6280,47 @@
         },
         {
           "id": "tokubei-0c305394c6ba9483673a",
-          "fairName": "2027新春福袋2027年1月3日(日)販売開始(一部店舗は1月1日~)",
+          "fairName": "2027新春福袋",
           "sourceUrl": "https://www.nigirinotokubei.com/info/11527",
           "indexUrl": "https://www.nigirinotokubei.com/",
-          "startDate": "2026-01-01",
+          "startDate": "2027-01-03",
           "endDate": null,
-          "campaignPhase": "active",
-          "category": "other",
-          "scopeNote": "対象店舗・店内／持ち帰り・数量限定などの条件は公式告知で確認してください。",
+          "campaignPhase": "upcoming",
+          "category": "preorder",
+          "scopeNote": "予約受付は2026年12月1日から。店頭販売は原則2027年1月3日から。 にぎりの徳兵衛のイオンモール東浦店、イオンモール長久手店、イオンモール熱田店、イオンタウン千種店、イオンモール京都桂川店、イオンモール茨木店、イオンモール堺鉄砲町店は1月1日から店頭販売。 ネット予約分のお受け取りは1月3日以降。 にぎりの徳兵衛・海鮮アトムが対象（徳兵衛の天王店、桑名店、稲沢店は対象外）。数量限定、店舗の在庫は公式でご確認ください。",
           "items": [
             {
               "name": "2027新春福袋",
               "price": 3500,
               "priceType": "listed",
-              "startDate": "2026-01-01",
+              "startDate": "2027-01-03",
               "endDate": null,
               "sourceUrl": "https://www.nigirinotokubei.com/info/11527",
-              "saleStatus": "active",
-              "scrapeStatus": "ok"
-            },
-            {
-              "name": "福袋内容",
-              "price": 3500,
-              "priceType": "listed",
-              "startDate": "2026-01-01",
-              "endDate": null,
-              "sourceUrl": "https://www.nigirinotokubei.com/info/11527",
-              "saleStatus": "active",
+              "saleStatus": "upcoming",
               "scrapeStatus": "ok"
             }
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-06T02:23:20.037Z"
+          "lastConfirmedAt": "2026-12-06T02:23:20.037Z",
+          "reservationStartDate": "2026-12-01",
+          "inStoreStartDate": "2027-01-03",
+          "earlyInStoreStartDate": "2027-01-01",
+          "earlyInStoreLocations": [
+            "イオンモール東浦店",
+            "イオンモール長久手店",
+            "イオンモール熱田店",
+            "イオンタウン千種店",
+            "イオンモール京都桂川店",
+            "イオンモール茨木店",
+            "イオンモール堺鉄砲町店"
+          ],
+          "onlinePickupStartDate": "2027-01-03",
+          "excludedStores": [
+            "天王店",
+            "桑名店",
+            "稲沢店"
+          ]
         },
         {
           "id": "tokubei-a1a3331a77e2cdb99860",

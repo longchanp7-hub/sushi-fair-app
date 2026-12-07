@@ -144,3 +144,11 @@ test('render after end date removes the one-day event even with stale phase',()=
 test('HTML escape and HTTPS URL guard',()=>{const r={...tororow(),fairName:'<script>alert(1)</script>',sourceUrl:'javascript:alert(1)'};const s=renderCampaignCatalog({campaignCatalog:[r],campaignCoverage:{state:'complete'}},today);assert.doesNotMatch(s,/<script>|href="javascript:/);assert.match(s,/&lt;script&gt;/);assert.equal(canonicalCampaignUrl(toro+'?utm_source=x'),toro);});
 test('pre-existing main fair is not mutated by catalog rendering',()=>{const c={fairName:'秋の味覚祭り',items:[{name:'秋の特選五貫盛り',price:1155}],campaignCatalog:[tororow()],campaignCoverage:{state:'complete'}};const before=JSON.stringify(c);renderCampaignCatalog(c,today);assert.equal(JSON.stringify(c),before);});
 
+
+test('listed preorder and store sales dates are shown separately without implying stock',()=>{
+ const c={campaignCatalog:[{id:'dated-preorder',fairName:'福袋',category:'preorder',startDate:'2026-12-01',reservationStartDate:'2026-12-01',inStoreStartDate:'2027-01-03',earlyInStoreStartDate:'2027-01-01',items:[]}]};
+ const reserve=renderCampaignCatalog(c,'2026-12-07');
+ assert.match(reserve,/予約開始済み.*予約開始 2026-12-01 \/ 店頭販売 2027-01-03から（一部 2027-01-01から）/);
+ assert.match(renderCampaignCatalog(c,'2027-01-01'),/一部店舗で販売開始/);
+ assert.match(renderCampaignCatalog(c,'2027-01-03'),/店頭販売開始済み/);
+});

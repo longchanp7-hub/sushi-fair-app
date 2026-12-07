@@ -3,6 +3,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
+import {correctTotomaruOsechi,testTotomaruOsechi} from './correct-totomaru-osechi.mjs';
+import {correctTokubeiFukubukuro,testTokubeiFukubukuro} from './correct-tokubei-fukubukuro.mjs';
+
 const ROOT=fileURLToPath(new URL('..',import.meta.url));
 const FAIR=path.join(ROOT,'app/data/fairs.json');
 const PUBLISHED='https://digitalpr.jp/pdf.php?r=147401';
@@ -85,9 +88,19 @@ function selfTest(){
 }
 
 export async function main(argv=process.argv.slice(2)){
- if(argv.includes('--self-test'))return selfTest();
+ if(argv.includes('--self-test')){
+   selfTest();
+   testTotomaruOsechi();
+   testTokubeiFukubukuro();
+   console.log('Verified seasonal offer correction tests passed.');
+   return;
+ }
  const data=JSON.parse(await fs.readFile(FAIR,'utf8'));
  const result=reconcileTokubeiOfficial(data,argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst());
+ // Apply verified seasonal offer facts after all discovery and fallback steps.
+ const totomaruCorrections=correctTotomaruOsechi(data);
+ const tokubeiCorrections=correctTokubeiFukubukuro(data);
+ console.log('Verified seasonal offer corrections: '+JSON.stringify({totomaruCorrections,tokubeiCorrections}));
  await fs.writeFile(FAIR,JSON.stringify(data,null,2)+'\n');
  console.log('Tokubei official product reconciliation: '+JSON.stringify(result));
 }

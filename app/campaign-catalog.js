@@ -52,8 +52,14 @@ export function visibleConcurrentCampaigns(chain, today = catalogToday()) {
   });
 }
 function renderCard(c,today,attribute='data-campaign-id') {
-  const phase=displayPhase(c,today),label=phase==='upcoming'?'開始予定':phase==='active'?'開催中':'期間要確認';
-  const dates=c.startDate ? `${c.startDate}${c.endDate&&c.endDate!==c.startDate?` 〜 ${c.endDate}`:c.endDate?'（当日限定）':' 〜 終了日未確認'}` : c.endDate?`${c.endDate}まで（開始日未確認）`:'販売・実施期間は公式で確認';
+  const phase=displayPhase(c,today);
+  let label=phase==='upcoming'?'開始予定':phase==='active'?'開催中':'期間要確認';
+  let dates=c.startDate ? `${c.startDate}${c.endDate&&c.endDate!==c.startDate?` 〜 ${c.endDate}`:c.endDate?'（当日限定）':' 〜 終了日未確認'}` : c.endDate?`${c.endDate}まで（開始日未確認）`:'販売・実施期間は公式で確認';
+  if(c.category==='preorder' && c.reservationStartDate && c.inStoreStartDate){
+    const early=c.earlyInStoreStartDate||c.inStoreStartDate;
+    label=today<c.reservationStartDate?'予約開始予定':today<early?'予約開始済み':today<c.inStoreStartDate?'一部店舗で販売開始':'店頭販売開始済み';
+    dates=`予約開始 ${c.reservationStartDate} / 店頭販売 ${c.inStoreStartDate}から${early<c.inStoreStartDate?`（一部 ${early}から）`:''}`;
+  }
   const products=(c.items||[]).filter(i=>i?.saleStatus!=='ended'&&campaignPhase(i,today)!=='ended');
   const itemList=products.length ? `<ul>${products.map(i=>`<li>${esc(i.name)} <strong>${i.price!=null?`${Number(i.price).toLocaleString('ja-JP')}円${i.priceType==='from'?'〜':''}`:'価格は公式で確認'}</strong></li>`).join('')}</ul>` : '';
   const url=canonicalCampaignUrl(c.sourceUrl);
