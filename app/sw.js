@@ -1,5 +1,5 @@
 const CACHE_PREFIX='sushi-fair-v';
-const CACHE='sushi-fair-v20261023-tokubei-days1';
+const CACHE='sushi-fair-v20261212-compact-area1';
 const STATIC=[
   './',
   './index.html',
@@ -9,6 +9,7 @@ const STATIC=[
   './region.js',
   './styles.css',
   './region.css',
+  './region.css?v=20261212-compact-area1',
   './brand.css',
   './local-tokai.css',
   './suruga-theme.css',

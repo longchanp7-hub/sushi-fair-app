@@ -1,1 +1,15 @@
 .region-panel{margin:0 0 18px;padding:16px;border:1px solid rgba(255,255,255,.15);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.04))}.region-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.region-field{display:grid;gap:6px}.region-field label{font-size:.76rem;color:var(--muted);font-weight:800}.region-field select{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:#242b38;color:#fff;padding:0 12px;font:inherit;font-weight:800}.apply-region{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:15px;background:linear-gradient(135deg,#ffd166,#ff796d);color:#251513;font:inherit;font-weight:950;box-shadow:0 8px 24px rgba(255,107,95,.18)}.apply-region:disabled{opacity:.7}.applied-region{display:grid;gap:4px;margin-top:13px;padding:12px 13px;border-radius:15px;background:rgba(111,224,168,.09);border:1px solid rgba(111,224,168,.25)}.applied-region span{font-size:.75rem;color:var(--muted);font-weight:800}.applied-region strong{font-size:1rem;color:#fff}.region-feedback{min-height:18px;margin-top:8px;font-size:.75rem;font-weight:800}.region-feedback.working{color:#ffd166}.region-feedback.success{color:#86edb9}.region-feedback.error{color:#ffaaa2}.region-context{display:grid;gap:4px;padding:11px 12px;margin:10px 0 12px;border-radius:14px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10)}.region-context.verified{border-color:rgba(111,224,168,.24)}.region-context.unverified{border-color:rgba(255,209,102,.22)}.region-context strong{font-size:.86rem}.region-context span{font-size:.8rem;font-weight:800;color:var(--chain-color,var(--accent2))}.region-context small,.item-period,.price-note,.national-note{color:var(--muted);line-height:1.5}.item-period{font-size:.7rem;font-weight:500}.price-note{font-size:.72rem;margin:8px 0 0}.national-note{font-size:.74rem;margin:12px 0 0}@media(max-width:620px){.region-controls{grid-template-columns:1fr}.applied-region{margin-top:12px}}
+
+/* Keep the active area beside the action without reducing touch targets. */
+.region-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.region-field{min-width:0}
+.region-field select{min-width:0;padding-inline:9px}
+.region-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch;margin-top:9px}
+.region-actions .applied-region{min-width:0;margin:0;padding:7px 9px;gap:2px;overflow-wrap:anywhere}
+.region-actions .apply-region{width:auto;min-height:48px;margin:0;padding-inline:12px}
+.region-feedback:empty{display:none}
+.region-panel :is(button,select):focus-visible{outline:2px solid #ffd166;outline-offset:2px}
+@media(max-width:359px){
+  .region-actions{grid-template-columns:minmax(0,1fr)}
+  .region-actions .apply-region{width:100%}
+}

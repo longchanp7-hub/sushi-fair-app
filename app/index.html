@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'">
   <meta name="theme-color" content="#07131e">
-  <meta name="app-version" content="20260920-split-hero1">
+  <meta name="app-version" content="20261212-compact-area1">
   <meta name="description" content="地域を選んで全国大手5チェーン＋地元・東海3チェーンの寿司フェアを確認">
   <link rel="manifest" href="./manifest.webmanifest?v=20260826-dark1">
   <link rel="icon" href="./assets/sushi-icon-192-v2.png" type="image/png">
   <link rel="stylesheet" href="./styles.css?v=20260920-split-hero1">
-  <link rel="stylesheet" href="./region.css?v=20260826-dark1">
+  <link rel="stylesheet" href="./region.css?v=20261212-compact-area1">
   <link rel="stylesheet" href="./brand.css?v=20260920-split-hero1">
   <link rel="stylesheet" href="./local-tokai.css?v=20260826-dark1">
   <link rel="stylesheet" href="./suruga-theme.css?v=20260920-split-hero1">
@@ -30,8 +30,10 @@
         <div class="region-field"><label for="prefectureSelect">都道府県</label><select id="prefectureSelect"></select></div>
         <div class="region-field"><label for="citySelect">市区町村</label><select id="citySelect"></select></div>
       </div>
-      <button id="applyRegionBtn" class="apply-region" type="button">この地域を反映</button>
-      <div class="applied-region"><span>📍 現在の表示地域</span><strong id="regionStatus">地域データ読込中…</strong></div>
+      <div class="region-actions">
+        <div class="applied-region"><span>📍 現在の表示地域</span><strong id="regionStatus">地域データ読込中…</strong></div>
+        <button id="applyRegionBtn" class="apply-region" type="button">この地域を反映</button>
+      </div>
       <div id="regionFeedback" class="region-feedback" aria-live="polite"></div>
     </section>
 
@@ -64,7 +66,7 @@
   <script src="./national.js?v=20260920-split-hero1" type="module"></script>
   <script>
     if('serviceWorker' in navigator){
-      addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20260920-split-hero1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
+      addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=20261212-compact-area1',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));
     }
   </script>
 </body>
