@@ -1,15 +1,15 @@
 const CACHE_PREFIX='sushi-fair-v';
-const CACHE='sushi-fair-v20261222-compact-catalog3';
+const CACHE='sushi-fair-v20261222-compact-catalog4';
 const STATIC=[
   './',
   './index.html',
   './national.js',
-  './national.js?v=20261222-compact-catalog3',
+  './national.js?v=20261222-compact-catalog4',
   './campaign-catalog.js',
-  './campaign-catalog.js?v=20261222-compact-catalog3',
+  './campaign-catalog.js?v=20261222-compact-catalog4',
   './region.js',
   './styles.css',
-  './styles.css?v=20261222-compact-catalog3',
+  './styles.css?v=20261222-compact-catalog4',
   './region.css',
   './region.css?v=20261212-weekday-lunch1',
   './brand.css',
