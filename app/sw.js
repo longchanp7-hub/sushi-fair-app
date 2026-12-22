@@ -1,20 +1,20 @@
 const CACHE_PREFIX='sushi-fair-v';
-const CACHE='sushi-fair-v20261222-compact-catalog6';
+const CACHE='sushi-fair-v20261222-compact-catalog7';
 const STATIC=[
   './',
   './index.html',
   './national.js',
-  './national.js?v=20261222-compact-catalog6',
+  './national.js?v=20261222-compact-catalog7',
   './campaign-catalog.js',
-  './campaign-catalog.js?v=20261222-compact-catalog6',
-  './region.js?v=20261222-compact-catalog6',
+  './campaign-catalog.js?v=20261222-compact-catalog7',
+  './region.js?v=20261222-compact-catalog7',
   './styles.css',
-  './styles.css?v=20261222-compact-catalog6',
+  './styles.css?v=20261222-compact-catalog7',
   './region.css',
   './region.css?v=20261212-weekday-lunch1',
-  './brand.css?v=20261222-compact-catalog6',
+  './brand.css?v=20261222-compact-catalog7',
   './local-tokai.css',
-  './suruga-theme.css?v=20261222-compact-catalog6',
+  './suruga-theme.css?v=20261222-compact-catalog7',
   './manifest.webmanifest',
   './data/store-contexts-fallback.json',
   './assets/sushi-icon-192-v2.png',

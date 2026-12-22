@@ -43,12 +43,20 @@ test('real national.js renders announced campaigns, keeps cards on HTTP failure 
  const catalog=new vm.SourceTextModule(await fs.readFile(new URL('../app/campaign-catalog.js',import.meta.url),'utf8'),{context});
  const region=new vm.SyntheticModule(['initRegionSelector','resolveChainContext'],function(){this.setExport('initRegionSelector',async()=>({prefecture:'愛知県',city:'豊橋市'}));this.setExport('resolveChainContext',()=>({availableInSelectedArea:true,storeVerified:false,verified:false,label:'公式確認',note:''}));},{context});
  await national.link(specifier=>specifier.includes('campaign-catalog')?catalog:region);await national.evaluate();
- assert.match(node('#cardsNational').innerHTML,/近日開始/);assert.match(node('#cardsNational').innerHTML,/390円〜/);assert.match(node('#cardsNational').innerHTML,/340円/);
- const html=node('#cardsNational').innerHTML,productList=html.match(/<ul class="items">[\s\S]*?<\/ul>/)?.[0];assert.doesNotMatch(productList,/韓国旨辛祭り|お月見祭り/);assert.match(html,/1品/);
+ const quickChains=()=>Array.from(node('#chainQuickNav').innerHTML.matchAll(/data-chain-jump="([^"]+)"/g),m=>m[1]);
+ assert.deepEqual(quickChains(),['kappasushi','tokubei']);
+ assert.match(node('#chainCards').innerHTML,/id="card-kappasushi"[\s\S]*id="card-tokubei"/);
+ listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'tokubei'}})}});
+ assert.deepEqual(quickChains(),['kappasushi','tokubei']);
+ assert.match(node('#chainCards').innerHTML,/id="card-tokubei"/);
+ assert.doesNotMatch(node('#chainCards').innerHTML,/id="card-kappasushi"/);
+ listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'all'}})}});
+ assert.match(node('#chainCards').innerHTML,/近日開始/);assert.match(node('#chainCards').innerHTML,/390円〜/);assert.match(node('#chainCards').innerHTML,/340円/);
+ const html=node('#chainCards').innerHTML,productList=html.match(/<ul class="items">[\s\S]*?<\/ul>/)?.[0];assert.doesNotMatch(productList,/韓国旨辛祭り|お月見祭り/);assert.match(html,/1品/);
  const photo=html.match(/<figure class="fair-photo">[\s\S]*?<\/figure>/)?.[0];assert.match(photo,/フェア情報/);assert.match(photo,/韓国旨辛祭り/);assert.doesNotMatch(photo,/現在の大とろ|340円|代表メニュー/);
- failed=true;await listeners.get('#refreshBtn:click')();assert.match(node('#cardsNational').innerHTML,/トロの日/);assert.match(node('#updatedAt').textContent,/更新失敗/);
- current='2026-09-16T03:00:00Z';timers[0]();assert.doesNotMatch(node('#cardsNational').innerHTML,/近日開始/);assert.match(node('#cardsNational').innerHTML,/当日限定/);
- current='2026-09-17T03:00:00Z';timers[0]();assert.doesNotMatch(node('#cardsNational').innerHTML,/トロの日/);assert.match(node('#cardsNational').innerHTML,/340円/);
+ failed=true;await listeners.get('#refreshBtn:click')();assert.match(node('#chainCards').innerHTML,/トロの日/);assert.match(node('#updatedAt').textContent,/更新失敗/);
+ current='2026-09-16T03:00:00Z';timers[0]();assert.doesNotMatch(node('#chainCards').innerHTML,/近日開始/);assert.match(node('#chainCards').innerHTML,/当日限定/);
+ current='2026-09-17T03:00:00Z';timers[0]();assert.doesNotMatch(node('#chainCards').innerHTML,/トロの日/);assert.match(node('#chainCards').innerHTML,/340円/);
 });
 
 

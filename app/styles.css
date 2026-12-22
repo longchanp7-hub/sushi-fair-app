@@ -102,28 +102,21 @@ footer { text-align: center; color: #727b89; font-size: 11px; padding: 0 16px ma
 .catalog-campaign > summary { padding-inline: 0; }
 .catalog-warning,.catalog-empty { margin: 4px 0 6px; color: var(--muted); }
 
-/* Local cards contain longer chain names than the national badges.
-   Keep the phone scroller, show a two-column Fold layout, and use three
-   equal slots on desktop. All tiles occupy exactly one slot. */
-#chainQuickNavLocal .quick-chain-top, #chainQuickNavNational .quick-chain-top { flex-wrap: wrap; justify-content: flex-start; gap: 3px 6px; }
-#chainQuickNavLocal .quick-chain-top b, #chainQuickNavNational .quick-chain-top b { min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
-#chainQuickNavLocal .quick-chain-top em, #chainQuickNavNational .quick-chain-top em { white-space: nowrap; max-width: 100%; }
-@media (min-width: 600px) and (max-width: 999px) {
-  #chainQuickNavLocal { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: visible; margin-right: 0; padding-right: 0; }
-}
-@media (min-width: 680px) and (max-width: 999px) {
-  #chainQuickNavNational { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media (min-width: 1000px) {
-  #chainQuickNavLocal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; }
+/* A single balanced comparison grid for all eight chains. */
+#chainQuickNav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#chainQuickNav .quick-chain-top { flex-wrap: wrap; justify-content: flex-start; gap: 3px 6px; }
+#chainQuickNav .quick-chain-top b { min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+#chainQuickNav .quick-chain-top em { white-space: nowrap; max-width: 100%; }
+@media (width >= 1000px) {
+  #chainQuickNav { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 
 /* On foldable widths, use the second column inside each detail instead
    of leaving gaps beside short cards or the last chain in each group. */
 .card-detail { display: contents; }
 @media (600px <= width < 1000px) {
-  #cardsNational, #cardsLocal { grid-template-columns: minmax(0,1fr); }
-  #cardsNational > .card .card-detail, #cardsLocal > .card .card-detail {
+  #chainCards { grid-template-columns: minmax(0,1fr); }
+  #chainCards > .card .card-detail {
     display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items: start;
   }
 }
