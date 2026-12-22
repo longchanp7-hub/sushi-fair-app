@@ -35,24 +35,28 @@ test('concurrent Sushiro and upcoming Kura campaigns are required and rendered',
 test('real national.js renders announced campaigns, keeps cards on HTTP failure and rolls the day correctly',async()=>{
  const dom=new Map(),listeners=new Map(),timers=[];
  const node=id=>{if(!dom.has(id))dom.set(id,{innerHTML:'',textContent:'',disabled:false,classList:{toggle(){}},addEventListener:(event,fn)=>listeners.set(`${id}:${event}`,fn)});return dom.get(id);};
- let current='2026-09-15T03:00:00Z',failed=false;
+ let current='2026-09-15T03:00:00Z',failed=false,kuraState='generic';
  class Clock extends Date{constructor(...args){super(...(args.length?args:[current]));}static now(){return Date.parse(current);}}
  const document={hidden:false,querySelector:node,querySelectorAll:()=>[],addEventListener:(event,fn)=>listeners.set(`document:${event}`,fn)};
- const context=vm.createContext({document,console,Date:Clock,Intl,URL,setInterval:fn=>{timers.push(fn);return 1;},fetch:async()=>({ok:!failed,status:failed?503:200,json:async()=>dataset()})});
+ const context=vm.createContext({document,console,Date:Clock,Intl,URL,setInterval:fn=>{timers.push(fn);return 1;},fetch:async()=>({ok:!failed,status:failed?503:200,json:async()=>{const data=dataset();data.chains.push({chain:'kurasushi',fairName:kuraState==='generic'?'開催中イベント':'旬の寿司フェア',status:kuraState==='generic'?'warning':'ok',endDate:kuraState==='ended'?'2026-09-14':null,imageUrl:'https://www.kurasushi.co.jp/upload/test-fair.png',items:kuraState==='generic'?[]:[{name:'フェアの寿司',price:150}]});return data;}})});
  const national=new vm.SourceTextModule(await fs.readFile(new URL('../app/national.js',import.meta.url),'utf8'),{context});
  const catalog=new vm.SourceTextModule(await fs.readFile(new URL('../app/campaign-catalog.js',import.meta.url),'utf8'),{context});
  const region=new vm.SyntheticModule(['initRegionSelector','resolveChainContext'],function(){this.setExport('initRegionSelector',async()=>({prefecture:'愛知県',city:'豊橋市'}));this.setExport('resolveChainContext',()=>({availableInSelectedArea:true,storeVerified:false,verified:false,label:'公式確認',note:''}));},{context});
  await national.link(specifier=>specifier.includes('campaign-catalog')?catalog:region);await national.evaluate();
  const quickChains=()=>Array.from(node('#chainQuickNav').innerHTML.matchAll(/data-chain-jump="([^"]+)"/g),m=>m[1]);
- assert.deepEqual(quickChains(),['kappasushi','tokubei']);
+ assert.deepEqual(quickChains(),['kappasushi','kurasushi','tokubei']);
  const quickMarkup=node('#chainQuickNav').innerHTML;
  assert.doesNotMatch(quickMarkup,/quick-chain-mark|<svg/);
+ const kuraQuick=()=>node('#chainQuickNav').innerHTML.match(/data-chain-jump="kurasushi"[\s\S]*?<\/button>/)?.[0];
+ assert.match(kuraQuick(),/251031_teiban_jukuseimaguro\.jpg/);
+ assert.match(kuraQuick(),/通常メニュー例：熟成まぐろ/);
+ assert.doesNotMatch(kuraQuick(),/test-fair\.png|開催中イベント|quick-period/);
  assert.match(quickMarkup,/quick-chain-photo[\s\S]*0917_BNR_korea\.jpg/);
  assert.doesNotMatch(quickMarkup.match(/data-chain-jump="tokubei"[\s\S]*?<\/button>/)?.[0],/quick-chain-photo/);
  assert.doesNotMatch(node('#chainCards').innerHTML,/fair-heading-mark|<svg/);
  assert.match(node('#chainCards').innerHTML,/id="card-kappasushi"[\s\S]*id="card-tokubei"/);
  listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'tokubei'}})}});
- assert.deepEqual(quickChains(),['kappasushi','tokubei']);
+ assert.deepEqual(quickChains(),['kappasushi','kurasushi','tokubei']);
  assert.match(node('#chainCards').innerHTML,/id="card-tokubei"/);
  assert.doesNotMatch(node('#chainCards').innerHTML,/id="card-kappasushi"/);
  listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'all'}})}});
@@ -62,6 +66,9 @@ test('real national.js renders announced campaigns, keeps cards on HTTP failure 
  failed=true;await listeners.get('#refreshBtn:click')();assert.match(node('#chainCards').innerHTML,/トロの日/);assert.match(node('#updatedAt').textContent,/更新失敗/);
  current='2026-09-16T03:00:00Z';timers[0]();assert.doesNotMatch(node('#chainCards').innerHTML,/近日開始/);assert.match(node('#chainCards').innerHTML,/当日限定/);
  current='2026-09-17T03:00:00Z';timers[0]();assert.doesNotMatch(node('#chainCards').innerHTML,/トロの日/);assert.match(node('#chainCards').innerHTML,/340円/);
+ failed=false;kuraState='verified';await listeners.get('#refreshBtn:click')();
+ assert.match(kuraQuick(),/test-fair\.png/);assert.match(kuraQuick(),/フェアの寿司/);assert.doesNotMatch(kuraQuick(),/通常メニュー例/);
+ kuraState='ended';await listeners.get('#refreshBtn:click')();assert.doesNotMatch(kuraQuick(),/test-fair\.png|251031_teiban_jukuseimaguro\.jpg/);
 });
 
 
