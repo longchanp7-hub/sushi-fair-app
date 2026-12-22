@@ -1,5 +1,5 @@
-import { initRegionSelector, resolveChainContext } from './region.js?v=20260906-resilience1';
-import { renderCampaignCatalog, isCampaignAnnouncement } from './campaign-catalog.js?v=20261222-compact-catalog4';
+import { initRegionSelector, resolveChainContext } from './region.js?v=20261222-compact-catalog5';
+import { renderCampaignCatalog, isCampaignAnnouncement } from './campaign-catalog.js?v=20261222-compact-catalog5';
 
 const ICON={
   sushiro:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 18h40L40 28H20zM15 31h34L38 41H22zM20 44h24L34 54H30z" fill="currentColor"/></svg>',

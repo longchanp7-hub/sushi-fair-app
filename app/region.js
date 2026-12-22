@@ -1,4 +1,5 @@
 const STORAGE_KEY='sushiFairLocationV3';
+const ADDRESS_TIMEOUT_MS=2500;
 const ADDRESS_API='https://geolonia.github.io/japanese-addresses/api/ja.json';
 const STORE_DATA_URL='./data/store-contexts.json';
 const STORE_FALLBACK_DATA_URL='./data/store-contexts-fallback.json';
@@ -46,7 +47,18 @@ export function municipalityFallbackData(catalog={}){
   for(const pref of Object.keys(out))out[pref]=[...new Set(out[pref].filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),'ja'));
   return out;
 }
-async function municipalities(){try{const r=await fetch(ADDRESS_API,{cache:'force-cache'});if(!r.ok)throw new Error();const d=await r.json();if(!d?.['東京都']?.includes('新宿区')||!d?.['愛知県']?.includes('豊橋市'))throw new Error();return coarsenMunicipalities(d);}catch{return municipalityFallbackData(storeData.catalog||{});}}
+async function municipalities(){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),ADDRESS_TIMEOUT_MS);
+  try{
+    const response=await fetch(ADDRESS_API,{cache:'force-cache',signal:controller.signal});
+    if(!response.ok)return null;
+    const data=await response.json();
+    if(!Array.isArray(data?.['東京都'])||!data['東京都'].includes('新宿区')||!Array.isArray(data?.['愛知県'])||!data['愛知県'].includes('豊橋市'))return null;
+    return coarsenMunicipalities(data);
+  }catch{return null;}
+  finally{clearTimeout(timeout);}
+}
 function validStoreData(value){return Boolean(value?.catalog&&typeof value.catalog==='object');}
 async function fetchStoreData(url){const r=await fetch(`${url}?v=${Date.now()}`,{cache:'no-store'});if(!r.ok)throw new Error(`HTTP ${r.status}`);const value=await r.json();if(!validStoreData(value))throw new Error('invalid store catalog');return value;}
 async function loadStoreData(){
@@ -92,12 +104,25 @@ export function resolveChainContext(chain,location){return resolveChainContextFr
 export async function initRegionSelector({onApply}={}){
   await loadStoreData();
   const pref=document.querySelector('#prefectureSelect'),city=document.querySelector('#citySelect'),button=document.querySelector('#applyRegionBtn'),status=document.querySelector('#regionStatus'),feedback=document.querySelector('#regionFeedback');
-  const data=await municipalities(),prefs=Object.keys(data).filter(k=>Array.isArray(data[k])&&data[k].length);let applied=saved();
+  const data=municipalityFallbackData(storeData.catalog);
+  let applied=saved();
   if(!data[applied.prefecture])applied=makeLocation('愛知県','豊橋市');
-  else if(!data[applied.prefecture].includes(applied.city))applied=makeLocation(applied.prefecture,data[applied.prefecture][0]);
+  // A city chosen from the full list remains valid during a temporary outage.
+  const keepCity=(prefecture,municipality)=>{if(municipality&&!data[prefecture].includes(municipality))data[prefecture].push(municipality);};
+  keepCity(applied.prefecture,applied.city);
   save(applied);
+  const prefs=Object.keys(data);
   options(pref,prefs,applied.prefecture);options(city,data[applied.prefecture],applied.city);status.textContent=`${applied.prefecture} ${applied.city}`;
   pref.addEventListener('change',()=>options(city,data[pref.value]||[],(data[pref.value]||[])[0]));
+  // Render fairs using verified local store data without waiting for the optional address API.
+  void municipalities().then(full=>{
+    if(!full)return;
+    const currentPref=pref.value,currentCity=city.value;
+    for(const key of prefs){
+      data[key]=[...new Set([...data[key],...(full[key]||[])])].sort((a,b)=>String(a).localeCompare(String(b),'ja'));
+    }
+    options(city,data[currentPref],currentCity);
+  });
   button.addEventListener('click',async()=>{const pending=makeLocation(pref.value,city.value);button.disabled=true;button.textContent='地域情報を更新中…';feedback.className='region-feedback working';feedback.textContent='地域メニューへ切り替えています…';try{await Promise.resolve(onApply?.(pending));applied=pending;save(applied);status.textContent=`${applied.prefecture} ${applied.city}`;feedback.className='region-feedback success';feedback.textContent=`✓ ${applied.prefecture} ${applied.city}に変更しました`;setTimeout(()=>{if(feedback.classList.contains('success'))feedback.textContent='';},3000);}catch{feedback.className='region-feedback error';feedback.textContent=`地域情報を更新できませんでした。現在は${applied.prefecture} ${applied.city}の情報を表示しています。`;}finally{button.disabled=false;button.textContent='この地域を反映';}});
   return applied;
 }

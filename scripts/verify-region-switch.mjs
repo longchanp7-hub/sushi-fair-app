@@ -60,3 +60,52 @@ assert.equal(fm.availableInSelectedArea,true,'Musashimaru fallback catalog must 
 assert.match(ft.store?.storeName||'',/魚魚丸/);assert.match(fm.store?.storeName||'',/武蔵丸/);
 
 console.log('Toyohashi -> Sapporo five-chain, 47-prefecture fallback and local-store resilience regression passed.');
+const {initRegionSelector}=await import('../app/region.js');
+const key='sushiFairLocationV3';
+const originals=Object.fromEntries(['document','fetch','localStorage'].map(k=>[k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+const assign=(key,value)=>Object.defineProperty(globalThis,key,{configurable:true,value});
+function fixture(initial,fetchAddress){
+  const nodes=new Map(['prefectureSelect','citySelect','applyRegionBtn','regionStatus','regionFeedback'].map(id=>['#'+id,{
+    value:'',textContent:'',children:[],replaceChildren(...options){this.children=options;this.value=options.find(o=>o.selected)?.value||options[0]?.value||'';},
+    addEventListener(name,fn){this[name]=fn;}
+  }]));
+  const storage=new Map(initial?[[key,JSON.stringify(initial)]]:[]);
+  assign('document',{querySelector:id=>nodes.get(id),createElement:()=>({})});
+  assign('localStorage',{getItem:id=>storage.get(id),setItem:(id,value)=>storage.set(id,value)});
+  assign('fetch',(url,opts)=>url.startsWith('https:')?fetchAddress(opts):Promise.resolve({ok:true,json:async()=>stores}));
+  return {nodes,storage};
+}
+try {
+  // A server that sends headers but stalls the body must not block the home screen.
+  let signal, aborted;
+  const abortWait=new Promise(done=>{aborted=done;});
+  const stalled=fixture(null,opts=>{
+    signal=opts.signal;
+    return Promise.resolve({ok:true,json:()=>new Promise((_,reject)=>signal.addEventListener('abort',()=>{aborted();reject(signal.reason);}))});
+  });
+  assert.deepEqual(await initRegionSelector(),A);
+  assert.equal(signal.aborted,false,'must show Toyohashi before external request times out');
+  assert.equal(stalled.nodes.get('#regionStatus').textContent,'愛知県 豊橋市');
+  await abortWait;
+  assert.ok(signal.aborted,'stalled body download must be cancelled');
+
+  let deliver;
+  const remembered={prefecture:'愛知県',city:'東栄町',prefectureCode:'23'};
+  const healthy=fixture(remembered,()=>new Promise(done=>{deliver=done;}));
+  assert.deepEqual(await initRegionSelector(),remembered,'a city absent from fallback must not be forgotten');
+  const pref=healthy.nodes.get('#prefectureSelect'),city=healthy.nodes.get('#citySelect');
+  assert.equal(city.value,'東栄町');
+  pref.value='東京都';pref.change();city.value='八王子市';
+  deliver({ok:true,json:async()=>({'東京都':['新宿区','多摩市'],'愛知県':['豊橋市','東栄町']})});
+  await new Promise(done=>setImmediate(done));
+  assert.equal(pref.value,'東京都');
+  assert.equal(city.value,'八王子市','background update must preserve pending selection');
+  assert.ok(city.children.some(x=>x.value==='多摩市'),'live city list must augment fallback');
+  assert.deepEqual(JSON.parse(healthy.storage.get(key)),remembered,'address download must not apply pending selection');
+} finally {
+  for(const [key,descriptor] of Object.entries(originals)){
+    if(descriptor)Object.defineProperty(globalThis,key,descriptor);
+    else delete globalThis[key];
+  }
+}
+console.log('Non-blocking municipality startup, hung body cancellation, and live options upgrade regression passed.');
