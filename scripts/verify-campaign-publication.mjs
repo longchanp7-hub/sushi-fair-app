@@ -92,10 +92,18 @@ export async function main(argv=process.argv.slice(2)){
  const app=path.join(ROOT,'app'),local=JSON.parse(await fs.readFile(path.join(app,'data/fairs.json'),'utf8'));
  const inventoryPath=value('--inventory'),inventory=inventoryPath?JSON.parse(await fs.readFile(inventoryPath,'utf8')):null;
  const localResult=validateCatalog(local,inventory),localConcurrent=validateConcurrentCampaigns(local);
- const assetNames=['national.js','campaign-catalog.js','sw.js'];
+ const assetNames=['index.html','national.js','campaign-catalog.js','styles.css','sw.js'];
  const localAssets=Object.fromEntries(await Promise.all(assetNames.map(async name=>[name,await fs.readFile(path.join(app,name),'utf8')])));
  assert.match(localAssets['national.js'],/renderCampaignCatalog\(f\)/,'Main card renderer is not connected');
- assert.match(localAssets['sw.js'],/campaign-catalog\.js\?v=20260907/,'Offline campaign module not precached');
+ const versionedModules=[
+  localAssets['national.js'].match(/from ['"](\.\/campaign-catalog\.js\?v=[^'"]+)['"]/)?.[1],
+  localAssets['index.html'].match(/src=['"](\.\/national\.js\?v=[^'"]+)['"]/)?.[1],
+  localAssets['index.html'].match(/href=['"](\.\/styles\.css\?v=[^'"]+)['"]/)?.[1],
+ ];
+ for(const url of versionedModules){
+  assert.ok(url,'Versioned campaign module or stylesheet URL is missing');
+  assert.ok(localAssets['sw.js'].includes(`'${url}'`),`Offline asset not precached: ${url}`);
+ }
  if(argv.includes('--local')){console.log(JSON.stringify({localValidated:true,chains:localResult,concurrent:localConcurrent},null,2));return;}
  const input=value('--url');if(!input)throw new Error('--url or --local required');
  const base=new URL(input);assert.equal(base.protocol,'https:');if(!base.pathname.endsWith('/'))base.pathname+='/';

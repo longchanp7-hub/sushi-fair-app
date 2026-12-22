@@ -4,7 +4,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import * as cheerio from 'cheerio';
 import {source} from './source-registry.mjs';
-import {canonicalCampaignUrl as canonical, campaignPhase, catalogToday} from '../app/campaign-catalog.js';
+import {canonicalCampaignUrl as canonical, campaignPhase, catalogToday, campaignReviewExpired, distinctCampaigns, isNonFoodCampaignTitle} from '../app/campaign-catalog.js';
 export const SOURCES = {
   kappasushi:{indices:[source('kappasushi','campaigns'),'https://prtimes.jp/companyrdf.php?company_id=18731'],detail:u=>(u.hostname==='prtimes.jp'&&/\/main\/html\/rd\/p\/\d+\.000018731\.html$/.test(u.pathname))||(u.hostname==='www.kappasushi.jp'&&u.pathname!=='/'&&!/^\/(?:campaign_list|shop|support|info\/|202302_news|kappa-action)/.test(u.pathname))},
   tokubei:{indices:['https://www.nigirinotokubei.com/',source('tokubei','info')],detail:u=>u.hostname==='www.nigirinotokubei.com'&&/^\/info\/\d+\/?$/.test(u.pathname)},
@@ -78,7 +78,7 @@ export function discoverIndex(html,indexUrl,chain){
  return [...found.values()];
 }
 export function entryExclusion(e,previous=[],today=catalogToday()){
- if(irrelevant.test(e.fairName))return 'not_food_campaign';
+ if(irrelevant.test(e.fairName)||isNonFoodCampaignTitle(e.fairName))return 'not_food_campaign';
  if(e.sourceUrl!==NAGANO_TWO_PHASE_URL && campaignPhase(e,today)==='ended')return 'ended';
   // The official release's 10/22–11/11 second phase must survive the first period's expiration.
   if(e.sourceUrl===NAGANO_TWO_PHASE_URL && today>'2026-11-11')return 'ended';
@@ -160,8 +160,12 @@ export function parseDetail(html,entry,chain,today=catalogToday()){
     range={startDate:'2026-10-01',endDate:'2026-11-11'};
   }
  const datedFoodService=Boolean(range.startDate||range.endDate)&&campaignAction.test(`${title} ${body}`)&&foodServiceEvidence.test(`${title} ${body}`);
- const cat=category(title),phase=campaignPhase(range,today),campaignLike=eligible.test(title)||hasCampaignEvidence(title,lines)||datedFoodService;
- if((!campaignLike&&!entry.fromOfficialList)||irrelevant.test(title))return {excludedReason:'not_food_campaign',title};
+ const cat=category(title),phase=campaignPhase(range,today);
+ const foodTitle=/寿司|すし|鮨|しゃり|シャリ|ラーメン|おでん|アイス|カタラーナ|プリン|パフェ|ジュレ|りんご|おせち|恵方巻|海鮮|ぶり|鰤|ふぐ|かに|蟹|まぐろ|牛肉|和牛|貝|ほたて|うに|イクラ|いくら|サーモン|食べ放題/.test(title);
+ // The campaign index also links to evergreen store notices and marketing.
+ // A recognized food title/topic or specific food sales evidence is required.
+ const campaignLike=eligible.test(title)||datedFoodService||(foodTitle&&(entry.fromOfficialList||hasCampaignEvidence(title,lines)));
+ if(!campaignLike||irrelevant.test(title)||isNonFoodCampaignTitle(title))return {excludedReason:'not_food_campaign',title};
  if(phase==='ended')return {excludedReason:'ended',title,...range};
  if(range.startDate&&new Date(range.startDate)-new Date(today)>HORIZON*DAY)return {excludedReason:'beyond_45_day_horizon',title,...range};
  // Not 'ended': this older release simply cannot establish present availability by itself.
@@ -248,26 +252,38 @@ async function attachTokubeiRows(rows,today,fetcher){
  return report;
 }
 
-export async function collectChain(chain,previous=[],today=catalogToday(),fetcher=get){
+export async function collectChain(chain,previous=[],today=catalogToday(),fetcher=get,previousAnchors={}){
  const attemptedAt=new Date().toISOString(),indexResults=[],entries=new Map(),failures=[];
  for(const url of SOURCES[chain].indices){try{const html=await fetcher(url),links=discoverIndex(html,url,chain);if(!links.length)throw new Error('No announcement links: index structure may have changed');indexResults.push({url,status:'ok',count:links.length});for(const e of links){const id=e.identity||e.sourceUrl,old=entries.get(id);if(!old||e.indexText.length>old.indexText.length)entries.set(id,e);}}catch(e){indexResults.push({url,status:'failed',error:e.message});failures.push({url,error:e.message});}}
- const inventory=[],rows=[],now=Date.parse(attemptedAt),all=[];
+ const inventory=[],rows=[],now=Date.parse(attemptedAt),all=[],firstObserved={...previousAnchors};
  for(const e of entries.values()){const reason=entryExclusion(e,previous,today);if(reason)inventory.push({...e,excludedReason:reason});else all.push(e);}
  if(all.length>MAX_DETAILS)throw new Error(`${chain}: ${all.length} in-scope links exceed scan limit ${MAX_DETAILS}; coverage is not complete`);
  await pool(all,async e=>{
-  try{const row=parseDetail(await fetcher(e.sourceUrl),e,chain,today);if(row.excludedReason){inventory.push({...e,...row});return;}rows.push(row);inventory.push({sourceUrl:e.sourceUrl,fairName:row.fairName,expected:true,id:row.id});}
+  try{const row=parseDetail(await fetcher(e.sourceUrl),e,chain,today);if(row.excludedReason){inventory.push({...e,...row});return;}
+    const old=previous.find(x=>x.id===row.id);
+    row.firstObservedOn=firstObserved[row.id]||old?.firstObservedOn||old?.lastConfirmedAt?.slice(0,10)||today;
+    if(!row.startDate&&!row.endDate)firstObserved[row.id]=row.firstObservedOn;
+    if(campaignReviewExpired(row,today)){inventory.push({...e,excludedReason:'current_status_unconfirmed'});return;}
+    rows.push(row);inventory.push({sourceUrl:e.sourceUrl,fairName:row.fairName,expected:true,id:row.id});}
   catch(error){
    failures.push({url:e.sourceUrl,error:error.message});
-   const id=`${chain}-${key(e.identity||e.sourceUrl)}`,old=previous.find(x=>x.id===id&&freshPrevious(x,now)&&campaignPhase(x,today)!=='ended');
+   const id=`${chain}-${key(e.identity||e.sourceUrl)}`,old=previous.find(x=>x.id===id&&freshPrevious(x,now)&&campaignPhase(x,today)!=='ended'&&!isNonFoodCampaignTitle(x.fairName)&&!campaignReviewExpired(x,today));
    if(old){rows.push({...old,retainedFromPrevious:true});inventory.push({sourceUrl:e.sourceUrl,expected:true,id});}
-   else if(eligible.test(e.fairName)||e.fromOfficialList){rows.push({id,fairName:e.fairName,sourceUrl:e.sourceUrl,indexUrl:e.indexUrl,startDate:e.startDate,endDate:e.endDate,category:category(e.fairName),scopeNote:'詳細ページの取得に失敗しました。公式の対象店舗・利用条件を確認してください。',items:[],itemStatus:'unavailable',metadataStatus:'partial',lastConfirmedAt:null});inventory.push({sourceUrl:e.sourceUrl,expected:true,id});}
    else inventory.push({sourceUrl:e.sourceUrl,unresolved:true,error:error.message});
   }
  });
- if(failures.length)for(const old of previous)if(freshPrevious(old,now)&&campaignPhase(old,today)!=='ended'&&!rows.some(x=>x.id===old.id)&&!inventory.some(x=>canonical(x.sourceUrl)===canonical(old.sourceUrl)&&x.excludedReason))rows.push({...old,retainedFromPrevious:true});
+ if(failures.length)for(const old of previous)if(freshPrevious(old,now)&&campaignPhase(old,today)!=='ended'&&!isNonFoodCampaignTitle(old.fairName)&&!campaignReviewExpired(old,today)&&!rows.some(x=>x.id===old.id)&&!inventory.some(x=>canonical(x.sourceUrl)===canonical(old.sourceUrl)&&x.excludedReason))rows.push({...old,retainedFromPrevious:true});
+ const distinct=distinctCampaigns(rows);
+ const kept=new Set(distinct.map(x=>x.id));
+ for(const proof of inventory)if(proof.expected&&!kept.has(proof.id)){
+  proof.expected=false;
+  proof.excludedReason='duplicate_campaign';
+ }
+ rows.splice(0,rows.length,...distinct);
  const recurringDayCoverage=chain==='tokubei'?await attachTokubeiRows(rows,today,fetcher):null;
  rows.sort((a,b)=>String(a.startDate||'').localeCompare(String(b.startDate||''))||a.id.localeCompare(b.id));
- const coverage={version:1,state:failures.length||inventory.some(x=>x.unresolved)?'partial':'complete',attemptedAt,indices:indexResults,expectedUrls:[...new Set(inventory.filter(x=>x.expected).map(x=>x.sourceUrl))].sort(),expectedIds:inventory.filter(x=>x.expected).map(x=>x.id).sort(),failures,inventory:inventory.sort((a,b)=>a.sourceUrl.localeCompare(b.sourceUrl)),horizonDays:HORIZON,feedLookbackDays:LOOKBACK,openEndedReleaseReviewAfterDays:RECENT_OPEN_RELEASE,unconfirmedUrls:inventory.filter(x=>x.excludedReason==='current_status_unconfirmed').map(x=>x.sourceUrl)};
+ if(rows.length>30)console.warn(`::warning::${chain} has ${rows.length} accepted campaign records; review official source structure and classification`);
+ const coverage={version:2,state:failures.length||inventory.some(x=>x.unresolved)?'partial':'complete',attemptedAt,indices:indexResults,expectedUrls:[...new Set(inventory.filter(x=>x.expected).map(x=>x.sourceUrl))].sort(),expectedIds:inventory.filter(x=>x.expected).map(x=>x.id).sort(),failures,inventory:inventory.sort((a,b)=>a.sourceUrl.localeCompare(b.sourceUrl)),horizonDays:HORIZON,feedLookbackDays:LOOKBACK,openEndedReleaseReviewAfterDays:RECENT_OPEN_RELEASE,acceptedCount:rows.length,abnormalCount:rows.length>30,firstObserved,unconfirmedUrls:inventory.filter(x=>x.excludedReason==='current_status_unconfirmed').map(x=>x.sourceUrl)};
  return {rows,coverage,recurringDayCoverage};
 }
 export function verifyCoverage(data,inventory){
@@ -290,7 +306,8 @@ export async function main(argv=process.argv.slice(2)){
  const previous=process.env.PREVIOUS_FAIRS?JSON.parse(await fs.readFile(process.env.PREVIOUS_FAIRS,'utf8')):data,inventory={};
  for(const id of Object.keys(SOURCES)){
   const chain=data.chains.find(x=>x.chain===id);if(!chain)throw new Error(`${id}: chain missing`);
-  const result=await collectChain(id,previous.chains?.find(x=>x.chain===id)?.campaignCatalog||[],value('--today')||catalogToday());
+  const prior=previous.chains?.find(x=>x.chain===id);
+  const result=await collectChain(id,prior?.campaignCatalog||[],value('--today')||catalogToday(),get,prior?.campaignCoverage?.firstObserved);
   chain.campaignCatalog=result.rows;chain.campaignCoverage=result.coverage;if(id==='tokubei')chain.recurringDayCoverage=result.recurringDayCoverage;inventory[id]=result.coverage;
   if(result.coverage.state!=='complete')console.warn(`::warning::${id} announcement coverage is partial; do not claim completeness`);
   console.log(JSON.stringify({chain:id,coverage:result.coverage.state,indices:result.coverage.indices,failures:result.coverage.failures,unconfirmed:result.coverage.unconfirmedUrls.length,campaigns:result.rows.map(x=>({id:x.id,title:x.fairName,start:x.startDate,end:x.endDate,url:x.sourceUrl,itemCount:x.items.length,items:/トロの日/.test(x.fairName)?x.items:undefined}))}));

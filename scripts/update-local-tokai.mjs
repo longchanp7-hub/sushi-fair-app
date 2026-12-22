@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import * as cheerio from 'cheerio';
 
 const ROOT=path.resolve(new URL('..',import.meta.url).pathname);
@@ -30,9 +31,74 @@ const musashimaruHighlights=(menu,imageUrl=null)=>[
   {name:'釣り魚・国産食材の寿司',priceFrom:null,note:'最新ネタは公式メニュー・店頭で確認',sourceUrl:'https://www.634-jp.com/musashimaru.html',sourceType:'official_brand_page',imageUrl}
 ];
 
+const TOTO_FLYERS='https://totomaru.ec-design.co.jp/flyers';
+
+export function findTotomaruFlyerLinks(html,today=TODAY()){
+  const $=cheerio.load(html),links=new Map();
+  $('.flyers_list a[href]').each((_,el)=>{
+    const node=$(el),url=abs(node.attr('href'),TOTO_FLYERS),dates=readFlyerDates(node.find('time').text());
+    if(!url||new URL(url).origin!==new URL(TOTO_FLYERS).origin||
+       !/^\/flyers\/detail\/[0-9a-f-]{36}(?:\/\d+)?$/.test(new URL(url).pathname)||
+       !dates||dates.endDate<today||!/店内飲食|店内メニュー/.test(clean(node.text()))||
+       /(?:お持ち帰り|テイクアウト|ご自宅)/.test(clean(node.text())))return;
+    links.set(url,{url,...dates});
+  });
+  return [...links.values()].sort((a,b)=>Number(a.startDate>today)-Number(b.startDate>today)||b.startDate.localeCompare(a.startDate));
+}
+
+function readFlyerDates(value){
+  const m=clean(value).match(/^(20\d\d)\/(\d{1,2})\/(\d{1,2})\s*[〜～–-]\s*(20\d\d)\/(\d{1,2})\/(\d{1,2})$/);
+  if(!m)return null;
+  const startDate=iso(m[1],m[2],m[3]),endDate=iso(m[4],m[5],m[6]);
+  return startDate<=endDate?{startDate,endDate}:null;
+}
+
+export function parseTotomaruFlyer(html,entry,today=TODAY()){
+  const $=cheerio.load(html), title=clean($('header#title h1').first().text());
+  const dates=readFlyerDates($('header#title time').first().text());
+  if(!dates||dates.startDate!==entry.startDate||dates.endDate!==entry.endDate||dates.endDate<today||
+      !/店内飲食|店内メニュー/.test(title)||!/(?:春|夏|秋|冬|期間限定|旬|フェア)/.test(title)||
+      !/全店舗対象/.test($('#flyersDetail .flyersDetail_shopList--shopName').text()))return null;
+  const raw=clean($('#flyersDetail .flyers_contents p.txt').first().text());
+  // A quoted ingredient plus a quoted cooking descriptor is not two products.
+  const itemText=raw.replace(/「([^」]+)」[^。！？「」]{0,40}を「にぎり」/g,'「$1のにぎり」')
+    .replace(/(?:県産の|自慢の|新鮮な)([^「」！？。]{2,16})を「にぎり」/g,'「$1のにぎり」');
+  const names=[...itemText.matchAll(/[「『]([^」』]{2,42})[」』]/g)]
+    .map(m=>clean(m[1])).filter(name=>totomaruProductName(name)&&/にぎり|三昧|鍋|天ぷら|軍艦|寿司|パフェ|焼き|食べ比べ|丼|茶碗蒸し|寒さば/.test(name));
+  const items=dedupe(names.map(name=>({...item(name,null,dates,entry.url),saleStatus:dates.startDate>today?'upcoming':'active'}))).slice(0,12);
+  if(!items.length)return null;
+  const hero=abs($('#flyersDetail .flyers_contents .image_area img').first().attr('src'),entry.url);
+  const imageUrl=hero&&new URL(hero).origin==='https://cos.ec-design.co.jp'&&new URL(hero).pathname.startsWith('/ec-design-totomaru-prd/flyers/')?hero:null;
+  return {fairName:title,...dates,items,imageUrl,sourceUrl:entry.url};
+}
+
+export async function fetchTotomaruFlyer(getPage=get,today=TODAY()){
+  const entries=findTotomaruFlyerLinks(await getPage(TOTO_FLYERS),today);
+  for(const entry of entries.slice(0,4)){
+    const parsed=parseTotomaruFlyer(await getPage(entry.url),entry,today);
+    if(parsed)return parsed;
+  }
+  return null;
+}
+
+function withTotomaruFlyer(chain,flyer){
+  return {...chain,...flyer, status:'ok',message:null,dataScope:'local_official_flyer',
+    menuHighlights:flyer.items.slice(0,3).map(x=>({name:x.name,price:null,sourceUrl:x.sourceUrl,sourceType:'official_flyer_item',imageUrl:flyer.imageUrl})),
+    campaigns:[{...flyer,id:'totomaru-flyer-'+flyer.startDate,verified:true}],
+    priceNote:'開催期間・商品名は公式掲載。価格は推測せず、地域・店舗別の詳細は公式で確認。'
+  };
+}
+
 async function totomaru(){
   const home='https://www.comline.co.jp/totomaru/',menu='https://www.comline.co.jp/totomaru/menu/';
   try{
+    let flyer=null;
+    try{flyer=await fetchTotomaruFlyer();}catch(error){console.warn('Totomaru official seasonal flyers unavailable: '+error.message);}
+    if(flyer)return withTotomaruFlyer({
+      chain:'totomaru',group:'local_tokai',storeName:'選択地域',storeUrl:'https://www.comline.co.jp/shoplist/',
+      officialActionLabel:'店舗・順番待ちを公式で確認',officialActionUrl:'https://www.comline.co.jp/shoplist/',
+      regionalModel:{strategyKey:'exactLocalStore',label:'選択市町村の実店舗',priceVariesByLocation:true},
+    },flyer);
     const [html,menuHtml]=await Promise.all([get(home),get(menu).catch(()=>null)]),$=cheerio.load(html),campaigns=[];
     $('h2,h3,h4').each((_,el)=>{const title=clean($(el).text());if(!/旬|期間限定|おすすめ|フェア|祭/.test(title))return;let block=$(el).parent();let text=clean(block.text());if(text.length>5000)text=text.slice(0,5000);const dates=range(text);if(!active(dates))return;const names=[...text.matchAll(/[「『]([^」』]{2,42})[」』]/g)].map(m=>clean(m[1])).filter(totomaruProductName);const items=dedupe(names.map(n=>item(n,null,dates,menu))).slice(0,12);const imageUrl=nearbyOfficialImage($,el,home);if(items.length||title)campaigns.push({fairName:title||'旬のおすすめ',...dates,items,sourceUrl:menu,imageUrl});});
     const uniqueCampaigns=[...new Map(campaigns.map(c=>[c.fairName,c])).values()].slice(0,6);
@@ -65,4 +131,5 @@ async function tokubei(){
 }
 
 async function main(){const fairs=JSON.parse(await fs.readFile(FAIR_PATH,'utf8'));const locals=await Promise.all([totomaru(),musashimaru(),tokubei()]);const ids=new Set(locals.map(x=>x.chain));fairs.chains=(fairs.chains||[]).filter(x=>!ids.has(x.chain)).map(x=>({...x,group:'national'}));fairs.chains.push(...locals);await fs.writeFile(FAIR_PATH,JSON.stringify(fairs,null,2)+'\n');console.log('Updated local Tokai fairs only:',locals.map(x=>`${x.chain}:${x.items.length}/${x.campaigns?.length||0} campaigns/${x.menuHighlights?.length||0} highlights/${x.imageUrl?'image':'no-image'}/${x.status}`).join(', '));}
-if(process.argv.includes('--self-test')){const r=range('2026年8月18日（火）～11月3日（火・祝）');if(r.startDate!=='2026-08-18'||r.endDate!=='2026-11-03')throw new Error('range parser self-test failed');const pairs=parsePricedText('さんま 480円 まぐろ 300円',r,'https://example.test');if(pairs.length!==2||pairs[0].price!==480||pairs[1].price!==300||!pairs[0].sourceUrl)throw new Error('priced product parser self-test failed');const mh=musashimaruHighlights('https://www.634-jp.com/musashimaru-menu.html','https://example.test/sushi.webp');if(mh.length<2||mh[0].priceFrom!==176||!/店内寿司メニュー/.test(mh[0].name)||!mh.every(x=>x.imageUrl))throw new Error('Musashimaru menu highlight self-test failed');if(!tokubeiMainFoodNotice('生サーモン・さんま・かつお 秋の味覚祭り'))throw new Error('Tokubei current food fair classifier failed');if(tokubeiMainFoodNotice('2大特典で超お得！秋のお持ち帰りすし祭り'))throw new Error('Tokubei takeout notice leaked into main food fair');if(!TOTOMARU_EVENT_TEXT.test('カツオわら焼きパフォーマンス'))throw new Error('Totomaru event filter self-test failed');if(totomaruProductName('北の恵み 北海道フェア')||!totomaruProductName('蝦夷鹿ロースにぎり'))throw new Error('Totomaru festival heading parsed as product');console.log('Local Tokai fair adapter self-tests passed.');}else await main();
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+if(process.argv.includes('--self-test')){const r=range('2026年8月18日（火）～11月3日（火・祝）');if(r.startDate!=='2026-08-18'||r.endDate!=='2026-11-03')throw new Error('range parser self-test failed');const pairs=parsePricedText('さんま 480円 まぐろ 300円',r,'https://example.test');if(pairs.length!==2||pairs[0].price!==480||pairs[1].price!==300||!pairs[0].sourceUrl)throw new Error('priced product parser self-test failed');const mh=musashimaruHighlights('https://www.634-jp.com/musashimaru-menu.html','https://example.test/sushi.webp');if(mh.length<2||mh[0].priceFrom!==176||!/店内寿司メニュー/.test(mh[0].name)||!mh.every(x=>x.imageUrl))throw new Error('Musashimaru menu highlight self-test failed');if(!tokubeiMainFoodNotice('生サーモン・さんま・かつお 秋の味覚祭り'))throw new Error('Tokubei current food fair classifier failed');if(tokubeiMainFoodNotice('2大特典で超お得！秋のお持ち帰りすし祭り'))throw new Error('Tokubei takeout notice leaked into main food fair');if(!TOTOMARU_EVENT_TEXT.test('カツオわら焼きパフォーマンス'))throw new Error('Totomaru event filter self-test failed');if(totomaruProductName('北の恵み 北海道フェア')||!totomaruProductName('蝦夷鹿ロースにぎり'))throw new Error('Totomaru festival heading parsed as product');const flyerPath='/flyers/detail/1a0fedf6-1e68-4b88-9977-cf3cf14e28ed/1';const flyerLink=findTotomaruFlyerLinks('<ul class="flyers_list"><li><a href="'+flyerPath+'"><time>2026/12/11 〜 2027/03/11</time>冬メニュー（店内飲食）</a></li></ul>','2026-12-22')[0];const flyerHtml='<header id="title"><h1>冬メニュー（店内飲食）</h1><time>2026/12/11 〜 2027/03/11</time></header><section id="flyersDetail"><section class="flyers_contents"><p class="txt">愛媛または三重県産の「寒ぶり」を「にぎり」はもちろん、「寒ぶり三昧」もあります。</p></section><span class="flyersDetail_shopList--shopName">全店舗対象</span></section>';const flyer=parseTotomaruFlyer(flyerHtml,flyerLink,'2026-12-22');if(flyer?.endDate!=='2027-03-11'||flyer.items.map(x=>x.name).join('|')!=='寒ぶりのにぎり|寒ぶり三昧'||parseTotomaruFlyer(flyerHtml,flyerLink,'2027-03-12'))throw new Error('Validated seasonal flyer parser failed');console.log('Local Tokai fair adapter self-tests passed.');}else await main();}

@@ -31,6 +31,101 @@ const clean=(v)=>String(v||'').replace(/\s+/g,' ').trim();
 const todayJst=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const source=(entry,url)=>entry?.sourceUrl===url&&entry.itemStatus==='parsed'&&!entry.retainedFromPrevious&&entry.items?.length>0;
 
+const KAPPA_MENU_URL='https://www.kappasushi.jp/menu2';
+const KAPPA_MENU_FILES=['categorylist.json','menulist.json'];
+const iso=value=>/^\d{4}-\d{2}-\d{2}(?: |T|$)/.test(String(value??''))?value.slice(0,10):null;
+const daySpan=(start,end)=>(Date.parse(end+'T00:00:00Z')-Date.parse(start+'T00:00:00Z'))/86400000;
+const menuText=value=>clean(String(value??'').replace(/<br\s*\/?\s*>/gi,' ').replace(/<[^>]*>/g,' '));
+
+function officialProductImage(value){
+  try{
+    const url=new URL(value,KAPPA_MENU_URL);
+    return url.origin===new URL(KAPPA_MENU_URL).origin&&/^\/master_data\/img\/bs_products\/[^/]+\/[^/]+\.(?:png|jpe?g|webp)$/i.test(url.pathname)?url.href:null;
+  }catch{return null;}
+}
+
+// The published menu page uses these public product/category JSON files. Require
+// membership in the limited-time category; never scan every menu/announcement.
+export function parseKappaLimitedMenu(categoryResponse, productResponse, today=todayJst()){
+  const categories=categoryResponse?.BrandCategory;
+  const products=productResponse?.Product;
+  if(!Array.isArray(categories)||!Array.isArray(products))throw new Error('Kappa official menu schema changed');
+  const limited=categories.filter(c=>clean(c.category_name)==='期間限定ネタ');
+  if(limited.length!==1||!Array.isArray(limited[0].product_lists))throw new Error('Kappa official limited menu category missing or ambiguous');
+  const codes=[...new Set(limited[0].product_lists.map(String))];
+  if(codes.length>65||products.length>2500)throw new Error('Kappa official menu count out of expected bounds');
+  const byCode=new Map(products.map(row=>[String(row.code),row]));
+  if(codes.some(code=>!byCode.has(code)))throw new Error('Kappa official category references missing products');
+  const byName=new Map();
+  for(const code of codes){
+    const row=byCode.get(code);
+    const name=menuText(row.name);
+    const startDate=iso(row.release_date);
+    const endDate=iso(row.close_date);
+    const price=Number(row.sell_price_tax10per);
+    // More than 180 days is characteristic of persistent menu entries, not a
+    // confirmed seasonal sale window. Leave them on the chain's main menu.
+    if(!name||name.length>110||!Number.isInteger(price)||price<=0||price>10000||
+       !startDate||!endDate||startDate>today||endDate<today||daySpan(startDate,endDate)<0||daySpan(startDate,endDate)>180||
+       /テイクアウト専用|お持ち帰り用|三俣店では|地域限定|店舗限定|[東西]日本限定|北海道限定/.test(name+' '+menuText(row.comment)))continue;
+    const key=name.normalize('NFKC');
+    const item={name,price,priceType:'from',startDate,endDate,sourceUrl:KAPPA_MENU_URL,
+      imageUrl:officialProductImage(row.image_url),saleStatus:'active',scrapeStatus:'ok'};
+    if(!byName.has(key))byName.set(key,item);
+  }
+  return [...byName.values()];
+}
+
+export function reconcileKappaLimitedMenu(data, items, today=todayJst()){
+  const chain=(data.chains||[]).find(c=>c.chain==='kappasushi');
+  if(!chain)return false;
+  const currentDatedRelease=chain.startDate&&chain.endDate&&chain.startDate<=today&&today<=chain.endDate&&
+    /^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/\d+\.000018731\.html$/.test(chain.officialCampaignUrl||chain.sourceUrl||'');
+  if(currentDatedRelease)return false;
+  if(items===null){
+    // Wash out stale prior content on fetch failure only after seven days,
+    // without implying that the store has no active offers.
+    const checked=chain.officialMenuCheckedAt||chain.startDate;
+    if(!chain.endDate&&(!checked||daySpan(checked,today)<=7)&&chain.startDate!==null)return false;
+    if(chain.endDate&&chain.endDate>=today)return false;
+  }
+  const rows=items||[];
+  const latest=rows.reduce((date,x)=>x.startDate>date?x.startDate:date,'');
+  const featured=rows.find(x=>x.startDate===latest&&/蟹|まぐろ|ぶり|寿司|にぎり/.test(x.name)&&x.imageUrl)||rows.find(x=>x.imageUrl)||rows[0];
+  const distinctStarts=new Set(rows.map(r=>r.startDate)),distinctEnds=new Set(rows.map(r=>r.endDate));
+  Object.assign(chain,{
+    fairName:rows.length?'期間限定ネタ（店内）':'公式メニュー',
+    startDate:distinctStarts.size===1?rows[0].startDate:null,
+    endDate:distinctEnds.size===1?rows[0].endDate:null,
+    campaignPhase:rows.length?'active':'unknown',
+    status:items===null?'warning':'ok',
+    message:items===null?'現在の期間限定ネタを公式メニューから取得できませんでした。':null,
+    items:rows,sourceUrl:KAPPA_MENU_URL,
+    officialCampaignTitle:rows.length?'期間限定ネタ（店内）':null,officialCampaignUrl:KAPPA_MENU_URL,
+    dataScope:'official_limited_menu',priceNote:rows.length?'公式の店内飲食税込価格（〜）。店舗・在庫により価格や取扱いが異なります。販売期間は商品ごとに表示。':null,
+    imageUrl:featured?.imageUrl||null,representativeImageUrl:featured?.imageUrl||null,
+    representativeImageProduct:featured?.name||null,representativeImagePage:featured?.imageUrl?KAPPA_MENU_URL:null,
+    representativeImageSource:featured?.imageUrl?'official_limited_menu':null,
+    ...(items!==null?{officialMenuCheckedAt:today}:{})
+  });
+  chain.campaigns=(chain.campaigns||[]).filter(row=>{
+    if(row.endDate)return row.endDate>=today;
+    const checked=iso(row.officialMenuCheckedAt||row.lastSeenAt||row.lastVerifiedAt||row.startDate);
+    return checked&&daySpan(checked,today)<=7;
+  });
+  return true;
+}
+
+async function loadLimitedMenu(today){
+  const results=await Promise.all(KAPPA_MENU_FILES.map(async file=>{
+    const url=new URL('/master_data/json/'+file,KAPPA_MENU_URL);
+    const r=await fetch(url,{signal:AbortSignal.timeout(15000),headers:{accept:'application/json','accept-language':'ja-JP,ja;q=0.9'}});
+    if(!r.ok||new URL(r.url).origin!==url.origin)throw new Error('Official Kappa menu not available: '+r.status);
+    return r.json();
+  }));
+  return parseKappaLimitedMenu(...results,today);
+}
+
 export function repairKanburi(row) {
   const sourceUrl='https://prtimes.jp/main/html/rd/p/000001262.000018731.html';
   if(row?.sourceUrl!==sourceUrl||row.startDate!=='2026-11-26'||row.endDate!=='2026-12-16'||!Array.isArray(row.items)||row.retainedFromPrevious)return false;
@@ -194,13 +289,46 @@ function selfTest(){
   assert.equal(repairKanburi(broken),true);
   assert.deepEqual(broken.items.map(i=>[i.name,i.price,i.priceType]),[["国産 活〆寒ぶり",176,"from"],["国産 活〆寒ぶり ～高知県産柚子とポン酢ジュレ～",110,"listed"],["国産 活〆寒ぶり 島寿司風",110,"listed"],["国産 活〆寒ぶり 焦がし醤油炙り",209,"from"],["国産 活〆寒ぶり 白鉄火巻",253,"listed"],["国産 活〆寒ぶりはらみの漁師風",209,"listed"],["贅沢“大切り”三昧",407,"from"],["国産 活〆寒ぶり味わい小丼 ～漬け・はらみ・ぶつ盛り～",869,"listed"],["国産 活〆寒ぶり味わい小丼セット ～漬け・はらみ・ぶつ盛り～",1289,"listed"],["冬の旨ネタ5貫プレート",759,"listed"]]);
   assert.equal(repairKanburi(broken),false,'Repair is idempotent');
+  const day='2026-12-22';
+  const category={BrandCategory:[{category_name:'期間限定ネタ',product_lists:['a','b','c','d','e','f','a']}]};
+  const row=(code,name,extra)=>({code,name,sell_price_tax10per:'407',release_date:'2026-12-17 00:00:00',close_date:'2027-01-06 21:00:00',image_url:'/master_data/img/bs_products/11368/p11368_6.png',...extra});
+  const meals={Product:[
+    row('a','生本ずわい蟹<br>握り'),
+    row('b','前の季節',{close_date:'2026-12-21 21:00:00'}),
+    row('c','次の季節',{release_date:'2026-12-23 00:00:00'}),
+    row('d','お持ち帰り用 スイーツ'),
+    row('e','事実上定番',{close_date:'2028-01-12 21:00:00'}),
+    row('f','いくら',{image_url:'https://other.invalid/logo.png'}),
+    row('g','カテゴリ外の定番'),
+  ]};
+  const limited=parseKappaLimitedMenu(category,meals,day);
+  assert.deepEqual(limited.map(x=>[x.name,x.price,x.endDate]),[['生本ずわい蟹 握り',407,'2027-01-06'],['いくら',407,'2027-01-06']]);
+  assert.equal(limited[1].imageUrl,null);
+  assert.equal(reconcileKappaLimitedMenu(mk(),limited,day),true);
+  const refreshed=mk();
+  reconcileKappaLimitedMenu(refreshed,limited,day);
+  assert.match(refreshed.chains[0].representativeImageUrl,/11368/);
+  assert.equal(refreshed.chains[0].officialMenuCheckedAt,day);
+  assert.equal(reconcileKappaLimitedMenu(refreshed,null,day),false,'Do not erase a recently verified sale on temporary fetch failure');
+  const staleOld=mk();
+  assert.equal(reconcileKappaLimitedMenu(staleOld,null,day),true);
+  assert.equal(staleOld.chains[0].status,'warning');
+  assert.equal(staleOld.chains[0].representativeImageUrl,null);
+  assert.throws(()=>parseKappaLimitedMenu({BrandCategory:[]},meals,day),/category/);
   console.log('Kappa official current fair and Nagano phase separation self-tests passed.');
 }
 
 export async function main(argv=process.argv.slice(2)){
   if(argv.includes('--self-test'))return selfTest();
   const data=JSON.parse(await fs.readFile(FAIR,'utf8'));
-  const result=reconcileKappaOfficial(data,argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst());
+  const today=argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst();
+  const result=reconcileKappaOfficial(data,today);
+  if(!result.promoted){
+    let items=null;
+    try{items=await loadLimitedMenu(today);}
+    catch(error){console.warn('::warning title=Kappa official limited menu::'+error.message);}
+    result.officialLimitedMenu=reconcileKappaLimitedMenu(data,items,today);
+  }
   await fs.writeFile(FAIR,JSON.stringify(data,null,2)+'\n');
   console.log('Kappa official release reconciliation: '+JSON.stringify(result));
 }

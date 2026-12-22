@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import * as cheerio from 'cheerio';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
@@ -18,7 +19,7 @@ const SOURCES = {
   uobei: {
     companyId: '20954',
     companySuffix: '000020954',
-    verifiedCurrentUrl: 'https://prtimes.jp/main/html/rd/p/000000246.000020954.html',
+    verifiedCurrentUrl: 'https://prtimes.jp/main/html/rd/p/000000253.000020954.html',
     officialFairUrl: 'https://www.uobei.info/menu/',
     fallbackFairName: '魚べい期間限定フェア',
   },
@@ -114,7 +115,7 @@ function findReleaseRange(lines, year) {
 }
 
 function isActive(range, today = jstTodayKey()) {
-  return Boolean(range?.startDate && range.startDate <= today && (!range.endDate || today <= range.endDate));
+  return Boolean(range?.startDate && range.startDate <= today && (range.endDate ? today <= range.endDate : (Date.parse(today)-Date.parse(range.startDate))/86400000 <= 35));
 }
 
 function parsePricedLine(line) {
@@ -161,6 +162,54 @@ function findFairName(title, body, fallback) {
   return clean(bare?.[1] || fallback);
 }
 
+const UOBEI_TAKEOUT='https://prtimes.jp/main/html/rd/p/000000252.000020954.html';
+
+export function pickUobeiPressImage(html,sourceUrl){
+  const expected=new URL(sourceUrl).pathname.match(/^\/main\/html\/rd\/p\/0*(\d+)\.000020954\.html$/)?.[1];
+  if(!expected)return null;
+  const $=cheerio.load(html);
+  const candidates=[$('meta[property="og:image"]').attr('content'),...$('article img[src]').map((_,el)=>$(el).attr('src')).get()];
+  for(const candidate of candidates){
+    const image=absoluteUrl(candidate,sourceUrl);
+    if(image&&new URL(image).origin==='https://prcdn.freetls.fastly.net'&&new URL(image).pathname.startsWith('/release_image/20954/'+expected+'/'))return image;
+  }
+  return null;
+}
+
+export function applyUobeiPressImage(chain,html,sourceUrl){
+  const hero=pickUobeiPressImage(html,sourceUrl);
+  if(!hero)return false;
+  Object.assign(chain,{ imageUrl:hero, representativeImageUrl:hero, representativeImagePage:sourceUrl,
+    representativeImageProduct:chain.fairName, representativeImageSource:'official_food_or_fair_image'});
+  return true;
+}
+
+export function parseUobeiTakeout(html,sourceUrl,today=jstTodayKey()){
+  const $=cheerio.load(html),title=clean($('meta[property="og:title"]').attr('content')||$('h1').first().text());
+  const lines=pageLines(html);
+  const rangeLine=lines.findIndex(line=>/^[■●・\s]*(?:販売|受取)期間\s*$/.test(line));
+  if(rangeLine<0||!/テイクアウト|持ち帰り|冬の特別セット/.test(title)||!/全国の魚べい/.test(lines.join(' ')))return null;
+  const range=parseDateRange(lines.slice(rangeLine,rangeLine+3).join(' '),Number(today.slice(0,4)));
+  if(!range.startDate||!range.endDate||range.endDate<today||(Date.parse(range.startDate)-Date.parse(today))/86400000>35)return null;
+  const match=title.match(/[「『]([^」』]+セット)[」』]/);
+  if(!match)return null;
+  const name=match[1];
+  const items=[];
+  const targetStart=lines.findIndex(line=>line.includes(name)&&/概要/.test(line));
+  const otherStart=lines.findIndex((line,i)=>i>targetStart&&/豪華特選セット.+概要/.test(line));
+  const target=targetStart<0?[]:lines.slice(targetStart,otherStart===-1?undefined:otherStart);
+  for(const line of target){
+    const price=line.match(/税込\s*([\d,]+)\s*円/);
+    const people=line.match(/([1-9])\s*人前/);
+    if(price&&people)items.push({name:name+' '+people[1]+'人前',price:Number(price[1].replace(/,/g,'')),...range,sourceUrl});
+  }
+  return {id:'uobei-press-'+new URL(sourceUrl).pathname.match(/\/p\/0*(\d+)\./)?.[1],
+    fairName:name,category:'takeout',...range,campaignPhase:range.startDate>today?'upcoming':'active',
+    items:dedupeItems(items),sourceUrl,imageUrl:pickUobeiPressImage(html,sourceUrl),
+    scopeNote:'魚べい・元気寿司の期間限定お持ち帰り商品。店舗により取扱い・価格が異なります。',
+    verified:true,itemStatus:items.length?'parsed':'unavailable'};
+}
+
 function parseRelease(html, chain, sourceUrl, today = jstTodayKey()) {
   const config = SOURCES[chain];
   const $ = cheerio.load(html);
@@ -168,6 +217,7 @@ function parseRelease(html, chain, sourceUrl, today = jstTodayKey()) {
   const body = lines.join(' ');
   const title = clean($('meta[property="og:title"]').attr('content') || $('h1').first().text() || lines[0] || '');
   const year = Number(body.match(/(20\d{2})\s*年/)?.[1] || today.slice(0, 4));
+  if(chain==='uobei'&&/テイクアウト|お持ち帰り|冬の特別セット/.test(title))return null;
   const range = findReleaseRange(lines, year);
   if (!isActive(range, today)) return null;
 
@@ -191,7 +241,7 @@ function parseRelease(html, chain, sourceUrl, today = jstTodayKey()) {
   const unique = dedupeItems(items).slice(0, 40);
   if (!unique.length) return null;
 
-  return {
+  const release={
     chain,
     fairName: findFairName(title, body, config.fallbackFairName),
     startDate: range.startDate,
@@ -205,6 +255,8 @@ function parseRelease(html, chain, sourceUrl, today = jstTodayKey()) {
     priceNote: '公式発表の掲載価格です。地域・店舗により価格や取扱いが異なる場合があります。',
     dataScope: 'national_official_release',
   };
+  if(chain==='uobei')applyUobeiPressImage(release,html,sourceUrl);
+  return release;
 }
 
 function discoverReleaseUrls(indexHtml, config, indexUrl) {
@@ -305,6 +357,14 @@ async function main() {
     }
   }
 
+  if(byChain.uobei){
+    const supplemental=(byChain.uobei.campaigns||[]).filter(c=>c.sourceUrl!==UOBEI_TAKEOUT&&(!c.endDate||c.endDate>=today));
+    try{
+      const takeout=parseUobeiTakeout(await fetchHtml(UOBEI_TAKEOUT,1),UOBEI_TAKEOUT,today);
+      if(takeout)supplemental.push(takeout);
+    }catch(error){console.warn('Uobei official takeout announcement unavailable: '+error.message);}
+    byChain.uobei.campaigns=supplemental;
+  }
   data.chains = ['sushiro', 'hamazushi', 'kurasushi', 'kappasushi', 'uobei']
     .map(chain => byChain[chain])
     .filter(Boolean);
@@ -348,10 +408,11 @@ function runSelfTests() {
     <a href="/main/html/rd/p/000000246.000020954.html">latest</a>
     <a href="/main/html/rd/p/000000243.000020954.html">middle</a>
   `, SOURCES.uobei, 'https://prtimes.jp/main/html/searchrlp/company_id/20954');
-  assert.match(uobeiReleaseUrls[0], /000000246\.000020954\.html$/);
+  assert.match(uobeiReleaseUrls[0], /000000253\.000020954\.html$/);
 
   const feedUrls = discoverReleaseUrls(`<rdf:RDF><item><link>https://prtimes.jp/main/html/rd/p/000000248.000020954.html</link></item><item><link>https://prtimes.jp/main/html/rd/p/000000999.000018731.html</link></item></rdf:RDF>`, SOURCES.uobei, 'https://prtimes.jp/companyrdf.php?company_id=20954');
-  assert.match(feedUrls[0], /000000248\.000020954\.html$/);
+  assert.match(feedUrls[0], /000000253\.000020954\.html$/);
+  assert.match(feedUrls[1], /000000248\.000020954\.html$/);
   assert.equal(feedUrls.length, 2, 'Company RSS discovery must reject another publisher');
   const dekaHtml = uobeiHtml.replaceAll('豪華ネタフェア', 'でかネタ祭')
     .replace('2026年8月4日', '2026年10月9日')
@@ -360,9 +421,20 @@ function runSelfTests() {
   assert.equal(deka.fairName, 'でかネタ祭');
   assert.deepEqual([deka.items[0].name, deka.items[0].price], ['一本穴子', 528]);
 
+  const shown='https://prcdn.freetls.fastly.net/release_image/20954/253/photo.jpg';
+  const other='https://prcdn.freetls.fastly.net/release_image/20954/246/old.jpg';
+  const currentUrl=SOURCES.uobei.verifiedCurrentUrl;
+  assert.equal(pickUobeiPressImage('<meta property="og:image" content="'+shown+'">',currentUrl),shown);
+  assert.equal(pickUobeiPressImage('<meta property="og:image" content="'+other+'">',currentUrl),null);
+  assert.equal(isActive({startDate:'2026-08-25',endDate:null},'2026-12-22'),false);
+  const takeout=parseUobeiTakeout('<h1>年末限定「冬の特別セット」テイクアウト</h1><p>全国の魚べい</p><p>販売期間</p><p>2026年12月28日（月）～2027年1月3日（日）</p>',UOBEI_TAKEOUT,'2026-12-22');
+  assert.equal(takeout?.startDate,'2026-12-28');
+  assert.equal(takeout?.campaignPhase,'upcoming');
   console.log('National release fix self-tests passed.');
 }
 
-if (process.argv.includes('--self-test')) runSelfTests();
-else await main();
+if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
+  if (process.argv.includes('--self-test')) runSelfTests();
+  else await main();
+}
 

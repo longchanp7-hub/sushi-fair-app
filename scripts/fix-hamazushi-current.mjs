@@ -13,6 +13,16 @@ const HOME = new URL('/', TOPICS).href;
 const UA = 'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138 Safari/537.36';
 const MAX_CANDIDATES = 24;
 const MAX_UPCOMING_DAYS = 7;
+const UNDATED_ARCHIVE_MAX_AGE = 21;
+// Transcribed from this official release's poster, never reused for a new URL.
+const OFFICIAL_POSTER_PRICE_ROWS = new Map([[
+  '/topics/2026/1221000890.html|/assets/topics/img/fair_poster_261221.jpg', {
+    '炙り豚たん':110, 'あわび':176, 'タラバガニのふんどし':231, '数の子':231,
+    '山盛り 本鮪中落ちつつみ':231, '神戸牛すき焼き風握り':319, '生本ずわいがに':319,
+    'かに三昧':792, '贅沢かに茶碗蒸し':363, '串カツ3種盛り（ソース付き）':429,
+    'カリカリポテト（カレー味）':297, '苺のレアチーズケーキ':297, 'マシュマロキャラメルラテ':363,
+  },
+]]);
 
 const clean = (value = '') => String(value).replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
 const absoluteUrl = (value, base) => {
@@ -40,6 +50,7 @@ function dayDistance(iso, today) {
 function campaignPhase(range, today = jstTodayKey()) {
   if (range?.endDate && range.endDate < today) return 'ended';
   if (range?.startDate && range.startDate > today) return 'upcoming';
+  if (!range?.endDate && range?.startDate && dayDistance(today, range.startDate) > UNDATED_ARCHIVE_MAX_AGE) return 'unverified';
   return 'active';
 }
 
@@ -108,8 +119,8 @@ function fairNameFrom(title, body) {
   const quoted = [...sourceText.matchAll(/[「『]([^」』]{4,100}?(?:フェア|祭り|まつり))[」』]/g)]
     .map(match => clean(match[1]))
     .filter(value => /はま寿司|旨ねた|まぐろ|中とろ|寿司/.test(value))
-    .filter(value => !/X|Twitter|キャンペーン応募|ご優待券/.test(value));
-  if (quoted.length) return quoted.sort((a, b) => b.length - a.length)[0];
+    .filter(value => !/^[#＃]|X|Twitter|キャンペーン応募|ご優待券/.test(value));
+  if (quoted.length) return quoted[0];
   const bare = sourceText.match(/(はま寿司[^。！？!?]{2,90}?(?:フェア|祭り|まつり))/);
   const value = clean(bare?.[1] || '');
   if (/公式X|Xでは|Twitter|SNS|キャンペーン/.test(value)) return '';
@@ -235,6 +246,29 @@ function parseItems(html, sourceUrl, startDate, today = jstTodayKey()) {
   return items.slice(0, 40);
 }
 
+// A release can contain both the headline fair and a separate rotating menu.
+function parseHeadlineProducts(lines, sourceUrl, startDate, today) {
+  const rows = new Map();
+  const stop = lines.findIndex(line => /^(?:その他のフェアメニュー|[★■].*(?:抽選|キャンペーン)|(?:はま寿司)?公式\s*[XＸ](?:\s|では))/.test(line));
+  for (const line of lines.slice(0, stop < 0 ? lines.length : stop)) {
+    if (!/ご提供|販売します|登場します|ご用意|登場！/.test(line)
+        || /開催を記念|株式会社|加工肉を使用|抽選|お食事券|キャンペーン/.test(line)) continue;
+    for (const [, quoted] of line.matchAll(/「([^」]{2,74})」/g)) {
+      const priced = quoted.match(/^(.+?)\s*([\d,]+)\s*円\s*[（(]\s*税込\s*([\d,]+)\s*円\s*[）)]$/);
+      const name = acceptableProductName(priced ? priced[1] : quoted);
+      if (!name || /サイドメニュー|至福の一貫シリーズ/.test(name)) continue;
+      const price = priced ? Number(priced[3].replaceAll(',', '')) : null;
+      if (price !== null && (!Number.isFinite(price) || price <= 0 || price > 10000)) continue;
+      const key = normalize(name);
+      if (!rows.has(key) || price !== null) rows.set(key, {
+        name, price, startDate, endDate:null, sourceUrl, scrapeStatus:'ok',
+        saleStatus:startDate > today ? 'upcoming' : 'active',
+      });
+    }
+  }
+  return [...rows.values()];
+}
+
 export function parseTopic(html, sourceUrl, today = jstTodayKey()) {
   const $ = cheerio.load(html);
   const title = clean(
@@ -258,13 +292,29 @@ export function parseTopic(html, sourceUrl, today = jstTodayKey()) {
   if (delta > MAX_UPCOMING_DAYS) return null;
 
   const phase = startDate > today ? 'upcoming' : 'active';
-  const items = parseItems(html, sourceUrl, startDate, today);
+  const article = $('.p-general').first();
+  const poster = article.find('img[src]').toArray().find(image => {
+    const alt = $(image).attr('alt') || '';
+    return fairName && /ポスター/.test(alt) && normalize(alt).includes(normalize(fairName));
+  });
+  const articleHtml = article.length ? `<html><body>${article.html()}</body></html>` : html;
+  const lines = pageLines(articleHtml);
+  const hasSeparateMenu = lines.some(line => /^その他のフェアメニュー/.test(line));
+  const featured = poster && hasSeparateMenu ? parseHeadlineProducts(lines, sourceUrl, startDate, today) : [];
+  const items = featured.length >= 3 ? featured : poster && hasSeparateMenu ? [] : parseItems(articleHtml, sourceUrl, startDate, today);
   if (items.length < 3) return null;
 
-  const imageUrl = absoluteUrl(
-    $('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'),
-    sourceUrl,
-  );
+  const og = $('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content');
+  const imageUrl = absoluteUrl(poster ? $(poster).attr('src') : /\/common\/|\/ogp\//i.test(og || '') ? null : og, sourceUrl);
+  const officialHosts = new Set(['www.hama-sushi.co.jp','www.hamazushi.com']);
+  const releaseURL = new URL(sourceUrl), posterURL = imageUrl ? new URL(imageUrl) : null;
+  const verifiedPosterPrices = posterURL && officialHosts.has(releaseURL.hostname) && officialHosts.has(posterURL.hostname)
+    && OFFICIAL_POSTER_PRICE_ROWS.get(`${releaseURL.pathname}|${posterURL.pathname}`);
+  for (const item of items) if (item.price == null && verifiedPosterPrices && Object.hasOwn(verifiedPosterPrices, item.name)) {
+    item.price = verifiedPosterPrices[item.name];
+    item.priceType = 'listed';
+    item.priceSourceUrl = imageUrl;
+  }
   return {
     kind:isSupplemental ? 'supplemental' : 'fair',
     fairName:fairName || title.replace(/\s*\|.*$/, ''),
@@ -358,7 +408,11 @@ async function discoverCurrentTopic(today = jstTodayKey()) {
       console.warn(`Hamazushi topic skipped (${url}): ${error.message}`);
     }
   }
-  return { main:selectCurrent(candidates, today), supplemental:selectSupplementals(candidates, today) };
+  const main = selectCurrent(candidates, today);
+  const upcoming = candidates.filter(row => row.kind === 'fair' && row.startDate > today && row.sourceUrl !== main?.sourceUrl)
+    .filter(row => dayDistance(row.startDate, today) <= MAX_UPCOMING_DAYS)
+    .sort((a,b)=>a.startDate.localeCompare(b.startDate));
+  return { main, supplemental:[...selectSupplementals(candidates, today), ...upcoming] };
 }
 
 function hamazushiCampaignRow(topic) {
@@ -387,7 +441,7 @@ function applyTopic(chain, topic, supplemental = []) {
   const main = topic || null;
   const upcoming = main?.campaignPhase === 'upcoming';
   const itemMap = new Map((main?.items || chain.items || []).map(item => [normalize(item.name), item]));
-  for (const extra of supplemental) for (const item of extra.items || []) itemMap.set(normalize(item.name), item);
+  if (!main) for (const extra of supplemental) for (const item of extra.items || []) itemMap.set(normalize(item.name), item);
   const items = [...itemMap.values()];
   const campaigns = [main, ...supplemental].filter(Boolean).map(hamazushiCampaignRow);
   return {
@@ -465,8 +519,21 @@ function runSelfTests() {
     ['北海道産つぶ貝のキムチ和え軍艦',176],
   ]);
   const merged = applyTopic({items:[]}, parsed, [extra]);
-  assert.ok(merged.items.some(item => item.name === '北海道産つぶ貝のキムチ和え軍艦'));
+  assert.ok(merged.campaigns.at(-1).items.some(item => item.name === '北海道産つぶ貝のキムチ和え軍艦'));
   assert.equal(merged.campaigns.at(-1).category, 'other');
+  const winter = parseTopic(`<html><head><meta property="og:title" content="「はま寿司の豪華旨ねた祭り」開催！"><meta property="og:image" content="/assets/common/img/og_images_hs.png"></head><body><div class="p-general">
+  <p>はま寿司は12月22日（火）より「はま寿司の豪華旨ねた祭り」を開催します。</p>
+  <img src="/assets/topics/img/fair_poster.jpg" alt="はま寿司の豪華旨ねた祭りポスター">
+  <p>本フェアでは、「炙り豚たん100円（税込110円）」をご提供します。また、「あわび」や「生本ずわいがに」が登場します。</p>
+  <p>はま寿司公式 Xでは抽選。「＃はま寿司の豪華旨ねた祭り」</p>
+  <p>★Xキャンペーン詳細★</p><p>12月23日まで</p>
+  <p>その他のフェアメニューはこちら！</p><p>●旧メニュー110円</p></div></body></html>`,
+    'https://www.hama-sushi.co.jp/topics/2026/1221000890.html','2026-12-22');
+  assert.equal(winter.fairName,'はま寿司の豪華旨ねた祭り');
+  assert.equal(winter.endDate,null);
+  assert.match(winter.imageUrl,/fair_poster\.jpg$/);
+  assert.deepEqual(winter.items.map(item => [item.name,item.price]),[['炙り豚たん',110],['あわび',null],['生本ずわいがに',null]]);
+  assert.equal(selectCurrent([{startDate:'2026-09-25',endDate:null}], '2026-12-22'),null);
   console.log('Hamazushi current-topic self-tests passed.');
 }
 

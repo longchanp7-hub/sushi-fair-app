@@ -88,3 +88,16 @@ footer { text-align: center; color: #727b89; font-size: 11px; padding: 0 16px ma
 @media (max-width: 460px) { .summary { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .today-panel { padding: 14px; border-radius: 20px; } .highlight-card { align-items: flex-start; } .highlight-deadline { margin-top: 2px; } }
 @media (min-width: 680px) { .summary { grid-template-columns: repeat(2, 1fr); } .cards { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; } }
+
+
+/* Related campaigns must never stretch a default comparison row.
+   The disclosure and its cards remain keyboard-accessible and uncropped. */
+.campaign-catalog { min-width: 0; margin: 12px 0; font-size: 12px; }
+.catalog-group,.catalog-campaign { min-width: 0; border: 1px solid var(--line); border-radius: 10px; }
+.catalog-group > summary,.catalog-campaign > summary { cursor: pointer; padding: 8px 10px; overflow-wrap: anywhere; }
+.catalog-group > summary small,.catalog-lead { display: block; color: var(--muted); margin-top: 3px; }
+.catalog-lead { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.catalog-body { min-width: 0; overflow-wrap: anywhere; padding: 0 8px 8px; }
+.catalog-campaign { margin: 6px 0; padding: 0 8px; }
+.catalog-campaign > summary { padding-inline: 0; }
+.catalog-warning,.catalog-empty { margin: 4px 0 6px; color: var(--muted); }

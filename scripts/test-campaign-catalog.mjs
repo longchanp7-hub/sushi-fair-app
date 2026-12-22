@@ -152,3 +152,64 @@ test('listed preorder and store sales dates are shown separately without implyin
  assert.match(renderCampaignCatalog(c,'2027-01-01'),/一部店舗で販売開始/);
  assert.match(renderCampaignCatalog(c,'2027-01-03'),/店頭販売開始済み/);
 });
+
+import {isNonFoodCampaignTitle,campaignReviewExpired,distinctCampaigns} from '../app/campaign-catalog.js';
+
+test('campaign title excludes actual December point, app, operating-hour and children notices',()=>{
+ for(const fairName of [
+   '年末年始の特別営業時間について','外部予約サイトについてお知らせ',
+   '地域商品券(プレミアム商品券)取り扱い情報一覧',
+   'かっぱ寿司アプリ かっぱ寿司会員 パスワードポリシー変更のお知らせ',
+   'PayPayでの決済でスタンプ獲得!200ポイントがもらえるキャンペーン開催!',
+   '【楽天ポイントが当たるチャンス!】かっぱ寿司でお食事&エントリー',
+   '【店舗限定】クリスマス企画 お子さまおかしすくい',
+   'アプリ会員限定「かっぱのカプセルトイ専用コイン」プレゼントキャンペーン',
+   '【アトムアプリ】「ポイント寄付」機能のご案内!',
+ ]){
+  assert.equal(isNonFoodCampaignTitle(fairName),true,fairName);
+  assert.equal(entryExclusion({fairName,sourceUrl:toro},[],'2026-12-22'),'not_food_campaign',fairName);
+  assert.equal(visibleCampaigns({campaignCatalog:[{...tororow(),fairName,startDate:'2026-12-01',endDate:'2027-01-12'}]},'2026-12-22').length,0,fairName);
+ }
+ for(const title of ['ぶりと北海祭り','「かに祭り」＆「とらふぐ祭り」同時開催！','2027年かっぱの「恵方巻」予約開始! おこさまやお一人でも食べきりやすい','スシロー×サンエックス 冬限定コラボメニュー']){
+  assert.equal(isNonFoodCampaignTitle(title),false,title);
+ }
+});
+test('explicit sale end survives freshness expiry; older open-ended entries stop showing',()=>{
+ assert.equal(campaignReviewExpired({startDate:'2026-01-01',endDate:'2026-12-31',lastConfirmedAt:'2026-01-01'},'2026-12-22'),false);
+ assert.equal(campaignReviewExpired({startDate:'2026-09-03',lastConfirmedAt:'2026-12-22'},'2026-12-22'),true);
+ assert.equal(campaignReviewExpired({firstObservedOn:'2026-10-12',lastConfirmedAt:'2026-12-22'},'2026-12-22'),true);
+ assert.equal(campaignReviewExpired({startDate:'2026-12-02',lastConfirmedAt:'2026-12-19'},'2026-12-22'),false);
+ assert.equal(campaignReviewExpired({startDate:'2026-12-02',lastConfirmedAt:'2026-12-13'},'2026-12-22'),true);
+});
+test('expired undated event cannot reset grace by disappearing for one collection',async()=>{
+ const u='https://www.kappasushi.jp/menu2';
+ const fetcher=async url=>SOURCES.kappasushi.indices.includes(url)?'<a href="/menu2">かっぱのおでん</a>':'<main>かっぱ寿司 メニュー</main>';
+ const first=await collectChain('kappasushi',[],'2026-10-01',fetcher);
+ assert.equal(first.rows.length,1);assert.equal(first.rows[0].firstObservedOn,'2026-10-01');
+ const anchor=first.coverage.firstObserved;
+ const second=await collectChain('kappasushi',first.rows,'2026-12-22',fetcher,anchor);
+ assert.equal(second.rows.length,0);
+ const third=await collectChain('kappasushi',second.rows,'2026-12-23',fetcher,second.coverage.firstObserved);
+ assert.equal(third.rows.length,0);
+});
+test('detail fetch failure cannot fabricate a fair from a campaign index title',async()=>{
+ const fetcher=async u=>SOURCES.kappasushi.indices.includes(u)
+   ?'<a href="https://www.kappasushi.jp/menu2">季節のフェア</a>':(()=>{throw Error('HTTP 503')})();
+ const r=await collectChain('kappasushi',[],'2026-12-22',fetcher);
+ assert.equal(r.rows.length,0);assert.equal(r.coverage.state,'partial');
+ const html=renderCampaignCatalog({campaignCatalog:r.rows,campaignCoverage:r.coverage},'2026-12-22');
+ assert.match(html,/一部を取得できませんでした/);assert.doesNotMatch(html,/フェアはありません/);
+});
+test('all chains have one compact disclosure and every legitimate distinct fair remains accessible',()=>{
+ const row={...tororow(),startDate:'2026-12-01',endDate:'2027-01-12',fairName:'冬の目玉寿司フェア'};
+ const rows=Array.from({length:50},(_,i)=>({...row,id:'winter-'+i,fairName:row.fairName+i,startDate:i<25?'2026-12-01':'2026-12-24'}));
+ rows.push({...rows[0],id:'duplicate-other-url',sourceUrl:'https://example.com'});
+ assert.equal(distinctCampaigns(rows).length,50);
+ for(const chain of ['kappasushi','tokubei','kurasushi','hamazushi','sushiro','uobei','totomaru','musashimaru']){
+  const html=renderCampaignCatalog({chain,campaignCatalog:rows,campaignCoverage:{state:'complete'}},'2026-12-22');
+  assert.equal((html.match(/<details class="catalog-group">/g)||[]).length,1,chain);
+  assert.doesNotMatch(html,/<details[^>]*\bopen\b/,chain);
+  assert.match(html,/開催中 25件・近日開始 25件/);
+  assert.equal((html.match(/data-campaign-id=/g)||[]).length,50);
+ }
+});

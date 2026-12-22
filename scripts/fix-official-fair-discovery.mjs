@@ -67,6 +67,7 @@ function parseMonthDayRange(text, year) {
 }
 
 function sushiroCategory(title) {
+  if (/平日.*ランチ|限定価格.*鉄火巻/.test(title)) return 'other';
   if (/SUSHIRO\s*Cafe|スシローカフェ|スイーツ|デザート|パフェ|アイス|まぜまぜ/i.test(title)) return 'dessert';
   if (/お持ち帰り|持ち帰り|テイクアウト/.test(title)) return 'takeout';
   if (/ポイント|スタンプ|優待|クーポン|お食事券/.test(title)) return 'benefit';
@@ -124,15 +125,29 @@ function sushiroStartDate(title, body, today = jstTodayKey()) {
   return isoDate(year, Number(short[1]), Number(short[2]));
 }
 
-function parseSushiroDetail(html, sourceUrl, today = jstTodayKey()) {
+// Headline-only official offers have no HTML price table. Corroborate the
+// named offer and price against a dated product on the official store/menu
+// feed; never borrow the X sweepstakes dates from the detail page.
+function corroborateSushiroHeadline(title, products, sourceUrl, today) {
+  const match = title.match(/^[「『]([^」』]{3,70})[」』]\s*税込\s*([\d,]+)\s*円/);
+  if (!match || !/とろ|まぐろ|いくら|うに|かに|寿司|にぎり|ぶり/.test(match[1])) return null;
+  const price = Number(match[2].replaceAll(',', ''));
+  const product = products.find(row => normalize(row.name) === normalize(match[1]) && row.price === price &&
+    row.startDate && row.endDate && row.endDate >= today && dayDistance(row.startDate,today)<=MAX_UPCOMING_DAYS && activeItem(row,today));
+  return product ? { ...product, priceType:'from', officialCampaignUrl:sourceUrl } : null;
+}
+
+function parseSushiroDetail(html, sourceUrl, today = jstTodayKey(), menuProducts = []) {
   const $ = cheerio.load(html);
   const title = clean($('meta[property="og:title"]').attr('content') || $('h1').first().text()).replace(/\s*\|.*$/, '');
   if (!title) return null;
   const body = clean($('body').text());
-  const items = parseSushiroProducts(html, sourceUrl);
-  const imageUrl = absoluteUrl($('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'), sourceUrl);
+  const parsedItems = parseSushiroProducts(html, sourceUrl);
+  const headline = parsedItems.length ? null : corroborateSushiroHeadline(title, menuProducts, sourceUrl, today);
+  const items = headline ? [headline] : parsedItems;
+  const imageUrl = headline?.imageUrl || absoluteUrl($('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'), sourceUrl);
   const category = sushiroCategory(title);
-  const startDate = sushiroStartDate(title, body, today);
+  const startDate = headline?.startDate || sushiroStartDate(title, body, today);
   const imageOnlyCollaboration = !items.length && /コラボ|コラボレーション/.test(title) && Boolean(startDate);
   const imageOnlyUpcoming = !items.length && /予告/.test(title) && Boolean(startDate) && startDate > today;
   if (!items.length && !imageOnlyCollaboration && !imageOnlyUpcoming) return null;
@@ -144,7 +159,7 @@ function parseSushiroDetail(html, sourceUrl, today = jstTodayKey()) {
     officialCampaignUrl:sourceUrl,
     sourceUrl,
     startDate,
-    endDate:null,
+    endDate:headline?.endDate || null,
     campaignPhase,
     category,
     items,
@@ -236,14 +251,15 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
   const candidates = [];
   for (let offset = 0; offset < unique.length; offset += 4) {
     const batch = await Promise.all(unique.slice(offset, offset + 4).map(async url => {
-      try { return parseSushiroDetail(await fetchHtml(url, 1), url, today); }
+      try { return parseSushiroDetail(await fetchHtml(url, 1), url, today, chain.items || []); }
       catch { return null; }
     }));
     candidates.push(...batch.filter(Boolean));
   }
   const distinct = [...new Map(candidates.map(candidate => [candidate.id, candidate])).values()];
   await enrichSushiroCollaboration(distinct, today);
-  const main = distinct.filter(candidate => candidate.category === 'fair' && candidate.campaignPhase !== 'upcoming');
+  const main = distinct.filter(candidate => candidate.category === 'fair' && candidate.campaignPhase !== 'upcoming')
+    .sort((a,b)=>String(b.startDate || '').localeCompare(String(a.startDate || '')));
   if (!main.length) return { ...chain, campaigns:distinct };
   // Collaboration items are verified by their own store-local campaign, not the generic menu parser.
   const existing = (chain.items || []).filter(item => activeItem(item, today) && !/ポムポムプリン/.test(item.name || ''));
@@ -255,7 +271,12 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
     items,
     campaigns:distinct,
     officialCampaignTitle:names.join('／'),
-    officialCampaignUrl:SUSHIRO_INDEX,
+    officialCampaignUrl:main[0].officialCampaignUrl || SUSHIRO_INDEX,
+    ...(main[0].endDate ? {startDate:main[0].startDate,endDate:main[0].endDate} : {}),
+    ...(main[0].imageUrl && main[0].items[0]?.name ? {
+      representativeImageUrl:main[0].imageUrl,representativeImageSource:'official_campaign_product',
+      representativeImageProduct:main[0].items[0].name,representativeImagePage:main[0].sourceUrl,
+    } : {}),
     fairNameSource:'official_campaign_index',
     campaignMatchedItems:main.flatMap(candidate => candidate.items.map(item => item.name)),
     campaignDiscoveryAt:new Date().toISOString(),
@@ -304,8 +325,15 @@ function kuraCampaignId(sourceUrl) {
 }
 
 // A later-running side dish must not extend a fixed-duration headline sushi fair.
-function kuraFairEndDate(items) {
-  const ends = (items || []).map(item => item.endDate).filter(Boolean);
+function kuraFairEndDate(items, fairName = '') {
+  const rows = items || [];
+  // A crab headline's dates come from its crab offers, not the adjacent tuna
+  // / QR promotion. Preserve every item's independently verified end date.
+  const focus = /^(?:かに|カニ|蟹)フェア$/.test(normalize(fairName))
+    ? /かに|カニ|蟹|ずわい|ズワイ/
+    : /うにととろフェア$/.test(normalize(fairName)) ? /うに|ウニ|雲丹|とろ|トロ/ : null;
+  const headline = focus ? rows.filter(item => focus.test(item.name || '')) : [];
+  const ends = (headline.some(item => item.endDate) ? headline : rows).map(item => item.endDate).filter(Boolean);
   if (!ends.length) return null;
   const counts = new Map();
   for (const date of ends) counts.set(date, (counts.get(date) || 0) + 1);
@@ -365,7 +393,7 @@ function parseKuraRelease(html, sourceUrl, today = jstTodayKey()) {
   const startDate = kuraStartDate(title, body, year);
   if (!startDate) return null;
   const lines = pageLines(html);
-  let endIndex = lines.findIndex(line => /^■/.test(line) && /(?:秋といえば|デザート|コラボ|レシートキャンペーン|キャンペーン詳細)/.test(line));
+  let endIndex = lines.findIndex(line => /^■/.test(line) && /(?:秋といえば|デザート|コラボ|レシートキャンペーン|キャンペーン詳細|QR\s*クーポン)/i.test(line));
   if (endIndex < 0) endIndex = lines.length;
   const fairLines = lines.slice(0, endIndex);
   const items = [];
@@ -390,7 +418,7 @@ function parseKuraRelease(html, sourceUrl, today = jstTodayKey()) {
   }
   const unique = [...new Map(items.map(item => [`${normalize(item.name)}|${item.price}`, item])).values()].slice(0, 30);
   if (!unique.length) return null;
-  const endDate = kuraFairEndDate(unique);
+  const endDate = kuraFairEndDate(unique, kuraFairName(title));
   const imageUrl = absoluteUrl($('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'), sourceUrl);
   return {
     id:kuraCampaignId(sourceUrl),
@@ -448,7 +476,7 @@ async function discoverKura(chain, today = jstTodayKey()) {
   // collaborations independently visible (not as current main-sushi products).
   const older = (chain.campaigns || []).map(candidate => {
     const endDate = candidate.category === 'fair'
-      ? kuraFairEndDate(candidate.items) || candidate.endDate || null : candidate.endDate || null;
+      ? kuraFairEndDate(candidate.items, candidate.fairName) || candidate.endDate || null : candidate.endDate || null;
     return {
       ...candidate, endDate,
       campaignPhase:endDate && endDate < today ? 'ended' : candidate.startDate > today ? 'upcoming' : 'active',
@@ -461,7 +489,7 @@ async function discoverKura(chain, today = jstTodayKey()) {
   }));
   const campaigns = [...new Map([...older, ...fresh].map(candidate => [candidate.id || candidate.sourceUrl, candidate])).values()];
   if (!selected) {
-    const endDate = kuraFairEndDate(chain.items) || chain.endDate || null;
+    const endDate = kuraFairEndDate(chain.items, chain.fairName) || chain.endDate || null;
     const ended = Boolean(endDate && endDate < today);
     return {
       ...chain, endDate, campaigns,
@@ -534,6 +562,14 @@ function runSelfTests() {
   assert.equal(menuItems[0].price, 250);
   assert.equal(menuItems[0].startDate, '2026-10-07');
 
+  const tunaTitle = '『半額！特ネタ大とろ』 税込180円～';
+  const tunaHtml = '<html><h1>'+tunaTitle+'</h1><p>X（旧Twitter）キャンペーン期間：12月15日～12月28日</p></html>';
+  const tunaSource = 'https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4626';
+  const tunaMenu = [{name:'半額！特ネタ大とろ',price:180,startDate:'2026-12-15',endDate:'2026-12-27',saleStatus:'active'}];
+  assert.equal(parseSushiroDetail(tunaHtml,tunaSource,'2026-12-22'),null);
+  assert.equal(parseSushiroDetail(tunaHtml,tunaSource,'2026-12-22',tunaMenu).endDate,'2026-12-27');
+  assert.equal(parseSushiroDetail(tunaHtml,tunaSource,'2026-12-28',tunaMenu),null);
+  assert.equal(sushiroCategory('平日ランチも、スシろー！'),'other');
   const kuraFixture = `<!doctype html><html><head><meta property="og:title" content="カニやサーモンが集結 「北海」フェア -9月4日（金）より期間限定で販売-"><meta property="og:image" content="/fair.png"></head><body>
   <p>2026.09.01</p><h1>カニやサーモンが集結 「北海」フェア -9月4日（金）より期間限定で販売-</h1>
   <h6>■期間限定でお得な商品</h6><p>厳選かに軍艦（一貫） 110円</p><p>販売期間：9月4日（金）～9月13日（日）</p>
@@ -553,6 +589,19 @@ function runSelfTests() {
     {name:'サイドメニュー',endDate:'2026-10-29'},
   ];
   assert.equal(kuraFairEndDate(endMajority), '2026-10-25', 'side dish end must not extend headline fair');
+  const crabFixture = `<html><head><meta property="og:title" content="「かに」フェア 12月10日（木）から期間限定で販売"></head><body><p>2026.12.07</p>
+    <h6>■販売概要</h6><p>生ずわいがに 350円</p><p>販売期間：12月10日（木）～12月20日（日）</p>
+    <p>厳選ビントロ 180円</p><p>販売期間：12月10日（木）～12月23日（水）</p>
+    <h6>■QRクーポンを取得</h6><p>チーズケーキ 200円</p><p>販売期間：12月10日（木）～12月23日（水）</p></body></html>`;
+  const crab = parseKuraRelease(crabFixture,'https://www.kurasushi.co.jp/author/009225.html','2026-12-22');
+  assert.equal(crab.fairName,'かにフェア');
+  assert.equal(crab.endDate,'2026-12-20');
+  assert.equal(crab.items.some(item=>item.name==='チーズケーキ'),false);
+  assert.equal(crab.items.find(item=>item.name==='厳選ビントロ').endDate,'2026-12-23');
+  assert.equal(selectKuraCandidate([crab],'2026-12-22'),null);
+  assert.equal(kuraFairEndDate([{name:'新物うに',endDate:'2026-12-06'},
+    {name:'びんちょう大とろ',endDate:'2026-12-06'},{name:'超熟成いか',endDate:'2027-01-04'}],
+  '新物うにととろフェア'), '2026-12-06', 'an unrelated long-running side item cannot reopen a headline fair');
   const collabFixture = '<!doctype html><html><head><meta property="og:title" content="くら寿司×「にじさんじ」コラボキャンペーン ～10月30日（金）から開催～"></head><body><h1>くら寿司×「にじさんじ」コラボキャンペーン</h1>' +
     '<h6>■くら寿司×「にじさんじ」コラボメニュー（ステッカー付）</h6><p>咎人のえびカレータルタル230 円</p><p>販売期間：10 月30 日（金）～11 月26 日（木）</p>' +
     '<p>リトテツのユーリンチー寿司 230 円</p><p>販売期間：10 月30 日（金）～11 月26 日（木）</p><p>おうとうのピーチマンゴーフラッペ 400 円</p><p>販売期間：10 月30 日（金）～11 月26 日（木）</p>' +
