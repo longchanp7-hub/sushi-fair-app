@@ -111,6 +111,10 @@ footer { text-align: center; color: #727b89; font-size: 11px; padding: 0 16px ma
   #chainQuickNav { grid-template-columns: repeat(4,minmax(0,1fr)); }
 }
 
+/* Brand names are text, not unlicensed or invented emblems. */
+.card .fair-heading-main { display: block; min-width: 0; }
+#chainQuickNav .quick-chain:not(:has(> .quick-chain-photo)) { grid-template-columns: minmax(0,1fr); }
+
 /* On foldable widths, use the second column inside each detail instead
    of leaving gaps beside short cards or the last chain in each group. */
 .card-detail { display: contents; }

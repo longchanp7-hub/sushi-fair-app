@@ -45,6 +45,11 @@ test('real national.js renders announced campaigns, keeps cards on HTTP failure 
  await national.link(specifier=>specifier.includes('campaign-catalog')?catalog:region);await national.evaluate();
  const quickChains=()=>Array.from(node('#chainQuickNav').innerHTML.matchAll(/data-chain-jump="([^"]+)"/g),m=>m[1]);
  assert.deepEqual(quickChains(),['kappasushi','tokubei']);
+ const quickMarkup=node('#chainQuickNav').innerHTML;
+ assert.doesNotMatch(quickMarkup,/quick-chain-mark|<svg/);
+ assert.match(quickMarkup,/quick-chain-photo[\s\S]*0917_BNR_korea\.jpg/);
+ assert.doesNotMatch(quickMarkup.match(/data-chain-jump="tokubei"[\s\S]*?<\/button>/)?.[0],/quick-chain-photo/);
+ assert.doesNotMatch(node('#chainCards').innerHTML,/fair-heading-mark|<svg/);
  assert.match(node('#chainCards').innerHTML,/id="card-kappasushi"[\s\S]*id="card-tokubei"/);
  listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'tokubei'}})}});
  assert.deepEqual(quickChains(),['kappasushi','tokubei']);
