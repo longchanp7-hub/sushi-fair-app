@@ -104,18 +104,33 @@ footer { text-align: center; color: #727b89; font-size: 11px; padding: 0 16px ma
 
 /* Local cards contain longer chain names than the national badges.
    Keep the phone scroller, show a two-column Fold layout, and use three
-   equal slots on desktop. A third Fold card uses the whole last row. */
+   equal slots on desktop. All tiles occupy exactly one slot. */
 #chainQuickNavLocal .quick-chain-top, #chainQuickNavNational .quick-chain-top { flex-wrap: wrap; justify-content: flex-start; gap: 3px 6px; }
 #chainQuickNavLocal .quick-chain-top b, #chainQuickNavNational .quick-chain-top b { min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
 #chainQuickNavLocal .quick-chain-top em, #chainQuickNavNational .quick-chain-top em { white-space: nowrap; max-width: 100%; }
 @media (min-width: 600px) and (max-width: 999px) {
   #chainQuickNavLocal { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: visible; margin-right: 0; padding-right: 0; }
-  #chainQuickNavLocal > .quick-chain:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (min-width: 680px) and (max-width: 999px) {
   #chainQuickNavNational { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #chainQuickNavNational > .quick-chain:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
   #chainQuickNavLocal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; }
 }
+
+/* On foldable widths, use the second column inside each detail instead
+   of leaving gaps beside short cards or the last chain in each group. */
+.card-detail { display: contents; }
+@media (600px <= width < 1000px) {
+  #cardsNational, #cardsLocal { grid-template-columns: minmax(0,1fr); }
+  #cardsNational > .card .card-detail, #cardsLocal > .card .card-detail {
+    display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items: start;
+  }
+}
+@media (width >= 1000px) {
+  .cards > .card:nth-child(odd):last-child { grid-column: 1 / -1; }
+  .cards > .card:nth-child(odd):last-child .card-detail {
+    display: grid; grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items: start;
+  }
+}
+.card-detail-context, .card-detail-content { min-width: 0; }
