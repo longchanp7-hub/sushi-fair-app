@@ -101,3 +101,17 @@ footer { text-align: center; color: #727b89; font-size: 11px; padding: 0 16px ma
 .catalog-campaign { margin: 6px 0; padding: 0 8px; }
 .catalog-campaign > summary { padding-inline: 0; }
 .catalog-warning,.catalog-empty { margin: 4px 0 6px; color: var(--muted); }
+
+/* Local cards contain longer chain names than the national badges.
+   Keep the phone scroller, show a two-column Fold layout, and use three
+   equal slots on desktop. A third Fold card uses the whole last row. */
+#chainQuickNavLocal .quick-chain-top { flex-wrap: wrap; justify-content: flex-start; gap: 3px 6px; }
+#chainQuickNavLocal .quick-chain-top b { min-width: 0; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+#chainQuickNavLocal .quick-chain-top em { white-space: nowrap; max-width: 100%; }
+@media (min-width: 600px) and (max-width: 999px) {
+  #chainQuickNavLocal { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); overflow: visible; margin-right: 0; padding-right: 0; }
+  #chainQuickNavLocal > .quick-chain:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  #chainQuickNavLocal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); overflow: visible; }
+}
