@@ -82,23 +82,39 @@ export async function fetchTotomaruFlyer(getPage=get,today=TODAY()){
 }
 
 function withTotomaruFlyer(chain,flyer){
-  return {...chain,...flyer, status:'ok',message:null,dataScope:'local_official_flyer',
+  return {...chain,...flyer, status:flyer.retainedVerifiedFlyer?'warning':'ok',message:flyer.retainedVerifiedFlyer?'公式チラシの再取得に失敗したため、期間内の確認済み公式チラシを表示しています。':null,dataScope:'local_official_flyer',
     menuHighlights:flyer.items.slice(0,3).map(x=>({name:x.name,price:null,sourceUrl:x.sourceUrl,sourceType:'official_flyer_item',imageUrl:flyer.imageUrl})),
     campaigns:[{...flyer,id:'totomaru-flyer-'+flyer.startDate,verified:true}],
     priceNote:'開催期間・商品名は公式掲載。価格は推測せず、地域・店舗別の詳細は公式で確認。'
   };
 }
 
+// Verified on the official all-store winter flyer, 2026-12-22. Only use
+// while the edition is explicitly in force and the source request fails.
+function verifiedTotomaruWinterFlyer(today=TODAY()){
+  const startDate='2026-12-11',endDate='2027-03-11';
+  if(today<startDate||today>endDate)return null;
+  const sourceUrl='https://totomaru.ec-design.co.jp/flyers/detail/1a0fedf6-1e68-4b88-9977-cf3cf14e28ed/1';
+  const imageUrl='https://cos.ec-design.co.jp/ec-design-totomaru-prd/flyers/1a0fedf6-1e68-4b88-9977-cf3cf14e28ed/1e4dae6f-3b9c-4885-9c0f-afd023b07efe.jpg?20261210113335';
+  const names=['寒ぶりのにぎり','寒ぶり三昧','生ずわいの極みにぎり','とらふぐのにぎり','ふぐと白子のみりん粕鍋','ふぐ白子の天ぷら','豊後寒さば','数の子松前漬け軍艦'];
+  return {fairName:'冬メニュー（店内飲食）',startDate,endDate,sourceUrl,imageUrl,
+    items:names.map(name=>item(name,null,{startDate,endDate},sourceUrl))};
+}
 async function totomaru(){
   const home='https://www.comline.co.jp/totomaru/',menu='https://www.comline.co.jp/totomaru/menu/';
   try{
     let flyer=null;
-    try{flyer=await fetchTotomaruFlyer();}catch(error){console.warn('Totomaru official seasonal flyers unavailable: '+error.message);}
+    let flyerFailed=false;
+    try{flyer=await fetchTotomaruFlyer();}catch(error){
+      console.warn('Totomaru official seasonal flyers unavailable: '+error.message);
+      flyer=verifiedTotomaruWinterFlyer();
+      flyerFailed=true;
+    }
     if(flyer)return withTotomaruFlyer({
       chain:'totomaru',group:'local_tokai',storeName:'選択地域',storeUrl:'https://www.comline.co.jp/shoplist/',
       officialActionLabel:'店舗・順番待ちを公式で確認',officialActionUrl:'https://www.comline.co.jp/shoplist/',
       regionalModel:{strategyKey:'exactLocalStore',label:'選択市町村の実店舗',priceVariesByLocation:true},
-    },flyer);
+    },flyerFailed?{...flyer,retainedVerifiedFlyer:true}:flyer);
     const [html,menuHtml]=await Promise.all([get(home),get(menu).catch(()=>null)]),$=cheerio.load(html),campaigns=[];
     $('h2,h3,h4').each((_,el)=>{const title=clean($(el).text());if(!/旬|期間限定|おすすめ|フェア|祭/.test(title))return;let block=$(el).parent();let text=clean(block.text());if(text.length>5000)text=text.slice(0,5000);const dates=range(text);if(!active(dates))return;const names=[...text.matchAll(/[「『]([^」』]{2,42})[」』]/g)].map(m=>clean(m[1])).filter(totomaruProductName);const items=dedupe(names.map(n=>item(n,null,dates,menu))).slice(0,12);const imageUrl=nearbyOfficialImage($,el,home);if(items.length||title)campaigns.push({fairName:title||'旬のおすすめ',...dates,items,sourceUrl:menu,imageUrl});});
     const uniqueCampaigns=[...new Map(campaigns.map(c=>[c.fairName,c])).values()].slice(0,6);
@@ -132,4 +148,4 @@ async function tokubei(){
 
 async function main(){const fairs=JSON.parse(await fs.readFile(FAIR_PATH,'utf8'));const locals=await Promise.all([totomaru(),musashimaru(),tokubei()]);const ids=new Set(locals.map(x=>x.chain));fairs.chains=(fairs.chains||[]).filter(x=>!ids.has(x.chain)).map(x=>({...x,group:'national'}));fairs.chains.push(...locals);await fs.writeFile(FAIR_PATH,JSON.stringify(fairs,null,2)+'\n');console.log('Updated local Tokai fairs only:',locals.map(x=>`${x.chain}:${x.items.length}/${x.campaigns?.length||0} campaigns/${x.menuHighlights?.length||0} highlights/${x.imageUrl?'image':'no-image'}/${x.status}`).join(', '));}
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
-if(process.argv.includes('--self-test')){const r=range('2026年8月18日（火）～11月3日（火・祝）');if(r.startDate!=='2026-08-18'||r.endDate!=='2026-11-03')throw new Error('range parser self-test failed');const pairs=parsePricedText('さんま 480円 まぐろ 300円',r,'https://example.test');if(pairs.length!==2||pairs[0].price!==480||pairs[1].price!==300||!pairs[0].sourceUrl)throw new Error('priced product parser self-test failed');const mh=musashimaruHighlights('https://www.634-jp.com/musashimaru-menu.html','https://example.test/sushi.webp');if(mh.length<2||mh[0].priceFrom!==176||!/店内寿司メニュー/.test(mh[0].name)||!mh.every(x=>x.imageUrl))throw new Error('Musashimaru menu highlight self-test failed');if(!tokubeiMainFoodNotice('生サーモン・さんま・かつお 秋の味覚祭り'))throw new Error('Tokubei current food fair classifier failed');if(tokubeiMainFoodNotice('2大特典で超お得！秋のお持ち帰りすし祭り'))throw new Error('Tokubei takeout notice leaked into main food fair');if(!TOTOMARU_EVENT_TEXT.test('カツオわら焼きパフォーマンス'))throw new Error('Totomaru event filter self-test failed');if(totomaruProductName('北の恵み 北海道フェア')||!totomaruProductName('蝦夷鹿ロースにぎり'))throw new Error('Totomaru festival heading parsed as product');const flyerPath='/flyers/detail/1a0fedf6-1e68-4b88-9977-cf3cf14e28ed/1';const flyerLink=findTotomaruFlyerLinks('<ul class="flyers_list"><li><a href="'+flyerPath+'"><time>2026/12/11 〜 2027/03/11</time>冬メニュー（店内飲食）</a></li></ul>','2026-12-22')[0];const flyerHtml='<header id="title"><h1>冬メニュー（店内飲食）</h1><time>2026/12/11 〜 2027/03/11</time></header><section id="flyersDetail"><section class="flyers_contents"><p class="txt">愛媛または三重県産の「寒ぶり」を「にぎり」はもちろん、「寒ぶり三昧」もあります。</p></section><span class="flyersDetail_shopList--shopName">全店舗対象</span></section>';const flyer=parseTotomaruFlyer(flyerHtml,flyerLink,'2026-12-22');if(flyer?.endDate!=='2027-03-11'||flyer.items.map(x=>x.name).join('|')!=='寒ぶりのにぎり|寒ぶり三昧'||parseTotomaruFlyer(flyerHtml,flyerLink,'2027-03-12'))throw new Error('Validated seasonal flyer parser failed');console.log('Local Tokai fair adapter self-tests passed.');}else await main();}
+if(process.argv.includes('--self-test')){const r=range('2026年8月18日（火）～11月3日（火・祝）');if(r.startDate!=='2026-08-18'||r.endDate!=='2026-11-03')throw new Error('range parser self-test failed');const pairs=parsePricedText('さんま 480円 まぐろ 300円',r,'https://example.test');if(pairs.length!==2||pairs[0].price!==480||pairs[1].price!==300||!pairs[0].sourceUrl)throw new Error('priced product parser self-test failed');const mh=musashimaruHighlights('https://www.634-jp.com/musashimaru-menu.html','https://example.test/sushi.webp');if(mh.length<2||mh[0].priceFrom!==176||!/店内寿司メニュー/.test(mh[0].name)||!mh.every(x=>x.imageUrl))throw new Error('Musashimaru menu highlight self-test failed');if(!tokubeiMainFoodNotice('生サーモン・さんま・かつお 秋の味覚祭り'))throw new Error('Tokubei current food fair classifier failed');if(tokubeiMainFoodNotice('2大特典で超お得！秋のお持ち帰りすし祭り'))throw new Error('Tokubei takeout notice leaked into main food fair');if(!TOTOMARU_EVENT_TEXT.test('カツオわら焼きパフォーマンス'))throw new Error('Totomaru event filter self-test failed');if(totomaruProductName('北の恵み 北海道フェア')||!totomaruProductName('蝦夷鹿ロースにぎり'))throw new Error('Totomaru festival heading parsed as product');const flyerPath='/flyers/detail/1a0fedf6-1e68-4b88-9977-cf3cf14e28ed/1';const flyerLink=findTotomaruFlyerLinks('<ul class="flyers_list"><li><a href="'+flyerPath+'"><time>2026/12/11 〜 2027/03/11</time>冬メニュー（店内飲食）</a></li></ul>','2026-12-22')[0];const flyerHtml='<header id="title"><h1>冬メニュー（店内飲食）</h1><time>2026/12/11 〜 2027/03/11</time></header><section id="flyersDetail"><section class="flyers_contents"><p class="txt">愛媛または三重県産の「寒ぶり」を「にぎり」はもちろん、「寒ぶり三昧」もあります。</p></section><span class="flyersDetail_shopList--shopName">全店舗対象</span></section>';const flyer=parseTotomaruFlyer(flyerHtml,flyerLink,'2026-12-22');if(flyer?.endDate!=='2027-03-11'||flyer.items.map(x=>x.name).join('|')!=='寒ぶりのにぎり|寒ぶり三昧'||parseTotomaruFlyer(flyerHtml,flyerLink,'2027-03-12'))throw new Error('Validated seasonal flyer parser failed');if(verifiedTotomaruWinterFlyer('2027-03-12')||verifiedTotomaruWinterFlyer('2026-12-22')?.items[0]?.name!=='寒ぶりのにぎり')throw new Error('dated officially verified fallback gate failed');console.log('Local Tokai fair adapter self-tests passed.');}else await main();}

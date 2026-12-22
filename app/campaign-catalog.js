@@ -42,8 +42,13 @@ const TYPES = {fair:'フェア',set:'期間限定セット',dessert:'スイー�
 // can have ordinary app/points boilerplate in its footer.
 export function isNonFoodCampaignTitle(value) {
   const t=String(value??'').normalize('NFKC').replace(/\s+/g,' ').trim();
-  if(/営業時間|外部予約サイト|商品券取り扱い|商品券\s*\)|呼出し?通知|呼び出し通知|パスワード|ポイント寄付|来店ポイント|ポイント[0-9]+倍/.test(t))return true;
+  if(/営業時間|外部予約サイト|プラチナ優待カード|商品券取り扱い|商品券\s*\)|呼出し?通知|呼び出し通知|パスワード|ポイント寄付|来店ポイント|ポイント[0-9]+倍/.test(t))return true;
   if(/おかしすくい|お菓子すくい|カプセルトイ|こども向けイベント|キッズイベント|スタンプラリー/.test(t))return true;
+  // Goods-only character giveaways are not equivalent to food collaborations.
+  if(/(?:巾着|ぬいぐるみ|キーホルダー|アクリル(?:スタンド|チャーム)|ノベルティ|オリジナルグッズ|ステッカー).{0,35}(?:プレゼント|配布|抽選)|(?:プレゼント|配布|抽選).{0,35}(?:巾着|ぬいぐるみ|キーホルダー|ノベルティ|オリジナルグッズ|ステッカー)/.test(t)
+     && !/限定メニュー|(?:寿司|料理|デザート).{0,12}(?:販売|提供)|期間限定商品/.test(t))return true;
+  if(/コラボレーションが?決定|コラボが?決定/.test(t)
+     && !/メニュー|期間限定販売|料理を提供/.test(t))return true;
   if(/(?:ポイント.{0,40}(?:還元|当たる|もらえる|プレゼント|獲得)|(?:還元|プレゼント|獲得).{0,25}ポイント|(?:楽天カード|PayPay).{0,40}(?:抽選|スタンプ|ポイント))/.test(t))return true;
   return /アプリ.*(?:機能|アップデート|利用方法|不具合|メンテナンス|移行|入会|会員登録)/.test(t)
     && !/期間限定販売|販売開始|限定メニュー|寿司.{0,8}セット/.test(t);

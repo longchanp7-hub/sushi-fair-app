@@ -165,6 +165,9 @@ test('campaign title excludes actual December point, app, operating-hour and chi
    '【店舗限定】クリスマス企画 お子さまおかしすくい',
    'アプリ会員限定「かっぱのカプセルトイ専用コイン」プレゼントキャンペーン',
    '【アトムアプリ】「ポイント寄付」機能のご案内!',
+   'かっぱ寿司×らぶいーず もこもこ巾着（全４種）をプレゼント',
+   '「かっぱ寿司×らぶいーず」コラボレーション決定! 限定デザインで登場',
+   '配布対象65歳以上 店内飲食5%割引【プラチナ優待カード】',
  ]){
   assert.equal(isNonFoodCampaignTitle(fairName),true,fairName);
   assert.equal(entryExclusion({fairName,sourceUrl:toro},[],'2026-12-22'),'not_food_campaign',fairName);

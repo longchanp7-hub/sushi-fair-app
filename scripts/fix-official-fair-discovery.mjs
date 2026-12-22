@@ -276,6 +276,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
     ...(main[0].imageUrl && main[0].items[0]?.name ? {
       representativeImageUrl:main[0].imageUrl,representativeImageSource:'official_campaign_product',
       representativeImageProduct:main[0].items[0].name,representativeImagePage:main[0].sourceUrl,
+      officialFeaturedItem:{name:main[0].items[0].name,imageUrl:main[0].imageUrl,endDate:main[0].items[0].endDate||main[0].endDate||null},
     } : {}),
     fairNameSource:'official_campaign_index',
     campaignMatchedItems:main.flatMap(candidate => candidate.items.map(item => item.name)),
@@ -462,12 +463,15 @@ async function discoverKura(chain, today = jstTodayKey()) {
     if (href && /\/author\/\d+\.html(?:$|[?#])/.test(href)) urls.push(href);
   });
   const candidates = [];
+  const verifiedEnded = [];
   for (const url of [...new Set(urls)].slice(0, 30)) {
     try {
       const html = await fetchHtml(url, 1);
       const parsed = parseKuraRelease(html, url, today) || parseKuraCollaborationRelease(html, url, today);
       const rank = kuraCandidateRank(parsed, today);
       if (Number.isFinite(rank)) candidates.push({ ...parsed, rank });
+      else if (parsed?.category==='fair' && parsed.endDate && parsed.endDate<today &&
+        dayDistance(today,parsed.endDate)<=60) verifiedEnded.push(parsed);
     } catch {}
   }
   candidates.sort((a, b) => a.rank - b.rank || String(b.startDate).localeCompare(String(a.startDate)));
@@ -487,12 +491,19 @@ async function discoverKura(chain, today = jstTodayKey()) {
     campaignPhase:candidate.endDate && candidate.endDate < today ? 'ended' : candidate.startDate > today ? 'upcoming' : 'active',
     lastConfirmedAt:new Date().toISOString(),
   }));
-  const campaigns = [...new Map([...older, ...fresh].map(candidate => [candidate.id || candidate.sourceUrl, candidate])).values()];
+  const campaigns = [...new Map([...older, ...fresh, ...verifiedEnded.map(row=>({...row,campaignPhase:'ended'}))]
+    .map(candidate => [candidate.id || candidate.sourceUrl, candidate])).values()];
   if (!selected) {
-    const endDate = kuraFairEndDate(chain.items, chain.fairName) || chain.endDate || null;
+    const closed = verifiedEnded.find(row=>row.sourceUrl===chain.officialReleaseUrl ||
+      row.sourceUrl===chain.sourceUrl || (row.startDate===chain.startDate && normalize(row.fairName)===normalize(chain.fairName)));
+    // Upstream may have discarded the expired headline products already.
+    // The verified release still owns the fair's end, not leftover side items.
+    const endDate = closed?.endDate || kuraFairEndDate(chain.items, chain.fairName) || chain.endDate || null;
     const ended = Boolean(endDate && endDate < today);
     return {
       ...chain, endDate, campaigns,
+      ...(ended?{items:[], imageUrl:null,representativeImageUrl:null,representativeImageProduct:null,
+        representativeImageSource:null,representativeImagePage:null}:{}),
       campaignPhase:ended ? 'ended' : chain.campaignPhase,
       status:ended ? 'warning' : chain.status,
       message:ended ? '主フェアの販売期間は終了しています。別途継続販売中のサイドメニューは公式ページで確認してください。' : chain.message,
