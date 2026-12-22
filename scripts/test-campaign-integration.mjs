@@ -51,6 +51,16 @@ test('real national.js renders announced campaigns, keeps cards on HTTP failure 
  assert.match(kuraQuick(),/251031_teiban_jukuseimaguro\.jpg/);
  assert.match(kuraQuick(),/通常メニュー例：熟成まぐろ/);
  assert.doesNotMatch(kuraQuick(),/test-fair\.png|開催中イベント|quick-period/);
+ const kuraDetail=()=>node('#chainCards').innerHTML.match(/<article id="card-kurasushi"[\s\S]*?<\/article>/)?.[0];
+ const kuraPhoto=()=>kuraDetail()?.match(/<figure class="fair-photo">[\s\S]*?<\/figure>/)?.[0];
+ assert.match(kuraPhoto(),/251031_teiban_jukuseimaguro\.jpg/);
+ assert.match(kuraPhoto(),/通常メニュー例[\s\S]*熟成まぐろ/);
+ assert.doesNotMatch(kuraPhoto(),/test-fair\.png|<em>|開催中イベント/);
+ assert.doesNotMatch(kuraDetail()?.match(/<div class="fair-title-copy">[\s\S]*?<\/div>/)?.[0],/開催中イベント|販売期間/);
+ listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'kurasushi'}})}});
+ assert.match(kuraPhoto(),/251031_teiban_jukuseimaguro\.jpg/);
+ assert.doesNotMatch(node('#chainCards').innerHTML,/id="card-kappasushi"/);
+ listeners.get('#filters:click')({target:{closest:()=>({dataset:{chain:'all'}})}});
  assert.match(quickMarkup,/quick-chain-photo[\s\S]*0917_BNR_korea\.jpg/);
  assert.doesNotMatch(quickMarkup.match(/data-chain-jump="tokubei"[\s\S]*?<\/button>/)?.[0],/quick-chain-photo/);
  assert.doesNotMatch(node('#chainCards').innerHTML,/fair-heading-mark|<svg/);
@@ -68,7 +78,8 @@ test('real national.js renders announced campaigns, keeps cards on HTTP failure 
  current='2026-09-17T03:00:00Z';timers[0]();assert.doesNotMatch(node('#chainCards').innerHTML,/トロの日/);assert.match(node('#chainCards').innerHTML,/340円/);
  failed=false;kuraState='verified';await listeners.get('#refreshBtn:click')();
  assert.match(kuraQuick(),/test-fair\.png/);assert.match(kuraQuick(),/フェアの寿司/);assert.doesNotMatch(kuraQuick(),/通常メニュー例/);
- kuraState='ended';await listeners.get('#refreshBtn:click')();assert.doesNotMatch(kuraQuick(),/test-fair\.png|251031_teiban_jukuseimaguro\.jpg/);
+ assert.match(kuraPhoto(),/test-fair\.png/);assert.match(kuraPhoto(),/フェアの寿司/);assert.doesNotMatch(kuraPhoto(),/通常メニュー例/);
+ kuraState='ended';await listeners.get('#refreshBtn:click')();assert.doesNotMatch(kuraQuick(),/test-fair\.png|251031_teiban_jukuseimaguro\.jpg/);assert.equal(kuraPhoto(),undefined);
 });
 
 
