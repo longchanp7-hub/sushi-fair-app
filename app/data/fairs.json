@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-23T01:27:24.444Z",
+  "updatedAt": "2026-12-24T01:31:08.006Z",
   "timezone": "Asia/Tokyo",
   "locationModel": {
     "mode": "manual_prefecture_city",
@@ -24,7 +24,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260819_6158.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -37,7 +37,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_306.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -50,7 +50,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "priceType": "from",
@@ -65,7 +65,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_2538.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -78,7 +78,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_520.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -91,7 +91,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260916_2290.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -104,7 +104,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5028.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -117,20 +117,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_3312.png",
-          "lastSeenAt": "2026-12-23",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "カリカリ！骨付きフライドチキン",
-          "price": 250,
-          "startDate": "2026-12-15",
-          "endDate": "2026-12-27",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5030.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -143,7 +130,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_5027.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
         },
@@ -156,9 +143,23 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260805_003923.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null
+        },
+        {
+          "name": "カリカリ！骨付きフライドチキン",
+          "price": 250,
+          "startDate": "2026-12-15",
+          "endDate": "2026-12-27",
+          "saleStatus": "active",
+          "scrapeStatus": "not_listed_reference_store",
+          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
+          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5030.png",
+          "lastSeenAt": "2026-12-24",
+          "missingSince": null,
+          "graceUntil": null,
+          "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
         },
         {
           "name": "真鱈天ぷらにぎり タルタルのせ",
@@ -169,7 +170,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_4049.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -183,7 +184,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5034.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -197,7 +198,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_4048.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -211,7 +212,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_5029.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -225,7 +226,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_3977.png",
-          "lastSeenAt": "2026-12-23",
+          "lastSeenAt": "2026-12-24",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -337,7 +338,7 @@
               "scrapeStatus": "ok",
               "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
               "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
-              "lastSeenAt": "2026-12-23",
+              "lastSeenAt": "2026-12-24",
               "missingSince": null,
               "graceUntil": null,
               "priceType": "from",
@@ -347,7 +348,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
           "scopeNote": "スシロー公式「おすすめ」掲載中の商品です。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-12-23T01:27:06.749Z"
+          "lastConfirmedAt": "2026-12-24T01:30:55.761Z"
         },
         {
           "id": "sushiro-4542",
@@ -380,7 +381,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
           "scopeNote": "スシロー公式「おすすめ」掲載中の関連商品です。主フェア商品とは分けて表示します。",
-          "lastConfirmedAt": "2026-12-23T01:27:07.555Z"
+          "lastConfirmedAt": "2026-12-24T01:30:56.320Z"
         },
         {
           "id": "sushiro-4515",
@@ -396,7 +397,7 @@
           "itemStatus": "unavailable",
           "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
           "scopeNote": "スシロー公式「おすすめ」掲載中のコラボ告知です。商品・価格は画像掲載のため一覧未取得として主フェアと分離表示します。",
-          "lastConfirmedAt": "2026-12-23T01:27:07.883Z"
+          "lastConfirmedAt": "2026-12-24T01:30:56.197Z"
         }
       ],
       "officialCampaignTitle": "『半額！特ネタ大とろ』 税込180円～",
@@ -414,10 +415,10 @@
       "campaignMatchedItems": [
         "半額！特ネタ大とろ"
       ],
-      "campaignDiscoveryAt": "2026-12-23T01:27:08.074Z",
+      "campaignDiscoveryAt": "2026-12-24T01:30:56.952Z",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.527Z"
+      "qualityCheckedAt": "2026-12-24T01:31:08.096Z"
     },
     {
       "chain": "hamazushi",
@@ -738,7 +739,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_261221.jpg",
           "scopeNote": "はま寿司公式トピックス掲載のフェアです。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-12-23T01:27:01.050Z"
+          "lastConfirmedAt": "2026-12-24T01:30:37.532Z"
         }
       ],
       "dataScope": "national_official_topic",
@@ -753,7 +754,7 @@
       },
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.527Z"
+      "qualityCheckedAt": "2026-12-24T01:31:08.096Z"
     },
     {
       "chain": "kurasushi",
@@ -770,8 +771,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "大型寒ぶり",
@@ -781,8 +781,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "やわらかあわび醤油煮（一貫）",
@@ -792,8 +791,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "和牛サーロイン（一貫）",
@@ -803,8 +801,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "みなみまぐろ 天身",
@@ -814,8 +811,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "のどぐろ",
@@ -825,8 +821,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "活〆大えび(一貫)",
@@ -836,8 +831,7 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         },
         {
           "name": "えびかにマウンテン",
@@ -847,15 +841,14 @@
           "priceType": "listed",
           "saleStatus": "active",
           "scrapeStatus": "ok",
-          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-          "availabilityNote": "12/24から販売予定"
+          "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
         }
       ],
       "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
       "storeUrl": "https://shop.kurasushi.co.jp/detail/609",
       "imageUrl": "https://www.kurasushi.co.jp/upload/59d8da1c102c634336ffcf175977ff46b39a0341.png",
-      "status": "warning",
-      "message": "公式発表済み。12/24開始予定のフェアです。",
+      "status": "ok",
+      "message": null,
       "referenceStoreName": "豊橋新栄店",
       "dataScope": "national_official_release",
       "officialActionLabel": "混雑・順番待ち・予約を公式で確認",
@@ -936,7 +929,7 @@
           "scopeNote": "店内飲食のコラボ限定商品です。数量限定・持ち帰り不可。お会計によるグッズ配布条件は別企画です。",
           "imageUrl": "https://www.kurasushi.co.jp/shared/img/ogp.png",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-12-23T01:27:14.432Z"
+          "lastConfirmedAt": "2026-12-24T01:31:01.311Z"
         },
         {
           "id": "kurasushi-009294",
@@ -952,8 +945,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "大型寒ぶり",
@@ -963,8 +955,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "やわらかあわび醤油煮（一貫）",
@@ -974,8 +965,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "和牛サーロイン（一貫）",
@@ -985,8 +975,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "みなみまぐろ 天身",
@@ -996,8 +985,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "のどぐろ",
@@ -1007,8 +995,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "活〆大えび(一貫)",
@@ -1018,8 +1005,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             },
             {
               "name": "えびかにマウンテン",
@@ -1029,8 +1015,7 @@
               "priceType": "listed",
               "saleStatus": "active",
               "scrapeStatus": "ok",
-              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
-              "availabilityNote": "12/24から販売予定"
+              "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html"
             }
           ],
           "sourceUrl": "https://www.kurasushi.co.jp/author/009294.html",
@@ -1040,8 +1025,8 @@
           "category": "fair",
           "itemStatus": "parsed",
           "scopeNote": "くら寿司公式プレスリリース掲載の期間限定フェアです。店舗により価格・取扱いが異なる場合があります。",
-          "campaignPhase": "upcoming",
-          "lastConfirmedAt": "2026-12-23T01:27:14.432Z"
+          "campaignPhase": "active",
+          "lastConfirmedAt": "2026-12-24T01:31:01.311Z"
         },
         {
           "id": "kurasushi-009225",
@@ -1095,7 +1080,7 @@
               "startDate": "2026-12-10",
               "endDate": "2026-12-23",
               "priceType": "listed",
-              "saleStatus": "active",
+              "saleStatus": "ended",
               "scrapeStatus": "ok",
               "sourceUrl": "https://www.kurasushi.co.jp/author/009225.html"
             },
@@ -1532,11 +1517,11 @@
       "representativeImageSource": "official_food_or_fair_image",
       "representativeImageProduct": "濃厚うに",
       "representativeImagePage": "https://www.kurasushi.co.jp/author/009294.html",
-      "campaignPhase": "upcoming",
+      "campaignPhase": "active",
       "priceNote": "くら寿司公式プレスリリース掲載価格です。店舗により価格や取扱いが異なる場合があります。",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.528Z"
+      "qualityCheckedAt": "2026-12-24T01:31:08.097Z"
     },
     {
       "chain": "kappasushi",
@@ -1786,7 +1771,7 @@
       "representativeImageProduct": "生本ずわい蟹",
       "representativeImagePage": "https://www.kappasushi.jp/menu2",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-23T01:27:24.531Z",
+      "qualityCheckedAt": "2026-12-24T01:31:08.100Z",
       "campaignCatalog": [
         {
           "id": "kappasushi-7d464d684500c2aaf497",
@@ -1801,7 +1786,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-23T01:27:26.977Z",
+          "lastConfirmedAt": "2026-12-24T01:31:11.439Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1817,7 +1802,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-23T01:27:28.096Z",
+          "lastConfirmedAt": "2026-12-24T01:31:12.416Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1833,7 +1818,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-23T01:27:28.920Z",
+          "lastConfirmedAt": "2026-12-24T01:31:12.941Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1849,7 +1834,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-23T01:27:27.043Z",
+          "lastConfirmedAt": "2026-12-24T01:31:11.454Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1865,7 +1850,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:26.637Z",
+          "lastConfirmedAt": "2026-12-24T01:31:11.080Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1881,7 +1866,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:27.686Z",
+          "lastConfirmedAt": "2026-12-24T01:31:12.095Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1897,7 +1882,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:27.798Z",
+          "lastConfirmedAt": "2026-12-24T01:31:11.657Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1944,7 +1929,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:28.867Z",
+          "lastConfirmedAt": "2026-12-24T01:31:13.233Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2001,7 +1986,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:28.643Z",
+          "lastConfirmedAt": "2026-12-24T01:31:13.295Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2078,7 +2063,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:28.713Z",
+          "lastConfirmedAt": "2026-12-24T01:31:13.074Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2195,7 +2180,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:29.361Z",
+          "lastConfirmedAt": "2026-12-24T01:31:13.645Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2211,8 +2196,75 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:30.392Z",
+          "lastConfirmedAt": "2026-12-24T01:31:14.567Z",
           "firstObservedOn": "2026-12-21"
+        },
+        {
+          "id": "kappasushi-777dfcbb354f9899a51b",
+          "fairName": "「かっぱ寿司 イオン三ツ境店」が2027年1月29日(金)横浜市瀬谷区にグランドオープン!地域の皆さまへ感謝を込めたオープン記念価格『ミナミマグロ中とろ』『ミナミマグロ中とろ塩炙り』各一貫税込110円",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+          "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
+          "startDate": "2027-01-29",
+          "endDate": "2027-02-09",
+          "campaignPhase": "upcoming",
+          "category": "other",
+          "scopeNote": "店内飲食限定。店舗により価格・取扱いが異なり、数量限定・売り切れの場合があります。",
+          "items": [
+            {
+              "name": "ミナミマグロ中とろ塩炙り",
+              "price": 110,
+              "priceType": "listed",
+              "startDate": "2027-01-29",
+              "endDate": "2027-02-09",
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "いくらと蟹の贅沢包み",
+              "price": 176,
+              "priceType": "listed",
+              "startDate": "2027-01-29",
+              "endDate": "2027-02-09",
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "ミナミマグロ 中とろ",
+              "price": 110,
+              "priceType": "listed",
+              "startDate": "2027-01-29",
+              "endDate": "2027-02-09",
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "ミナミマグロ 中とろ塩炙り",
+              "price": 110,
+              "priceType": "listed",
+              "startDate": "2027-01-29",
+              "endDate": "2027-02-09",
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "ミナミマグロ とろぶつ軍艦",
+              "price": 209,
+              "priceType": "listed",
+              "startDate": "2027-01-29",
+              "endDate": "2027-02-09",
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            }
+          ],
+          "itemStatus": "parsed",
+          "metadataStatus": "parsed",
+          "lastConfirmedAt": "2026-12-24T01:31:12.590Z",
+          "firstObservedOn": "2026-12-24"
         },
         {
           "id": "kappasushi-ada237ff19cf164f76c9",
@@ -2318,14 +2370,14 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:28.425Z",
+          "lastConfirmedAt": "2026-12-24T01:31:12.829Z",
           "firstObservedOn": "2026-12-21"
         }
       ],
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-23T01:27:24.746Z",
+        "attemptedAt": "2026-12-24T01:31:08.314Z",
         "indices": [
           {
             "url": "https://www.kappasushi.jp/campaign_list/",
@@ -2345,6 +2397,7 @@
           "https://prtimes.jp/main/html/rd/p/000001272.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001274.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001276.000018731.html",
+          "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
           "https://www.kappasushi.jp/20261126/kogashikuri",
           "https://www.kappasushi.jp/20261126/yuzuponzu",
           "https://www.kappasushi.jp/20261126/zeitaku-apple",
@@ -2359,6 +2412,7 @@
           "kappasushi-5045a0f0f97004a1c1aa",
           "kappasushi-63c52b5b48ef31c37e4c",
           "kappasushi-7479f8de707ed8c2f4ec",
+          "kappasushi-777dfcbb354f9899a51b",
           "kappasushi-7d464d684500c2aaf497",
           "kappasushi-89f7abf772b600724371",
           "kappasushi-9b178efccc9f95913445",
@@ -2370,17 +2424,6 @@
         ],
         "failures": [],
         "inventory": [
-          {
-            "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001036.000018731.html",
-            "identity": "https://prtimes.jp/main/html/rd/p/000001036.000018731.html",
-            "fairName": "お仕事体験アクティビティ「すし職人体験」3000人突破記念!「カンドゥー大日」入場チケット提示で、店舗限定・店内飲食限定で「税込200円OFF」サービス開始!",
-            "indexText": "お仕事体験アクティビティ「すし職人体験」3000人突破記念!「カンドゥー大日」入場チケット提示で、店舗限定・店内飲食限定で「税込200円OFF」サービス開始! [カッパ・クリエイト株式会社] コロワイドグループのかっぱ寿司(カッパ・クリエイト(株)本社:神奈川県横浜市、代表取締役社長:山角 豪)は、2026年2月5日(木)~4月5日(日)の期間、「カンドゥー大日」でお仕事体験されたお客様へ、関西...",
-            "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
-            "startDate": "2026-02-05",
-            "endDate": "2026-04-05",
-            "publishedAt": "2026-02-05T17:30:01+09:00",
-            "excludedReason": "ended"
-          },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001037.000018731.html",
             "identity": "https://prtimes.jp/main/html/rd/p/000001037.000018731.html",
@@ -4562,6 +4605,12 @@
             "excludedReason": "not_food_campaign"
           },
           {
+            "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+            "fairName": "「かっぱ寿司 イオン三ツ境店」が2027年1月29日(金)横浜市瀬谷区にグランドオープン!地域の皆さまへ感謝を込めたオープン記念価格『ミナミマグロ中とろ』『ミナミマグロ中とろ塩炙り』各一貫税込110円",
+            "expected": true,
+            "id": "kappasushi-777dfcbb354f9899a51b"
+          },
+          {
             "sourceUrl": "https://www.kappasushi.jp/2026-2027/oshirase-2",
             "identity": "https://www.kappasushi.jp/2026-2027/oshirase-2",
             "fairName": "年末年始の特別営業時間について",
@@ -4686,7 +4735,7 @@
         "horizonDays": 45,
         "feedLookbackDays": 90,
         "openEndedReleaseReviewAfterDays": 14,
-        "acceptedCount": 13,
+        "acceptedCount": 14,
         "abnormalCount": false,
         "firstObserved": {
           "kappasushi-7d464d684500c2aaf497": "2026-12-21",
@@ -4716,7 +4765,7 @@
       "campaigns": [],
       "officialCampaignUrl": "https://www.kappasushi.jp/menu2",
       "officialCampaignTitle": "期間限定ネタ（店内）",
-      "officialMenuCheckedAt": "2026-12-23",
+      "officialMenuCheckedAt": "2026-12-24",
       "qualityIssues": [
         "active_items_dropped_to_zero",
         "regressed_to_generic_fair"
@@ -4832,7 +4881,7 @@
       "group": "national",
       "campaignPhase": "active",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.531Z",
+      "qualityCheckedAt": "2026-12-24T01:31:08.100Z",
       "campaigns": [
         {
           "id": "uobei-press-252",
@@ -5079,7 +5128,7 @@
       ],
       "priceNote": "開催期間・商品名は公式掲載。価格は推測せず、地域・店舗別の詳細は公式で確認。",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.532Z"
+      "qualityCheckedAt": "2026-12-24T01:31:08.101Z"
     },
     {
       "chain": "musashimaru",
@@ -5127,7 +5176,7 @@
       "representativeImageProduct": "釣り魚の調理例",
       "representativeImagePage": "https://www.634-jp.com/lovefish.html",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-23T01:27:24.532Z"
+      "qualityCheckedAt": "2026-12-24T01:31:08.101Z"
     },
     {
       "chain": "tokubei",
@@ -5359,7 +5408,7 @@
       "representativeImageProduct": "ぶり、八角、かきなど冬のごちそう満載！「ぶりと北海祭り」",
       "representativeImagePage": "https://www.nigirinotokubei.com/info/11410/",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-23T01:27:24.532Z",
+      "qualityCheckedAt": "2026-12-24T01:31:08.101Z",
       "campaignCatalog": [
         {
           "id": "tokubei-recurring-source",
@@ -5398,7 +5447,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:36.147Z",
+          "lastConfirmedAt": "2026-12-24T01:31:19.854Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5414,7 +5463,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:34.860Z",
+          "lastConfirmedAt": "2026-12-24T01:31:18.302Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5591,7 +5640,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:35.173Z",
+          "lastConfirmedAt": "2026-12-24T01:31:18.027Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5646,7 +5695,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-23T01:27:36.091Z",
+          "lastConfirmedAt": "2026-12-24T01:31:18.802Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5706,7 +5755,7 @@
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-23T01:27:31.659Z",
+        "attemptedAt": "2026-12-24T01:31:15.192Z",
         "indices": [
           {
             "url": "https://www.nigirinotokubei.com/",
@@ -5850,7 +5899,7 @@
       "recurringDayCoverage": {
         "state": "verified",
         "sourceUrl": "https://www.nigirinotokubei.com/info/10346",
-        "checkedAt": "2026-12-23T01:27:38.246Z",
+        "checkedAt": "2026-12-24T01:31:20.932Z",
         "verifiedSnapshotAt": "2026-10-23",
         "usingRecentSnapshot": false,
         "failures": [],
@@ -5869,7 +5918,7 @@
   ],
   "qualityGate": {
     "version": 2,
-    "checkedAt": "2026-12-23T01:27:24.532Z",
+    "checkedAt": "2026-12-24T01:31:08.101Z",
     "fallbackChains": [
       "kappasushi",
       "tokubei"
