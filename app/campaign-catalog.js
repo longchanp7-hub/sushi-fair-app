@@ -111,19 +111,48 @@ function renderCard(c,today,attribute='data-campaign-id') {
   const id=esc(c.id||`${c.fairName}|${c.sourceUrl||''}`);
   return `<details class="catalog-campaign" ${attribute}="${id}"><summary><strong>${esc(c.fairName)}</strong><br><small>${esc(label)} · ${esc(TYPES[c.category]||TYPES.other)} · ${esc(dates)}</small></summary><p>${esc(c.scopeNote||'対象店舗・利用条件は公式告知で確認してください。')}</p>${itemList}<p><small>${c.kind==='monthly_benefit'||c.kind==='coupon_redemption'?'優待の配布・利用条件です。商品ではありません。':c.itemStatus==='parsed'?'公式本文から確認できた商品を掲載。画像内などの未取得商品がある場合があります。':'商品・価格の一覧は未取得です。0件＝商品なしではありません。'}</small></p>${c.retainedFromPrevious?'<p>前回確認情報を表示しています。</p>':''}${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">この告知を公式で確認</a>`:''}</details>`;
 }
+
+// A headline fair can end before a separately dated food item in its release.
+// Keep the headline ended; expose only that item's verified individual period.
+export function visibleKuraContinuingProducts(chain,today=catalogToday()){
+  if(chain.chain!=='kurasushi')return [];
+  const key=item=>String(item?.name||'').normalize('NFKC').replace(/\s+/g,'').trim();
+  const shown=new Set((chain.items||[]).filter(i=>i?.saleStatus!=='ended'&&campaignPhase(i,today)!=='ended').map(key));
+  const rows=[];
+  const campaigns=(chain.campaigns||[]).filter(c=>c.category==='fair'&&c.endDate&&c.endDate<today)
+    .sort((a,b)=>String(b.startDate||'').localeCompare(String(a.startDate||'')));
+  for(const c of campaigns){
+    const source=canonicalCampaignUrl(c.sourceUrl);
+    if(!/^https:\/\/www\.kurasushi\.co\.jp\/author\/\d+\.html$/.test(source||''))continue;
+    for(const i of c.items||[]){
+      const name=key(i);
+      if(!name||shown.has(name)||i.saleStatus==='ended'||i.scrapeStatus!=='ok'||isNonFoodCampaignTitle(i.name)||
+        !i.startDate||i.startDate>today||!i.endDate||i.endDate<today||canonicalCampaignUrl(i.sourceUrl)!==source||
+        !Number.isFinite(i.price)||i.price<0)continue;
+      shown.add(name);rows.push({...i,sourceUrl:source});
+    }
+  }
+  return rows;
+}
+function renderKuraContinuingProducts(chain,today){
+  const rows=visibleKuraContinuingProducts(chain,today);
+  if(!rows.length)return '';
+  return `<section class="campaign-catalog" aria-label="個別継続販売"><div class="catalog-campaign"><strong>個別の販売期間が続く商品</strong><ul>${rows.map(i=>`<li>${esc(i.name)} <strong>${Number(i.price).toLocaleString('ja-JP')}円${i.priceType==='from'?'〜':''}</strong><br><small>${esc(i.startDate)} 〜 ${esc(i.endDate)} · <a href="${esc(i.sourceUrl)}" target="_blank" rel="noopener noreferrer">公式告知</a></small></li>`).join('')}</ul><small>主フェアの開催期間とは別です。取扱い・在庫は公式でご確認ください。</small></div></section>`;
+}
 export function renderCampaignCatalog(chain, today = catalogToday()) {
+  const continuation=renderKuraContinuingProducts(chain,today);
   const rows=visibleCampaigns(chain,today), concurrent=visibleConcurrentCampaigns(chain,today), coverage=chain.campaignCoverage;
-  if(!coverage&&!Array.isArray(chain.campaignCatalog)&&!concurrent.length)return '';
+  if(!coverage&&!Array.isArray(chain.campaignCatalog)&&!concurrent.length)return continuation;
   const partial=Array.isArray(chain.campaignCatalog)&&(coverage?.state!=='complete'||chain.recurringDayCoverage?.state==='partial');
   const list=rows.length?rows:concurrent;
   const upcoming=list.filter(c=>displayPhase(c,today)==='upcoming'&&!/福袋/.test(c.fairName));
   const active=list.filter(c=>displayPhase(c,today)==='active'&&!/福袋/.test(c.fairName));
   const lead=active[0]||upcoming[0];
   const warning=partial?'<p class="catalog-warning" role="status">公式情報の一部を取得できませんでした。</p>':'';
-  if(!list.length)return `<section class="campaign-catalog" aria-label="公式フェア">${warning}<p class="catalog-empty">${partial?'追加フェアは未確認です。':'掲載条件に合う追加フェアはありません。'}</p></section>`;
+  if(!list.length)return continuation+`<section class="campaign-catalog" aria-label="公式フェア">${warning}<p class="catalog-empty">${partial?'追加フェアは未確認です。':'掲載条件に合う追加フェアはありません。'}</p></section>`;
   const countText=[active.length?`開催中 ${active.length}件`:'',upcoming.length?`近日開始 ${upcoming.length}件`:''].filter(Boolean).join('・');
   const dateText=lead?esc(lead.fairName):'';
   const unconfirmed=coverage?.unconfirmedUrls?.length||0;
   const attribute=rows.length?'data-campaign-id':'data-concurrent-campaign-id';
-  return `<section class="campaign-catalog" aria-label="公式フェア">${warning}<details class="catalog-group"><summary><strong>関連フェア・販売情報 ${list.length}件</strong>${countText?`<small>${countText}</small>`:''}${dateText?`<span class="catalog-lead" title="${dateText}">${dateText}</span>`:''}</summary><div class="catalog-body">${list.map(c=>renderCard(c,today,attribute)).join('')}${unconfirmed?`<p><small>過去の告知 ${unconfirmed}件は現在の実施を未確認です。</small></p>`:''}<small>提供店舗・数量・在庫は公式をご確認ください。</small></div></details></section>`;
+  return continuation+`<section class="campaign-catalog" aria-label="公式フェア">${warning}<details class="catalog-group"><summary><strong>関連フェア・販売情報 ${list.length}件</strong>${countText?`<small>${countText}</small>`:''}${dateText?`<span class="catalog-lead" title="${dateText}">${dateText}</span>`:''}</summary><div class="catalog-body">${list.map(c=>renderCard(c,today,attribute)).join('')}${unconfirmed?`<p><small>過去の告知 ${unconfirmed}件は現在の実施を未確認です。</small></p>`:''}<small>提供店舗・数量・在庫は公式をご確認ください。</small></div></details></section>`;
 }
