@@ -1,5 +1,5 @@
-import { initRegionSelector, resolveChainContext } from './region.js?v=20261222-compact-catalog10';
-import { renderCampaignCatalog, isCampaignAnnouncement } from './campaign-catalog.js?v=20261222-compact-catalog10';
+import { initRegionSelector, resolveChainContext } from './region.js?v=20261225-continuing-items';
+import { renderCampaignCatalog, isCampaignAnnouncement } from './campaign-catalog.js?v=20261225-continuing-items';
 
 const META={
   sushiro:{name:'スシロー',color:'#e3262e',soft:'#48171a',group:'national'},hamazushi:{name:'はま寿司',color:'#1687d9',soft:'#102d43',group:'national'},kurasushi:{name:'くら寿司',color:'#9f2430',soft:'#35171d',group:'national'},kappasushi:{name:'かっぱ寿司',color:'#49a942',soft:'#17341b',group:'national'},uobei:{name:'魚べい',color:'#f2a900',soft:'#493510',group:'national'},totomaru:{name:'魚魚丸',color:'#e35b35',soft:'#4a2219',group:'local_tokai'},musashimaru:{name:'武蔵丸',color:'#da7b33',soft:'#3e2518',group:'local_tokai'},tokubei:{name:'にぎりの徳兵衛',color:'#b93a48',soft:'#401923',group:'local_tokai'}
