@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {parseDates,parseProducts,discoverIndex,parseDetail,collectChain,verifyCoverage,entryExclusion,SOURCES,tokubeiSourceVerified,tokubeiRecurringRows} from './campaign-catalog.mjs';
-import {campaignPhase,canonicalCampaignUrl,renderCampaignCatalog,visibleCampaigns} from '../app/campaign-catalog.js';
+import {campaignPhase,canonicalCampaignUrl,renderCampaignCatalog,visibleCampaigns,visibleKuraContinuingProducts} from '../app/campaign-catalog.js';
 const today='2026-09-07';
 const toro='https://prtimes.jp/main/html/rd/p/000001212.000018731.html';
 const spicy='https://prtimes.jp/main/html/rd/p/000001217.000018731.html';
@@ -215,4 +215,25 @@ test('all chains have one compact disclosure and every legitimate distinct fair 
   assert.match(html,/開催中 25件・近日開始 25件/);
   assert.equal((html.match(/data-campaign-id=/g)||[]).length,50);
  }
+});
+
+test('older Kura headline stays ended while explicitly dated individual products remain visible',()=>{
+ const source='https://www.kurasushi.co.jp/author/009089.html';
+ const base={name:'超熟成いか',price:110,startDate:'2026-11-27',endDate:'2027-01-04',saleStatus:'active',scrapeStatus:'ok',sourceUrl:source};
+ const chain={chain:'kurasushi',fairName:'年末年始フェア',startDate:'2026-12-24',endDate:'2027-01-04',items:[{name:'濃厚うに'}],campaigns:[
+   {id:'old',category:'fair',fairName:'新物うにととろフェア',startDate:'2026-11-27',endDate:'2026-12-06',sourceUrl:source,items:[
+     base,{...base,name:'期限切れ商品',endDate:'2026-12-23'},{...base,name:'明日から',startDate:'2026-12-26'},
+     {...base,name:'終了日不明',endDate:null},{...base,name:'未確認',scrapeStatus:'failed'},
+     {...base,name:'濃厚うに'},{...base,name:'他社情報',sourceUrl:'https://example.com/item'}
+   ]}
+ ]};
+ assert.equal(campaignPhase(chain.campaigns[0],'2026-12-25'),'ended');
+ assert.deepEqual(visibleKuraContinuingProducts(chain,'2026-12-25').map(i=>i.name),['超熟成いか']);
+ const html=renderCampaignCatalog(chain,'2026-12-25');
+ assert.match(html,/個別の販売期間が続く商品/);
+ assert.match(html,/超熟成いか[\s\S]*110円[\s\S]*2027-01-04/);
+ assert.doesNotMatch(html,/新物うにととろフェア|期限切れ商品|終了日不明|他社情報/);
+ assert.ok(visibleKuraContinuingProducts(chain,'2027-01-04').some(i=>i.name==='超熟成いか'));
+ assert.equal(visibleKuraContinuingProducts(chain,'2027-01-05').length,0);
+ assert.equal(visibleKuraContinuingProducts({...chain,chain:'sushiro'},'2026-12-25').length,0);
 });
