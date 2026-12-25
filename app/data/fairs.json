@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-24T01:31:08.006Z",
+  "updatedAt": "2026-12-25T01:24:21.410Z",
   "timezone": "Asia/Tokyo",
   "locationModel": {
     "mode": "manual_prefecture_city",
@@ -24,7 +24,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260819_6158.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null
         },
@@ -37,7 +37,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261111_306.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null
         },
@@ -50,37 +50,11 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "priceType": "from",
           "officialCampaignUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4626"
-        },
-        {
-          "name": "九州産 そでいか",
-          "price": 180,
-          "startDate": "2026-12-15",
-          "endDate": "2027-01-05",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_2538.png",
-          "lastSeenAt": "2026-12-24",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "あん肝軍艦",
-          "price": 180,
-          "startDate": "2026-12-15",
-          "endDate": "2027-01-05",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_520.png",
-          "lastSeenAt": "2026-12-24",
-          "missingSince": null,
-          "graceUntil": null
         },
         {
           "name": "天然キンキの炙り食べ比べ",
@@ -91,33 +65,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260916_2290.png",
-          "lastSeenAt": "2026-12-24",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "沖縄風 貝の旨みラーメン",
-          "price": 480,
-          "startDate": "2026-12-15",
-          "endDate": "2027-01-05",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5028.png",
-          "lastSeenAt": "2026-12-24",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "とろとろ濃厚鶏ラーメン",
-          "price": 490,
-          "startDate": "2026-12-02",
-          "endDate": "2027-01-05",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_3312.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null
         },
@@ -130,20 +78,7 @@
           "scrapeStatus": "ok",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_5027.png",
-          "lastSeenAt": "2026-12-24",
-          "missingSince": null,
-          "graceUntil": null
-        },
-        {
-          "name": "果肉そのまマンゴーアイスバー",
-          "price": 170,
-          "startDate": "2026-12-15",
-          "endDate": "2027-01-17",
-          "saleStatus": "active",
-          "scrapeStatus": "ok",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
-          "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260805_003923.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null
         },
@@ -156,7 +91,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5030.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -170,7 +105,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_4049.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -184,7 +119,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_5034.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -198,7 +133,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261215_4048.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -212,7 +147,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_5029.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -226,7 +161,7 @@
           "scrapeStatus": "not_listed_reference_store",
           "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/261202_3977.png",
-          "lastSeenAt": "2026-12-24",
+          "lastSeenAt": "2026-12-25",
           "missingSince": null,
           "graceUntil": null,
           "availabilityNote": "代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。"
@@ -338,7 +273,7 @@
               "scrapeStatus": "ok",
               "sourceUrl": "https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179",
               "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
-              "lastSeenAt": "2026-12-24",
+              "lastSeenAt": "2026-12-25",
               "missingSince": null,
               "graceUntil": null,
               "priceType": "from",
@@ -348,40 +283,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://cmsimage.akindo-sushiro.co.jp/menu/260603_290_v2.png",
           "scopeNote": "スシロー公式「おすすめ」掲載中の商品です。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-12-24T01:30:55.761Z"
-        },
-        {
-          "id": "sushiro-4542",
-          "fairName": "平日ランチも、スシろー！",
-          "officialCampaignTitle": "平日ランチも、スシろー！",
-          "officialCampaignUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4542",
-          "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4542",
-          "startDate": null,
-          "endDate": null,
-          "campaignPhase": "active",
-          "category": "other",
-          "items": [
-            {
-              "name": "通な3貫盛り(カツオタタキ・サバ・ホッキ貝)",
-              "price": 200,
-              "priceType": "from",
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4542"
-            },
-            {
-              "name": "人気3貫盛り(まぐろ・いか・えび)",
-              "price": 200,
-              "priceType": "from",
-              "saleStatus": "active",
-              "scrapeStatus": "ok",
-              "sourceUrl": "https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4542"
-            }
-          ],
-          "itemStatus": "parsed",
-          "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
-          "scopeNote": "スシロー公式「おすすめ」掲載中の関連商品です。主フェア商品とは分けて表示します。",
-          "lastConfirmedAt": "2026-12-24T01:30:56.320Z"
+          "lastConfirmedAt": "2026-12-25T01:24:04.702Z"
         },
         {
           "id": "sushiro-4515",
@@ -397,7 +299,7 @@
           "itemStatus": "unavailable",
           "imageUrl": "https://www.akindo-sushiro.co.jp/shared/images/ogp.png?260319",
           "scopeNote": "スシロー公式「おすすめ」掲載中のコラボ告知です。商品・価格は画像掲載のため一覧未取得として主フェアと分離表示します。",
-          "lastConfirmedAt": "2026-12-24T01:30:56.197Z"
+          "lastConfirmedAt": "2026-12-25T01:24:05.718Z"
         }
       ],
       "officialCampaignTitle": "『半額！特ネタ大とろ』 税込180円～",
@@ -415,10 +317,10 @@
       "campaignMatchedItems": [
         "半額！特ネタ大とろ"
       ],
-      "campaignDiscoveryAt": "2026-12-24T01:30:56.952Z",
+      "campaignDiscoveryAt": "2026-12-25T01:24:06.281Z",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.096Z"
+      "qualityCheckedAt": "2026-12-25T01:24:21.527Z"
     },
     {
       "chain": "hamazushi",
@@ -739,7 +641,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_261221.jpg",
           "scopeNote": "はま寿司公式トピックス掲載のフェアです。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-12-24T01:30:37.532Z"
+          "lastConfirmedAt": "2026-12-25T01:23:56.372Z"
         }
       ],
       "dataScope": "national_official_topic",
@@ -754,7 +656,7 @@
       },
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.096Z"
+      "qualityCheckedAt": "2026-12-25T01:24:21.528Z"
     },
     {
       "chain": "kurasushi",
@@ -929,7 +831,7 @@
           "scopeNote": "店内飲食のコラボ限定商品です。数量限定・持ち帰り不可。お会計によるグッズ配布条件は別企画です。",
           "imageUrl": "https://www.kurasushi.co.jp/shared/img/ogp.png",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-12-24T01:31:01.311Z"
+          "lastConfirmedAt": "2026-12-25T01:24:14.578Z"
         },
         {
           "id": "kurasushi-009294",
@@ -1026,7 +928,7 @@
           "itemStatus": "parsed",
           "scopeNote": "くら寿司公式プレスリリース掲載の期間限定フェアです。店舗により価格・取扱いが異なる場合があります。",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-12-24T01:31:01.311Z"
+          "lastConfirmedAt": "2026-12-25T01:24:14.578Z"
         },
         {
           "id": "kurasushi-009225",
@@ -1521,7 +1423,7 @@
       "priceNote": "くら寿司公式プレスリリース掲載価格です。店舗により価格や取扱いが異なる場合があります。",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.097Z"
+      "qualityCheckedAt": "2026-12-25T01:24:21.528Z"
     },
     {
       "chain": "kappasushi",
@@ -1771,7 +1673,7 @@
       "representativeImageProduct": "生本ずわい蟹",
       "representativeImagePage": "https://www.kappasushi.jp/menu2",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-24T01:31:08.100Z",
+      "qualityCheckedAt": "2026-12-25T01:24:21.532Z",
       "campaignCatalog": [
         {
           "id": "kappasushi-7d464d684500c2aaf497",
@@ -1786,7 +1688,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-24T01:31:11.439Z",
+          "lastConfirmedAt": "2026-12-25T01:24:24.428Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1802,7 +1704,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-24T01:31:12.416Z",
+          "lastConfirmedAt": "2026-12-25T01:24:25.327Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1818,7 +1720,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-24T01:31:12.941Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.346Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1834,7 +1736,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-24T01:31:11.454Z",
+          "lastConfirmedAt": "2026-12-25T01:24:24.153Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1850,7 +1752,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:11.080Z",
+          "lastConfirmedAt": "2026-12-25T01:24:24.494Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1866,7 +1768,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:12.095Z",
+          "lastConfirmedAt": "2026-12-25T01:24:25.271Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1882,7 +1784,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:11.657Z",
+          "lastConfirmedAt": "2026-12-25T01:24:25.462Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1929,7 +1831,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:13.233Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.799Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -1986,7 +1888,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:13.295Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.600Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2063,7 +1965,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:13.074Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.643Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2180,8 +2082,155 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:13.645Z",
+          "lastConfirmedAt": "2026-12-25T01:24:27.083Z",
           "firstObservedOn": "2026-12-21"
+        },
+        {
+          "id": "kappasushi-f5433fd1adc4060dbc43",
+          "fairName": "蟹好き集まれ!「かっぱの贅沢かに祭り」大好評開催中!さらに4日間限定!生本ずわい蟹、蟹ほぐし身 かにみそのせ、本ずわい蟹の『贅沢 蟹食べ比べ三貫』が何皿でも10%OFF!かっぱ寿司公式アプリ会員限定!",
+          "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+          "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
+          "startDate": "2026-12-24",
+          "endDate": null,
+          "campaignPhase": "active",
+          "category": "fair",
+          "scopeNote": "店内飲食限定。店舗により価格・取扱いが異なり、数量限定・売り切れの場合があります。",
+          "items": [
+            {
+              "name": "蟹ほぐし身包み かにみそのせ",
+              "price": 110,
+              "priceType": "from",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "生本ずわい蟹",
+              "price": 407,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "本ずわい蟹 いくらのせ(大葉)",
+              "price": 352,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "贅沢 蟹食べ比べ三貫",
+              "price": 759,
+              "priceType": "from",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "かにカマ天 一本にぎり",
+              "price": 121,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "かにカマ天 マヨ一本にぎり",
+              "price": 121,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "蟹爪クリーミーフライ&ポテト盛り~特製かにみそマヨ付き~",
+              "price": 528,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "贅沢 蟹づくし小丼",
+              "price": 990,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "贅沢 蟹づくし小丼セット",
+              "price": 1419,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "蟹と高知県産柚子の茶碗蒸し",
+              "price": 352,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "蟹の味噌汁",
+              "price": 407,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "冬の贅沢5貫プレート 五貫",
+              "price": 759,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "五貫",
+              "price": 759,
+              "priceType": "listed",
+              "startDate": "2026-12-24",
+              "endDate": null,
+              "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+              "saleStatus": "active",
+              "scrapeStatus": "ok"
+            }
+          ],
+          "itemStatus": "parsed",
+          "metadataStatus": "parsed",
+          "lastConfirmedAt": "2026-12-25T01:24:25.838Z",
+          "firstObservedOn": "2026-12-25"
         },
         {
           "id": "kappasushi-1692c66ff898ff8cc6bb",
@@ -2196,7 +2245,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:14.567Z",
+          "lastConfirmedAt": "2026-12-25T01:24:28.177Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2263,7 +2312,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:12.590Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.081Z",
           "firstObservedOn": "2026-12-24"
         },
         {
@@ -2370,19 +2419,19 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:12.829Z",
+          "lastConfirmedAt": "2026-12-25T01:24:26.369Z",
           "firstObservedOn": "2026-12-21"
         }
       ],
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-24T01:31:08.314Z",
+        "attemptedAt": "2026-12-25T01:24:21.739Z",
         "indices": [
           {
             "url": "https://www.kappasushi.jp/campaign_list/",
             "status": "ok",
-            "count": 14
+            "count": 15
           },
           {
             "url": "https://prtimes.jp/companyrdf.php?company_id=18731",
@@ -2398,6 +2447,7 @@
           "https://prtimes.jp/main/html/rd/p/000001274.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001276.000018731.html",
           "https://prtimes.jp/main/html/rd/p/000001280.000018731.html",
+          "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
           "https://www.kappasushi.jp/20261126/kogashikuri",
           "https://www.kappasushi.jp/20261126/yuzuponzu",
           "https://www.kappasushi.jp/20261126/zeitaku-apple",
@@ -2420,21 +2470,11 @@
           "kappasushi-be35672cc952a1c93368",
           "kappasushi-c3a9e4bddb4a99c2f09b",
           "kappasushi-ce029b045a48e17acbcb",
-          "kappasushi-eed1f686a68ed3373a97"
+          "kappasushi-eed1f686a68ed3373a97",
+          "kappasushi-f5433fd1adc4060dbc43"
         ],
         "failures": [],
         "inventory": [
-          {
-            "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001037.000018731.html",
-            "identity": "https://prtimes.jp/main/html/rd/p/000001037.000018731.html",
-            "fairName": "毎日通いたくなる!かっぱの挑戦 平日(得)メニューに、定番人気の「シューアイス」が初登場!「おにぎり・かけうどん・味噌汁・シューアイス」の計4品が税込各90円!",
-            "indexText": "毎日通いたくなる!かっぱの挑戦 平日(得)メニューに、定番人気の「シューアイス」が初登場!「おにぎり・かけうどん・味噌汁・シューアイス」の計4品が税込各90円! [カッパ・クリエイト株式会社] コロワイドグループのかっぱ寿司(カッパ・クリエイト(株)本社:神奈川県横浜市、代表取締役社長:山角 豪)は、2026年2月19日(木)~2月25日(水)の平日限定で「かっぱの挑戦 平日(得)メニュー」を週替わり...",
-            "indexUrl": "https://prtimes.jp/companyrdf.php?company_id=18731",
-            "startDate": "2026-02-19",
-            "endDate": "2026-02-25",
-            "publishedAt": "2026-02-06T11:00:02+09:00",
-            "excludedReason": "ended"
-          },
           {
             "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001038.000018731.html",
             "identity": "https://prtimes.jp/main/html/rd/p/000001038.000018731.html",
@@ -4611,6 +4651,12 @@
             "id": "kappasushi-777dfcbb354f9899a51b"
           },
           {
+            "sourceUrl": "https://prtimes.jp/main/html/rd/p/000001281.000018731.html",
+            "fairName": "蟹好き集まれ!「かっぱの贅沢かに祭り」大好評開催中!さらに4日間限定!生本ずわい蟹、蟹ほぐし身 かにみそのせ、本ずわい蟹の『贅沢 蟹食べ比べ三貫』が何皿でも10%OFF!かっぱ寿司公式アプリ会員限定!",
+            "expected": true,
+            "id": "kappasushi-f5433fd1adc4060dbc43"
+          },
+          {
             "sourceUrl": "https://www.kappasushi.jp/2026-2027/oshirase-2",
             "identity": "https://www.kappasushi.jp/2026-2027/oshirase-2",
             "fairName": "年末年始の特別営業時間について",
@@ -4692,6 +4738,17 @@
             "id": "kappasushi-ce029b045a48e17acbcb"
           },
           {
+            "sourceUrl": "https://www.kappasushi.jp/cp/202701/loveez",
+            "identity": "https://www.kappasushi.jp/cp/202701/loveez",
+            "fairName": "らぶいーず もこもこ巾着 プレゼントキャンペーン",
+            "indexText": "2027.1.7~らぶいーず もこもこ巾着 プレゼントキャンペーン 2027.1.7~らぶいーず もこもこ巾着 プレゼントキャンペーン",
+            "indexUrl": "https://www.kappasushi.jp/campaign_list/",
+            "startDate": "2027-01-07",
+            "endDate": null,
+            "fromOfficialList": true,
+            "excludedReason": "not_food_campaign"
+          },
+          {
             "sourceUrl": "https://www.kappasushi.jp/cp/gochisushi",
             "fairName": "店内飲食限定『かっぱのごち寿司』",
             "expected": true,
@@ -4735,7 +4792,7 @@
         "horizonDays": 45,
         "feedLookbackDays": 90,
         "openEndedReleaseReviewAfterDays": 14,
-        "acceptedCount": 14,
+        "acceptedCount": 15,
         "abnormalCount": false,
         "firstObserved": {
           "kappasushi-7d464d684500c2aaf497": "2026-12-21",
@@ -4765,7 +4822,7 @@
       "campaigns": [],
       "officialCampaignUrl": "https://www.kappasushi.jp/menu2",
       "officialCampaignTitle": "期間限定ネタ（店内）",
-      "officialMenuCheckedAt": "2026-12-24",
+      "officialMenuCheckedAt": "2026-12-25",
       "qualityIssues": [
         "active_items_dropped_to_zero",
         "regressed_to_generic_fair"
@@ -4881,7 +4938,7 @@
       "group": "national",
       "campaignPhase": "active",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.100Z",
+      "qualityCheckedAt": "2026-12-25T01:24:21.532Z",
       "campaigns": [
         {
           "id": "uobei-press-252",
@@ -5128,7 +5185,7 @@
       ],
       "priceNote": "開催期間・商品名は公式掲載。価格は推測せず、地域・店舗別の詳細は公式で確認。",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.101Z"
+      "qualityCheckedAt": "2026-12-25T01:24:21.532Z"
     },
     {
       "chain": "musashimaru",
@@ -5176,7 +5233,7 @@
       "representativeImageProduct": "釣り魚の調理例",
       "representativeImagePage": "https://www.634-jp.com/lovefish.html",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-24T01:31:08.101Z"
+      "qualityCheckedAt": "2026-12-25T01:24:21.532Z"
     },
     {
       "chain": "tokubei",
@@ -5408,7 +5465,7 @@
       "representativeImageProduct": "ぶり、八角、かきなど冬のごちそう満載！「ぶりと北海祭り」",
       "representativeImagePage": "https://www.nigirinotokubei.com/info/11410/",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-24T01:31:08.101Z",
+      "qualityCheckedAt": "2026-12-25T01:24:21.533Z",
       "campaignCatalog": [
         {
           "id": "tokubei-recurring-source",
@@ -5424,33 +5481,6 @@
           "scopeNote": "毎月9日・19日・29日は特典内容が異なります。"
         },
         {
-          "id": "tokubei-95207eb1618898873798",
-          "fairName": "縁起の良い末広がり【9888セット】ご予約承り中!2026年12月1日(火)より販売開始",
-          "sourceUrl": "https://www.nigirinotokubei.com/info/11526",
-          "indexUrl": "https://www.nigirinotokubei.com/",
-          "startDate": "2026-12-01",
-          "endDate": null,
-          "campaignPhase": "active",
-          "category": "preorder",
-          "scopeNote": "予約商品の告知です。申込期限と受取・販売日は公式で確認してください。",
-          "items": [
-            {
-              "name": "内容",
-              "price": 9888,
-              "priceType": "listed",
-              "startDate": "2026-12-01",
-              "endDate": null,
-              "sourceUrl": "https://www.nigirinotokubei.com/info/11526",
-              "saleStatus": "active",
-              "scrapeStatus": "ok"
-            }
-          ],
-          "itemStatus": "parsed",
-          "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:19.854Z",
-          "firstObservedOn": "2026-12-21"
-        },
-        {
           "id": "tokubei-fde0a9a82b66f5aeba1a",
           "fairName": "「かに祭り」&「とらふぐ祭り」同時開催!",
           "sourceUrl": "https://www.nigirinotokubei.com/info/11525",
@@ -5463,7 +5493,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:18.302Z",
+          "lastConfirmedAt": "2026-12-25T01:24:32.913Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5640,7 +5670,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:18.027Z",
+          "lastConfirmedAt": "2026-12-25T01:24:32.085Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5695,7 +5725,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-24T01:31:18.802Z",
+          "lastConfirmedAt": "2026-12-25T01:24:33.440Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -5738,6 +5768,323 @@
           "metadataStatus": "parsed"
         },
         {
+          "id": "tokubei-c9ab85b1aab9405bf8dd",
+          "fairName": "2027年福を呼ぶ恵方巻 ご予約承り中!2027年1月25日(月)~2月3日(水)",
+          "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+          "indexUrl": "https://www.nigirinotokubei.com/",
+          "startDate": "2027-01-25",
+          "endDate": "2027-02-03",
+          "campaignPhase": "upcoming",
+          "category": "preorder",
+          "scopeNote": "予約商品の告知です。申込期限と受取・販売日は公式で確認してください。",
+          "items": [
+            {
+              "name": "【商品概要】 ●至福の恵方巻食べ比べ ハーフセット",
+              "price": 5260,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "至福の恵方巻食べ比べ ハーフセット",
+              "price": 5260,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 4734,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "松阪牛巻 ●招福の三種恵方巻 ハーフセット",
+              "price": 2480,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "招福の三種恵方巻 ハーフセット",
+              "price": 2480,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 2232,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "恵方巻 ●タスマニア産生サーモン巻 ハーフサイズ",
+              "price": 1590,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "タスマニア産生サーモン巻 ハーフサイズ",
+              "price": 1590,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 1431,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約9cm〉/生サーモン・いくら・クリームチーズ・オニオンスライス・グリーンリーフ ●紅ずわい巻 ハーフサイズ",
+              "price": 2200,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "紅ずわい巻 ハーフサイズ",
+              "price": 2200,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 1980,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約9cm〉/紅ずわい蟹身・せいこ蟹内子、外子・ずわい蟹味噌入りマヨネーズ・玉子焼・きゅうり ●本まぐろ中とろ巻 ハーフサイズ",
+              "price": 2140,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "本まぐろ中とろ巻 ハーフサイズ",
+              "price": 2140,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 1926,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約9cm〉/本まぐろ中とろ・大葉 ●松阪牛巻 ハーフサイズ",
+              "price": 1810,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "松阪牛巻 ハーフサイズ",
+              "price": 1810,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 1629,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約9cm〉/松阪牛・玉子焼・グリーンリーフ ●海鮮恵方巻",
+              "price": 2690,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "海鮮恵方巻",
+              "price": 2690,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 2421,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約18cm〉/サーモン・いか・蒸しえび・数の子・うなぎ・錦糸玉子・まぐろ・いくら・玉子焼・大葉・きゅうり ●恵方巻",
+              "price": 1620,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "恵方巻",
+              "price": 1620,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 1458,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "海老かつタルタル恵方巻",
+              "price": 960,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 864,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "〈長さ約18cm〉/海老かつ・タルタルソース・グリーンリーフ ●サラダ恵方巻",
+              "price": 920,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "サラダ恵方巻",
+              "price": 920,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "早期予約特典で10%引き!▶",
+              "price": 828,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            },
+            {
+              "name": "海鮮茶碗蒸し",
+              "price": 480,
+              "priceType": "listed",
+              "startDate": "2027-01-25",
+              "endDate": "2027-02-03",
+              "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+              "saleStatus": "upcoming",
+              "scrapeStatus": "ok"
+            }
+          ],
+          "itemStatus": "parsed",
+          "metadataStatus": "parsed",
+          "lastConfirmedAt": "2026-12-25T01:24:32.039Z",
+          "firstObservedOn": "2026-12-25"
+        },
+        {
           "id": "tokubei-recurring-day-2027-01-29",
           "kind": "monthly_benefit",
           "fairName": "徳兵衛の日｜29日アトムポイント3倍",
@@ -5755,7 +6102,7 @@
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-24T01:31:15.192Z",
+        "attemptedAt": "2026-12-25T01:24:28.792Z",
         "indices": [
           {
             "url": "https://www.nigirinotokubei.com/",
@@ -5771,12 +6118,12 @@
         "expectedUrls": [
           "https://www.nigirinotokubei.com/info/11481",
           "https://www.nigirinotokubei.com/info/11525",
-          "https://www.nigirinotokubei.com/info/11526",
-          "https://www.nigirinotokubei.com/info/11534"
+          "https://www.nigirinotokubei.com/info/11534",
+          "https://www.nigirinotokubei.com/info/11549"
         ],
         "expectedIds": [
-          "tokubei-95207eb1618898873798",
           "tokubei-97286435829fcca3596c",
+          "tokubei-c9ab85b1aab9405bf8dd",
           "tokubei-fde0a9a82b66f5aeba1a",
           "tokubei-ff04526078033babea4a"
         ],
@@ -5841,12 +6188,6 @@
             "id": "tokubei-fde0a9a82b66f5aeba1a"
           },
           {
-            "sourceUrl": "https://www.nigirinotokubei.com/info/11526",
-            "fairName": "縁起の良い末広がり【9888セット】ご予約承り中!2026年12月1日(火)より販売開始",
-            "expected": true,
-            "id": "tokubei-95207eb1618898873798"
-          },
-          {
             "sourceUrl": "https://www.nigirinotokubei.com/info/11527",
             "identity": "https://www.nigirinotokubei.com/info/11527",
             "fairName": "2027新春福袋2027年1月3日(日)販売開始(一部店舗は1月1日~)",
@@ -5861,7 +6202,7 @@
             "sourceUrl": "https://www.nigirinotokubei.com/info/11530",
             "identity": "https://www.nigirinotokubei.com/info/11530",
             "fairName": "【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます",
-            "indexText": "2026.12.18更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます 2026.12.18更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます",
+            "indexText": "2026.12.25更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます 2026.12.25更新 【年末年始】営業内容、営業時間のお知らせ年末年始は営業時間等を変更させて頂きます",
             "indexUrl": "https://www.nigirinotokubei.com/",
             "startDate": null,
             "endDate": null,
@@ -5873,6 +6214,12 @@
             "fairName": "【23店舗限定】新春初売り 2027年福を呼ぶ 豪華海鮮セット2027年1月1日(金)限定販売(12月1日より予約開始)",
             "expected": true,
             "id": "tokubei-97286435829fcca3596c"
+          },
+          {
+            "sourceUrl": "https://www.nigirinotokubei.com/info/11549",
+            "fairName": "2027年福を呼ぶ恵方巻 ご予約承り中!2027年1月25日(月)~2月3日(水)",
+            "expected": true,
+            "id": "tokubei-c9ab85b1aab9405bf8dd"
           },
           {
             "sourceUrl": "https://www.nigirinotokubei.com/info/11562",
@@ -5899,7 +6246,7 @@
       "recurringDayCoverage": {
         "state": "verified",
         "sourceUrl": "https://www.nigirinotokubei.com/info/10346",
-        "checkedAt": "2026-12-24T01:31:20.932Z",
+        "checkedAt": "2026-12-25T01:24:35.507Z",
         "verifiedSnapshotAt": "2026-10-23",
         "usingRecentSnapshot": false,
         "failures": [],
@@ -5918,7 +6265,7 @@
   ],
   "qualityGate": {
     "version": 2,
-    "checkedAt": "2026-12-24T01:31:08.101Z",
+    "checkedAt": "2026-12-25T01:24:21.533Z",
     "fallbackChains": [
       "kappasushi",
       "tokubei"
