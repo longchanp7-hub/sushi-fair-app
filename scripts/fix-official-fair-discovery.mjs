@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import * as cheerio from 'cheerio';
+import { isSushiroMenuUrl, parseSushiroStoreMenu, parseSushiroPeriod } from './sushiro-menu.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const FAIR_PATH = path.join(ROOT, 'app', 'data', 'fairs.json');
@@ -137,17 +139,55 @@ function corroborateSushiroHeadline(title, products, sourceUrl, today) {
   return product ? { ...product, priceType:'from', officialCampaignUrl:sourceUrl } : null;
 }
 
-function parseSushiroDetail(html, sourceUrl, today = jstTodayKey(), menuProducts = []) {
+// Reviewed 2026-12-29 against the exact ten product panels (2–11) of
+// official feature 4642 and the official reference store's dated cards.
+// The TV logo (panel 1) is not a product. No other TV feature is admitted.
+const JOBTUNE_URL='https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4642';
+const JOBTUNE_TITLE='2026.12.26（土）TBS系「ジョブチューン」に登場！';
+const JOBTUNE_PANELS=[
+  ['天然インド鮪中とろ',2,540],
+  ['地焼うなぎ',3,282],
+  ['店内漬け 天然いくら包み',4,58],
+  ['天然車えび食べ比べ',5,71],
+  ['ヒマラヤ岩塩で味わう 活〆千年鯛',6,25],
+  ['漬け本鮪赤身 いぶりがっこクリームチーズ',7,84],
+  ['コク深 鯛だし醤油ラーメン',8,33],
+  ['ヒマラヤ岩塩 国産ほたて貝柱の油霜',9,40],
+  ['チーズチーズハンバーグマヨ炙り',10,100],
+  ['アブラガレイ昆布〆の炙り',11,162],
+];
+const jobtunePanel = n => `https://cmsimage.akindo-sushiro.co.jp/news/261221_jobtune_hp_haika_${n}.jpg`;
+
+function reviewedJobtune($,title,sourceUrl,products,today) {
+  let url;try{url=new URL(sourceUrl);}catch{return null;}
+  if(url.protocol!=='https:'||url.hostname!=='www.akindo-sushiro.co.jp'||url.pathname!=='/campaign/detail.php'||url.searchParams.get('id')!=='4642'||title!==JOBTUNE_TITLE)return null;
+  if(today<'2026-12-26'||dayDistance(today,'2026-12-26')>60)return null;
+  const panels=new Set($('.contentsArticle img[src]').map((_,el)=>absoluteUrl(clean($(el).attr('src')),sourceUrl)).get());
+  const items=JOBTUNE_PANELS.flatMap(([name,panel,quantity])=>{
+    const panelUrl=jobtunePanel(panel);
+    if(!panels.has(panelUrl))return [];
+    const product=products.find(row=>normalize(row.name)===normalize(name)&&row.startDate==='2026-12-26'&&
+      row.selloutLimited===true&&row.plannedQuantityMan===quantity&&row.priceScope==='reference_store'&&
+      isSushiroMenuUrl(row.sourceUrl)&&row.scrapeStatus==='ok'&&!row.missingSince&&row.lastSeenAt===today&&
+      activeItem(row,today)&&Number.isFinite(row.price)&&row.price>0);
+    return product?[{...product,officialCampaignUrl:JOBTUNE_URL,officialProductPanelUrl:panelUrl}]:[];
+  });
+  if(!items.length)return null;
+  return {items,startDate:'2026-12-26',endDate:null,imageUrl:items[0].officialProductPanelUrl};
+}
+
+export function parseSushiroDetail(html, sourceUrl, today = jstTodayKey(), menuProducts = []) {
   const $ = cheerio.load(html);
   const title = clean($('meta[property="og:title"]').attr('content') || $('h1').first().text()).replace(/\s*\|.*$/, '');
   if (!title) return null;
   const body = clean($('body').text());
   const parsedItems = parseSushiroProducts(html, sourceUrl);
   const headline = parsedItems.length ? null : corroborateSushiroHeadline(title, menuProducts, sourceUrl, today);
-  const items = headline ? [headline] : parsedItems;
-  const imageUrl = headline?.imageUrl || absoluteUrl($('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'), sourceUrl);
+  const reviewed = !parsedItems.length && !headline ? reviewedJobtune($,title,sourceUrl,menuProducts,today) : null;
+  const items = reviewed?.items || (headline ? [headline] : parsedItems);
+  const imageUrl = reviewed?.imageUrl || headline?.imageUrl || absoluteUrl($('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content'), sourceUrl);
   const category = sushiroCategory(title);
-  const startDate = headline?.startDate || sushiroStartDate(title, body, today);
+  const startDate = reviewed?.startDate || headline?.startDate || sushiroStartDate(title, body, today);
   const imageOnlyCollaboration = !items.length && /コラボ|コラボレーション/.test(title) && Boolean(startDate);
   const imageOnlyUpcoming = !items.length && /予告/.test(title) && Boolean(startDate) && startDate > today;
   if (!items.length && !imageOnlyCollaboration && !imageOnlyUpcoming) return null;
@@ -164,8 +204,9 @@ function parseSushiroDetail(html, sourceUrl, today = jstTodayKey(), menuProducts
     category,
     items,
     itemStatus:items.length ? 'parsed' : 'unavailable',
+    ...(reviewed ? { itemEvidence:'official_product_panels_reference_store' } : {}),
     imageUrl,
-    scopeNote:imageOnlyUpcoming
+    scopeNote:reviewed ? '公式特集の画像と代表店の販売表示で一致した商品を掲載。価格は代表店の税込価格で、全国一律ではありません。各商品は予定数量が完売次第終了、在庫・特集全体の終了日は未確認です。' : imageOnlyUpcoming
       ? '公式に予告された近日開始商品です。画像内の商品・価格は未取得です。開始前の現行販売商品には混入させません。'
       : category === 'fair'
       ? 'スシロー公式「おすすめ」掲載中の商品です。店舗により価格・取扱いが異なる場合があります。'
@@ -251,7 +292,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
   const candidates = [];
   for (let offset = 0; offset < unique.length; offset += 4) {
     const batch = await Promise.all(unique.slice(offset, offset + 4).map(async url => {
-      try { return parseSushiroDetail(await fetchHtml(url, 1), url, today, chain.items || []); }
+      try { return parseSushiroDetail(await fetchHtml(url, 1), url, today, chain.status==='ok' ? chain.items || [] : []); }
       catch { return null; }
     }));
     candidates.push(...batch.filter(Boolean));
@@ -272,7 +313,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
     campaigns:distinct,
     officialCampaignTitle:names.join('／'),
     officialCampaignUrl:main[0].officialCampaignUrl || SUSHIRO_INDEX,
-    ...(main[0].endDate ? {startDate:main[0].startDate,endDate:main[0].endDate} : {}),
+    ...(main[0].itemEvidence==='official_product_panels_reference_store' ? {startDate:main[0].startDate,endDate:null} : main[0].endDate ? {startDate:main[0].startDate,endDate:main[0].endDate} : {}),
     ...(main[0].imageUrl && main[0].items[0]?.name ? {
       representativeImageUrl:main[0].imageUrl,representativeImageSource:'official_campaign_product',
       representativeImageProduct:main[0].items[0].name,representativeImagePage:main[0].sourceUrl,
@@ -581,6 +622,36 @@ function runSelfTests() {
   assert.equal(parseSushiroDetail(tunaHtml,tunaSource,'2026-12-22',tunaMenu).endDate,'2026-12-27');
   assert.equal(parseSushiroDetail(tunaHtml,tunaSource,'2026-12-28',tunaMenu),null);
   assert.equal(sushiroCategory('平日ランチも、スシろー！'),'other');
+  const ref='https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179';
+  const card=(name,price,annotation)=>`<div class="menu-item" data-target="1"><img class="menu-item__img" alt="${name}" src="https://cmsimage.akindo-sushiro.co.jp/menu/test.png"><div class="menu-item__name">${name}</div><div class="menu-item__price">${price}円(税込)</div><div class="menu-item__annotation">${annotation}</div></div>`;
+  const refFixture=card('天然インド鮪中とろ',110,'[12/26(土)～ 販売予定総数540万食が完売次第終了。] ※お持ち帰りは当日予約のみとなります。')+
+    card('地焼うなぎ',110,'[12/26(土)～ 販売予定総数282万食が完売次第終了。]')+
+    card('神戸牛ローストビーフにぎり',360,'[12/28(月)～ 販売予定総数52万食が完売次第終了。]')+
+    card('デカえび天うどん',450,'[12/28(月)～1/5(火) 但し販売予定総数16万食が完売次第終了。] ※お持ち帰り対象外。')+
+    card('国産やわらかイカの唐揚げ',310,'[12/28(月)～1/17(日) 但し販売予定総数60万食が完売次第終了。]')+
+    card('特ネタ大とろ焦がし醤油',360,'')+card('半額！特ネタ大とろ',180,'[12/15(火)～12/27(日)]');
+  for (const today of ['2026-12-28','2027-01-01']) {
+    const rows=parseSushiroStoreMenu(refFixture,ref,today).map(row=>({...row,lastSeenAt:today}));
+    assert.deepEqual(rows.find(i=>i.name==='デカえび天うどん').startDate,'2026-12-28');
+    assert.equal(rows.find(i=>i.name==='デカえび天うどん').endDate,'2027-01-05');
+    assert.equal(rows.find(i=>i.name==='国産やわらかイカの唐揚げ').endDate,'2027-01-17');
+    assert.equal(rows.find(i=>i.name==='天然インド鮪中とろ').endDate,null);
+    assert.equal(rows.find(i=>i.name==='神戸牛ローストビーフにぎり').endDate,null);
+    assert.equal(rows.find(i=>i.name==='半額！特ネタ大とろ').saleStatus,'ended');
+    assert.equal(rows.some(i=>i.name==='特ネタ大とろ焦がし醤油'),false);
+    assert.equal(rows.find(i=>i.name==='デカえび天うどん').priceScope,'reference_store');
+    const feature=`<h1>${JOBTUNE_TITLE}</h1><div class="contentsArticle"><img src="${jobtunePanel(1)}"><img src="${jobtunePanel(2)}"><img src="${jobtunePanel(3)}"></div>`;
+    const parsed=parseSushiroDetail(feature,JOBTUNE_URL,today,rows);
+    assert.deepEqual(parsed.items.map(i=>i.name),['天然インド鮪中とろ','地焼うなぎ']);
+    assert.equal(parsed.endDate,null);assert.equal(parsed.imageUrl,jobtunePanel(2));
+    assert.match(parsed.scopeNote,/全国一律ではありません/);
+    assert.equal(parseSushiroDetail(feature,JOBTUNE_URL.replace('4642','9999'),today,rows),null);
+    assert.equal(parseSushiroDetail(feature.replace(jobtunePanel(2),'').replace(jobtunePanel(3),''),JOBTUNE_URL,today,rows),null);
+    assert.equal(parseSushiroDetail(feature,JOBTUNE_URL,today,rows.map(i=>({...i,scrapeStatus:'not_listed_reference_store'}))),null);
+  }
+  assert.equal(parseSushiroPeriod('[12/28(火)～1/5(火)]','2027-01-01'),null);
+  assert.equal(parseSushiroPeriod('[12/28(月)～]','2027-01-01'),null);
+  assert.equal(parseSushiroPeriod('[12/28(月)～1/32(火)]','2027-01-01'),null);
   const kuraFixture = `<!doctype html><html><head><meta property="og:title" content="カニやサーモンが集結 「北海」フェア -9月4日（金）より期間限定で販売-"><meta property="og:image" content="/fair.png"></head><body>
   <p>2026.09.01</p><h1>カニやサーモンが集結 「北海」フェア -9月4日（金）より期間限定で販売-</h1>
   <h6>■期間限定でお得な商品</h6><p>厳選かに軍艦（一貫） 110円</p><p>販売期間：9月4日（金）～9月13日（日）</p>
@@ -654,5 +725,7 @@ async function main() {
   console.log(`Official fair discovery: sushiro=${s?.fairName || 'n/a'} (${s?.campaigns?.length || 0} official food campaigns), kura=${k?.fairName || 'n/a'} (${k?.campaignPhase || k?.status || 'n/a'}, ${k?.campaigns?.length || 0} current/upcoming fairs)`);
 }
 
-if (process.argv.includes('--self-test')) runSelfTests();
-else await main();
+if (process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href) {
+  if (process.argv.includes('--self-test')) runSelfTests();
+  else await main();
+}

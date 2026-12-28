@@ -2,11 +2,11 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import * as cheerio from 'cheerio';
 import { campaignBannerTitle } from '../app/campaign-catalog.js';
+import { parseSushiroStoreMenu } from './sushiro-menu.mjs';
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname);
 const OUT = path.join(ROOT, 'app', 'data', 'fairs.json');
 const USER_AGENT = 'Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138 Safari/537.36';
-const JST_YEAR = Number(new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', year: 'numeric' }).format(new Date()));
 
 const STORES = {
   sushiro: {
@@ -106,17 +106,6 @@ function isoDate(year, month, day) {
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-function parseSlashRange(text, year = JST_YEAR) {
-  const match = String(text).match(/(\d{1,2})\/(\d{1,2})(?:\([^)]*\))?\s*[～〜~\-–—]\s*(\d{1,2})\/(\d{1,2})/);
-  if (!match) return { startDate: null, endDate: null };
-  const startMonth = Number(match[1]);
-  const endMonth = Number(match[3]);
-  return {
-    startDate: isoDate(year, startMonth, Number(match[2])),
-    endDate: isoDate(endMonth < startMonth ? year + 1 : year, endMonth, Number(match[4])),
-  };
-}
-
 function parseDotRange(text) {
   const full = String(text).match(/(20\d{2})[./](\d{1,2})[./](\d{1,2})\s*[～〜~\-–—]\s*(20\d{2})[./](\d{1,2})[./](\d{1,2})/);
   if (full) return { startDate: isoDate(+full[1], +full[2], +full[3]), endDate: isoDate(+full[4], +full[5], +full[6]) };
@@ -176,42 +165,8 @@ async function scrapeSushiro() {
   const store = STORES.sushiro;
   const html = await fetchHtml(store.sourceUrl);
   const $ = cheerio.load(html);
-  const items = [];
-  let imageUrl = null;
-
-  $('img[alt]').each((_, element) => {
-    const name = clean($(element).attr('alt') || '');
-    // Collaboration products use an independently verified store-card parser.
-    if (!name || /スシロー|ロゴ|メニュー|電話|店舗|アプリ|TOP|PAGE|ポムポムプリン/.test(name)) return;
-
-    let node = $(element);
-    let block = null;
-    for (let level = 0; level < 9 && node.length; level += 1, node = node.parent()) {
-      const text = clean(node.text());
-      if (/[\d,]+円/.test(text) && /\d{1,2}\/\d{1,2}.*[～〜].*\d{1,2}\/\d{1,2}/s.test(text) && text.length < 1500) { block = node; break; }
-    }
-    if (!block) return;
-
-    const text = clean(block.text());
-    const price = parsePrice(text);
-    const dateRange = parseSlashRange(text);
-    if (!price || !dateRange.startDate) return;
-
-    const src = $(element).attr('src') || $(element).attr('data-src') || $(element).attr('data-lazy-src');
-    const productImageUrl = absoluteUrl(src, store.sourceUrl);
-    imageUrl ||= productImageUrl;
-    items.push({
-      name,
-      price,
-      ...dateRange,
-      saleStatus: 'active',
-      scrapeStatus: 'ok',
-      sourceUrl: store.sourceUrl,
-      imageUrl: productImageUrl,
-    });
-  });
-
-  const unique = dedupeItems(items).slice(0, 40);
+  const unique = parseSushiroStoreMenu(html, store.sourceUrl);
+  const imageUrl = unique.find(item => item.imageUrl)?.imageUrl || null;
   const starts = unique.map(item => item.startDate).filter(Boolean).sort();
   const ends = unique.map(item => item.endDate).filter(Boolean).sort();
 

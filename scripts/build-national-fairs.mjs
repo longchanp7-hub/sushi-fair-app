@@ -277,23 +277,6 @@ async function enrichKura(chain, today = jstTodayKey()) {
   return chain;
 }
 
-async function enrichSushiroDates(chain) {
-  if (!chain?.sourceUrl || !chain?.items?.length) return chain;
-  try {
-    const lines = pageLines(await fetchHtml(chain.sourceUrl, 1));
-    const year = Number(jstTodayKey().slice(0, 4));
-    const items = chain.items.map(item => {
-      const index = lines.findIndex(line => clean(line) === clean(item.name));
-      if (index < 0) return { ...item, saleStatus:'active', scrapeStatus:'ok' };
-      const rangeLine = lines.slice(index + 1, index + 8).find(line => /\d{1,2}\/\d{1,2}.*[～〜~\-–—].*\d{1,2}\/\d{1,2}/.test(line));
-      const m = rangeLine?.match(/(\d{1,2})\/(\d{1,2}).*?[～〜~\-–—].*?(\d{1,2})\/(\d{1,2})/);
-      if (!m) return { ...item, saleStatus:'active', scrapeStatus:'ok' };
-      return { ...item, startDate:isoDate(year,Number(m[1]),Number(m[2])), endDate:isoDate(year,Number(m[3]),Number(m[4])), saleStatus:'active', scrapeStatus:'ok' };
-    });
-    return { ...chain, items };
-  } catch { return chain; }
-}
-
 function mergeSushiroMissing(current, previous, today = jstTodayKey()) {
   if (!previous?.items?.length) return current;
   const names = new Set((current.items || []).map(item => clean(item.name)));
@@ -301,7 +284,7 @@ function mergeSushiroMissing(current, previous, today = jstTodayKey()) {
     if (!item?.name || names.has(clean(item.name))) return false;
     if (!item.endDate || item.endDate < today) return false;
     return true;
-  }).map(item => ({ ...item, scrapeStatus:'not_listed_reference_store', availabilityNote:'代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。' }));
+  }).map(item => ({ ...item, scrapeStatus:'not_listed_reference_store', availabilityNote:item.priceScope==='reference_store'&&!item.officialCampaignUrl?'代表店の前回掲載情報です。今回未掲載・在庫未確認。':'代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア候補として保持しています。' }));
   return { ...current, items:dedupeItems([...(current.items || []), ...carried]) };
 }
 
@@ -338,7 +321,8 @@ async function build() {
   const previousByChain = Object.fromEntries((previous?.chains || []).map(chain => [chain.chain, chain]));
   const byChain = Object.fromEntries((data.chains || []).map(chain => [chain.chain, chain]));
   if (byChain.sushiro) {
-    byChain.sushiro = await enrichSushiroDates(byChain.sushiro);
+    // Dates already come from the exact official product card; do not overwrite
+    // them by matching nearby text from another product or the collection year.
     byChain.sushiro = mergeSushiroMissing(byChain.sushiro, previousByChain.sushiro, today);
   }
   if (byChain.kurasushi) byChain.kurasushi = await enrichKura(byChain.kurasushi, today);

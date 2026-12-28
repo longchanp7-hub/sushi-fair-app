@@ -92,3 +92,31 @@ test('Kappa campaign banners are not counted as products, while real products su
  assert.equal(campaignBannerTitle('  ','韓国旨辛祭り'),'韓国旨辛祭り');
  assert.equal(campaignBannerTitle('2026.9.17〜10.1','韓国旨辛祭り'),'2026.9.17〜10.1 韓国旨辛祭り');
 });
+
+test('Sushiro reviewed feature price and reference-only products keep their scopes across city selection',async()=>{
+ const dom=new Map(),listeners=new Map(),ref='https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179',campaign='https://www.akindo-sushiro.co.jp/campaign/detail.php?id=4642';
+ const node=id=>{if(!dom.has(id))dom.set(id,{innerHTML:'',textContent:'',disabled:false,classList:{toggle(){}},addEventListener:(event,fn)=>listeners.set(`${id}:${event}`,fn)});return dom.get(id);};
+ class Clock extends Date{constructor(...args){super(...(args.length?args:['2026-12-29T01:00:00Z']));}static now(){return Date.parse('2026-12-29T01:00:00Z');}}
+ let apply;
+ const shared={name:'天然インド鮪中とろ',price:110,priceScope:'reference_store',sourceUrl:ref,officialCampaignUrl:campaign,startDate:'2026-12-26',endDate:null,saleStatus:'active'};
+ const branch={name:'神戸牛ローストビーフにぎり',price:360,priceScope:'reference_store',sourceUrl:ref,startDate:'2026-12-28',endDate:null,saleStatus:'active'};
+ const expired={name:'半額！特ネタ大とろ',price:180,priceScope:'reference_store',sourceUrl:ref,startDate:'2026-12-15',endDate:'2026-12-27',saleStatus:'ended'};
+ const panel='https://cmsimage.akindo-sushiro.co.jp/news/261221_jobtune_hp_haika_2.jpg';
+ const chain={chain:'sushiro',fairName:'2026.12.26（土）TBS系「ジョブチューン」に登場！',startDate:'2026-12-26',endDate:null,status:'ok',items:[shared,branch,expired],officialCampaignUrl:campaign,officialFeaturedItem:{name:shared.name,imageUrl:panel,endDate:null},campaigns:[{id:'sushiro-4642',fairName:'ジョブチューン',sourceUrl:campaign,startDate:'2026-12-26',endDate:null,items:[shared],itemStatus:'parsed',itemEvidence:'official_product_panels_reference_store',scopeNote:'代表店の税込価格、全国一律ではありません。',category:'fair',campaignPhase:'active'}]};
+ const context=vm.createContext({document:{hidden:false,querySelector:node,querySelectorAll:()=>[],addEventListener(){}},console,Date:Clock,Intl,URL,setInterval:()=>1,fetch:async()=>({ok:true,json:async()=>({updatedAt:'2026-12-29T00:00:00Z',chains:[chain]})})});
+ const national=new vm.SourceTextModule(await fs.readFile(new URL('../app/national.js',import.meta.url),'utf8'),{context});
+ const catalog=new vm.SourceTextModule(await fs.readFile(new URL('../app/campaign-catalog.js',import.meta.url),'utf8'),{context});
+ const region=new vm.SyntheticModule(['initRegionSelector','resolveChainContext'],function(){this.setExport('initRegionSelector',async({onApply})=>{apply=onApply;return{prefecture:'愛知県',city:'豊橋市'};});this.setExport('resolveChainContext',(_id,loc)=>({availableInSelectedArea:true,storeVerified:true,verified:true,store:{menuUrl:loc.city==='豊橋市'?ref:'https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=883'},label:'公式確認',note:''}));},{context});
+ await national.link(specifier=>specifier.includes('campaign-catalog')?catalog:region);await national.evaluate();
+ const html=()=>node('#chainCards').innerHTML;
+ assert.match(html(),/261221_jobtune_hp_haika_2\.jpg/);
+ assert.match(html(),/神戸牛ローストビーフにぎり/);
+ assert.match(html(),/代表店参考 360円/);
+ assert.match(html(),/代表店掲載・特集との関連未確認/);
+ assert.doesNotMatch(html(),/半額！特ネタ大とろ|全国基準 110円/);
+ await apply({prefecture:'北海道',city:'札幌市中央区'});
+ assert.match(html(),/天然インド鮪中とろ/);
+ assert.match(html(),/代表店参考 110円/);
+ assert.doesNotMatch(html(),/神戸牛ローストビーフにぎり|全国基準 110円/);
+ assert.match(html(),/公式の画像と代表店メニューで照合/);
+});

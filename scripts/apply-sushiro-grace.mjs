@@ -38,7 +38,9 @@ export function mergeSushiroNational(current,previous,today=todayKey()){
       scrapeStatus:'not_listed_reference_store',
       missingSince,
       graceUntil,
-      availabilityNote:old.endDate
+      availabilityNote:old.priceScope==='reference_store'&&!old.officialCampaignUrl
+        ?'代表店の前回掲載情報です。今回未掲載・在庫未確認。'
+        :old.endDate
         ?'代表店舗で今回未掲載ですが、公式販売期間内のため全国フェア商品として保持しています。'
         :`代表店舗で今回未掲載です。公式終了確認がないため${GRACE_DAYS}日間のgrace期間で保持しています。`,
       sourceUrl:old.sourceUrl||previous?.sourceUrl||current.sourceUrl||null,
