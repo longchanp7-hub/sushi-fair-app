@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-30T01:54:10.673Z",
+  "updatedAt": "2026-12-31T01:45:08.201Z",
   "timezone": "Asia/Tokyo",
   "locationModel": {
     "mode": "manual_prefecture_city",
@@ -688,7 +688,7 @@
       "campaignDiscoveryAt": "2026-12-29T03:43:49.615Z",
       "group": "national",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-30T01:54:10.747Z",
+      "qualityCheckedAt": "2026-12-31T01:45:08.284Z",
       "qualityIssues": [
         "regressed_to_generic_fair"
       ]
@@ -1012,7 +1012,7 @@
           "itemStatus": "parsed",
           "imageUrl": "https://www.hama-sushi.co.jp/assets/topics/img/fair_poster_261221.jpg",
           "scopeNote": "はま寿司公式トピックス掲載のフェアです。店舗により価格・取扱いが異なる場合があります。",
-          "lastConfirmedAt": "2026-12-30T01:53:47.405Z"
+          "lastConfirmedAt": "2026-12-31T01:44:51.542Z"
         }
       ],
       "dataScope": "national_official_topic",
@@ -1027,7 +1027,7 @@
       },
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-30T01:54:10.748Z"
+      "qualityCheckedAt": "2026-12-31T01:45:08.284Z"
     },
     {
       "chain": "kurasushi",
@@ -1202,7 +1202,7 @@
           "scopeNote": "店内飲食のコラボ限定商品です。数量限定・持ち帰り不可。お会計によるグッズ配布条件は別企画です。",
           "imageUrl": "https://www.kurasushi.co.jp/shared/img/ogp.png",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-12-30T01:54:04.007Z"
+          "lastConfirmedAt": "2026-12-31T01:45:02.073Z"
         },
         {
           "id": "kurasushi-009294",
@@ -1299,7 +1299,7 @@
           "itemStatus": "parsed",
           "scopeNote": "くら寿司公式プレスリリース掲載の期間限定フェアです。店舗により価格・取扱いが異なる場合があります。",
           "campaignPhase": "active",
-          "lastConfirmedAt": "2026-12-30T01:54:04.007Z"
+          "lastConfirmedAt": "2026-12-31T01:45:02.073Z"
         },
         {
           "id": "kurasushi-009225",
@@ -1794,7 +1794,7 @@
       "priceNote": "くら寿司公式プレスリリース掲載価格です。店舗により価格や取扱いが異なる場合があります。",
       "group": "national",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-30T01:54:10.748Z"
+      "qualityCheckedAt": "2026-12-31T01:45:08.285Z"
     },
     {
       "chain": "kappasushi",
@@ -2044,7 +2044,7 @@
       "representativeImageProduct": "生本ずわい蟹",
       "representativeImagePage": "https://www.kappasushi.jp/menu2",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-30T01:54:10.751Z",
+      "qualityCheckedAt": "2026-12-31T01:45:08.287Z",
       "campaignCatalog": [
         {
           "id": "kappasushi-7d464d684500c2aaf497",
@@ -2059,7 +2059,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-30T01:54:12.519Z",
+          "lastConfirmedAt": "2026-12-31T01:45:10.183Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2075,7 +2075,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-30T01:54:14.024Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.158Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2091,7 +2091,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-30T01:54:14.090Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.525Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2107,7 +2107,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "partial",
-          "lastConfirmedAt": "2026-12-30T01:54:12.882Z",
+          "lastConfirmedAt": "2026-12-31T01:45:10.533Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2123,7 +2123,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:12.797Z",
+          "lastConfirmedAt": "2026-12-31T01:45:10.195Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2139,7 +2139,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:13.622Z",
+          "lastConfirmedAt": "2026-12-31T01:45:10.736Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2155,7 +2155,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:12.910Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.129Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2202,7 +2202,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:15.235Z",
+          "lastConfirmedAt": "2026-12-31T01:45:12.389Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2259,7 +2259,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:15.155Z",
+          "lastConfirmedAt": "2026-12-31T01:45:12.262Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2336,7 +2336,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:14.856Z",
+          "lastConfirmedAt": "2026-12-31T01:45:12.281Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2453,7 +2453,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:15.590Z",
+          "lastConfirmedAt": "2026-12-31T01:45:12.742Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2600,7 +2600,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:14.384Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.883Z",
           "firstObservedOn": "2026-12-25"
         },
         {
@@ -2616,7 +2616,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:16.899Z",
+          "lastConfirmedAt": "2026-12-31T01:45:13.688Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -2632,7 +2632,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:14.296Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.620Z",
           "firstObservedOn": "2026-12-26"
         },
         {
@@ -2699,7 +2699,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:14.459Z",
+          "lastConfirmedAt": "2026-12-31T01:45:11.798Z",
           "firstObservedOn": "2026-12-24"
         },
         {
@@ -2806,14 +2806,14 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:14.601Z",
+          "lastConfirmedAt": "2026-12-31T01:45:12.025Z",
           "firstObservedOn": "2026-12-21"
         }
       ],
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-30T01:54:10.914Z",
+        "attemptedAt": "2026-12-31T01:45:08.435Z",
         "indices": [
           {
             "url": "https://www.kappasushi.jp/campaign_list/",
@@ -5194,7 +5194,7 @@
       "campaigns": [],
       "officialCampaignUrl": "https://www.kappasushi.jp/menu2",
       "officialCampaignTitle": "期間限定ネタ（店内）",
-      "officialMenuCheckedAt": "2026-12-30",
+      "officialMenuCheckedAt": "2026-12-31",
       "qualityIssues": [
         "active_items_dropped_to_zero",
         "regressed_to_generic_fair"
@@ -5310,7 +5310,7 @@
       "group": "national",
       "campaignPhase": "active",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-30T01:54:10.751Z",
+      "qualityCheckedAt": "2026-12-31T01:45:08.287Z",
       "campaigns": [
         {
           "id": "uobei-press-252",
@@ -5557,7 +5557,7 @@
       ],
       "priceNote": "開催期間・商品名は公式掲載。価格は推測せず、地域・店舗別の詳細は公式で確認。",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-30T01:54:10.751Z"
+      "qualityCheckedAt": "2026-12-31T01:45:08.288Z"
     },
     {
       "chain": "musashimaru",
@@ -5605,7 +5605,7 @@
       "representativeImageProduct": "釣り魚の調理例",
       "representativeImagePage": "https://www.634-jp.com/lovefish.html",
       "qualityState": "verified",
-      "qualityCheckedAt": "2026-12-30T01:54:10.751Z"
+      "qualityCheckedAt": "2026-12-31T01:45:08.288Z"
     },
     {
       "chain": "tokubei",
@@ -5837,7 +5837,7 @@
       "representativeImageProduct": "ぶり、八角、かきなど冬のごちそう満載！「ぶりと北海祭り」",
       "representativeImagePage": "https://www.nigirinotokubei.com/info/11410/",
       "qualityState": "last_known_good",
-      "qualityCheckedAt": "2026-12-30T01:54:10.752Z",
+      "qualityCheckedAt": "2026-12-31T01:45:08.288Z",
       "campaignCatalog": [
         {
           "id": "tokubei-recurring-source",
@@ -5876,7 +5876,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:23.299Z",
+          "lastConfirmedAt": "2026-12-31T01:45:19.159Z",
           "firstObservedOn": "2026-12-26"
         },
         {
@@ -5892,7 +5892,7 @@
           "items": [],
           "itemStatus": "unavailable",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:21.719Z",
+          "lastConfirmedAt": "2026-12-31T01:45:17.772Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -6069,7 +6069,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:20.897Z",
+          "lastConfirmedAt": "2026-12-31T01:45:16.875Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -6110,7 +6110,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:23.034Z",
+          "lastConfirmedAt": "2026-12-31T01:45:17.945Z",
           "firstObservedOn": "2026-12-21"
         },
         {
@@ -6466,7 +6466,7 @@
           ],
           "itemStatus": "parsed",
           "metadataStatus": "parsed",
-          "lastConfirmedAt": "2026-12-30T01:54:21.234Z",
+          "lastConfirmedAt": "2026-12-31T01:45:16.848Z",
           "firstObservedOn": "2026-12-25"
         },
         {
@@ -6512,7 +6512,7 @@
       "campaignCoverage": {
         "version": 2,
         "state": "complete",
-        "attemptedAt": "2026-12-30T01:54:17.654Z",
+        "attemptedAt": "2026-12-31T01:45:14.255Z",
         "indices": [
           {
             "url": "https://www.nigirinotokubei.com/",
@@ -6653,7 +6653,7 @@
       "recurringDayCoverage": {
         "state": "verified",
         "sourceUrl": "https://www.nigirinotokubei.com/info/10346",
-        "checkedAt": "2026-12-30T01:54:24.850Z",
+        "checkedAt": "2026-12-31T01:45:19.998Z",
         "verifiedSnapshotAt": "2026-10-23",
         "usingRecentSnapshot": false,
         "failures": [],
@@ -6672,7 +6672,7 @@
   ],
   "qualityGate": {
     "version": 2,
-    "checkedAt": "2026-12-30T01:54:10.752Z",
+    "checkedAt": "2026-12-31T01:45:08.288Z",
     "fallbackChains": [
       "sushiro",
       "kappasushi",
