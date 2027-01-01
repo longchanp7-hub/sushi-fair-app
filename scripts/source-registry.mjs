@@ -49,6 +49,7 @@ export const OFFICIAL_SOURCES = Object.freeze({
   tokubei: {
     info: 'https://www.nigirinotokubei.com/info/',
     stores: 'https://www.nigirinotokubei.com/shop/',
+    winterRelease2026: 'https://digitalpr.jp/pdf.php?r=147401',
     currentRelease: 'https://www.nigirinotokubei.com/info/11244/',
     currentCompanyRelease: 'https://www.atom-corp.co.jp/fair/fair.php?fair_no=3827',
   },
@@ -66,6 +67,7 @@ export const ALLOWED_SOURCE_HOSTS = Object.freeze(new Set([
 ]));
 
 export function sourceHostAllowed(url) {
+  if (url === OFFICIAL_SOURCES.tokubei.winterRelease2026) return true;
   try { return ALLOWED_SOURCE_HOSTS.has(new URL(url).hostname); }
   catch { return false; }
 }
