@@ -289,13 +289,13 @@ function currentStoreFeature(chain,today){
   const live=(chain.items||[]).filter(x=>x.scrapeStatus==='ok'&&!x.missingSince&&
     x.lastSeenAt===today&&x.sourceUrl===chain.sourceUrl&&x.priceScope==='reference_store'&&
     x.startDate&&x.startDate<=today&&activeItem(x,today)&&x.price>0&&x.imageUrl);
-  const matched=live.filter(x=>x.startDate==='2026-12-26'&&x.selloutLimited&&
-    JOBTUNE_PANELS.some(([name,,qty])=>name===x.name&&qty===x.plannedQuantityMan));
-  if(new Set(matched.map(x=>x.name)).size<2||new Set(live.map(x=>x.name)).size<6)return null;
-  return {...chain,fairName:'期間限定メニュー（'+matched[0].name+' ほか）',
+  // Store cards have their own dates and prices even when no feature is listed.
+  // Carried, upcoming and stale entries never count toward this minimum.
+  if(new Set(live.map(x=>x.name)).size<6)return null;
+  return {...chain,fairName:'期間限定商品（代表店メニュー）',
     fairNameSource:'reference_store_menu',startDate:null,endDate:null,
     officialCampaignTitle:null,officialCampaignUrl:chain.sourceUrl,
-    message:'特集ページの掲載を確認できないため、代表店の公式メニューを表示しています。販売期間は商品ごとに異なります。'};
+    message:'代表店の公式メニューから確認した商品を掲載しています。販売期間は商品ごとに異なり、今回未掲載の商品は販売状況が未確認です。'};
 }
 
 async function discoverSushiro(chain, today = jstTodayKey()) {
@@ -332,7 +332,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
   await enrichSushiroCollaboration(distinct, today);
   const main = distinct.filter(candidate => candidate.category === 'fair' && candidate.campaignPhase !== 'upcoming')
     .sort((a,b)=>String(b.startDate || '').localeCompare(String(a.startDate || '')));
-  if (!main.length) return { ...((retiredFeature&&currentStoreFeature(chain,today))||chain), campaigns:distinct };
+  if (!main.length) return { ...(currentStoreFeature(chain,today)||chain), campaigns:distinct };
   // Collaboration items are verified by their own store-local campaign, not the generic menu parser.
   const existing = (chain.items || []).filter(item => activeItem(item, today) && !/ポムポムプリン/.test(item.name || ''));
   const items = uniqItems([...existing, ...main.flatMap(candidate => candidate.items)]);
@@ -614,6 +614,8 @@ function runSelfTests() {
       scrapeStatus:'ok',sourceUrl:checkUrl,imageUrl:jobtunePanel(n)}))};
   assert.equal(currentStoreFeature(liveMenu,checkDate).officialCampaignUrl,checkUrl);
   assert.equal(currentStoreFeature(liveMenu,'2027-01-02'),null);
+  assert.equal(currentStoreFeature({...liveMenu,status:'warning'},checkDate),null);
+  assert.equal(currentStoreFeature({...liveMenu,items:liveMenu.items.map(x=>({...x,missingSince:checkDate}))},checkDate),null);
   assert.equal(currentStoreFeature({...liveMenu,items:liveMenu.items.slice(0,1)},checkDate),null);
   const sushiroFixture = `<!doctype html><html><head><meta property="og:title" content="さんまを楽しむ スシローの秋 | おすすめ一覧"></head><body>
   <h1>さんまを楽しむ スシローの秋</h1><h2>対象商品一覧</h2>
