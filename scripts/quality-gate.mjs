@@ -1,3 +1,5 @@
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import { isCampaignAnnouncement } from '../app/campaign-catalog.js';
 import fs from 'node:fs/promises';
@@ -163,5 +165,25 @@ async function main(){
   console.log(`Quality gate passed. LKG fallbacks: ${report.fallbackChains.join(', ')||'none'}`);
 }
 
-await main();
+// Only resolve a preliminary fallback after the dedicated official parser succeeds.
+export function verifyReconciled(data, previous, today){
+  const gate=data.qualityGate, id=previous?.chain;
+  const row=data.chains.find(c=>c.chain===id);
+  if(!['tokubei','kappasushi'].includes(id)||!gate?.fallbackChains?.includes(id)||
+     !row?.items?.length||row.status!=='ok'||!credibleActiveItems(row,today).length)return false;
+  if(id==='tokubei' && (!row.campaignCoverage?.state || row.campaignCoverage.state!=='complete' ||
+     !row.campaignCatalog?.some(c=>c.sourceUrl===row.officialCampaignUrl && !c.retainedFromPrevious &&
+       c.startDate===row.startDate && c.endDate===row.endDate && c.itemStatus==='parsed')))return false;
+  const findings=[...temporalNormalizationFindings(row,today),...inspectChain(row,previous,today)];
+  if(findings.some(x=>x.severity==='error'))throw new Error(id+' failed final validation: '+JSON.stringify(findings));
+  row.qualityState=findings.length?'verified_with_warnings':'verified';
+  row.qualityCheckedAt=new Date().toISOString();
+  if(findings.length)row.qualityIssues=findings.map(x=>x.code);else delete row.qualityIssues;
+  gate.fallbackChains=gate.fallbackChains.filter(x=>x!==id);
+  gate.reconciledChains=[...(gate.reconciledChains||[]),id];
+  // Preserve quarantined candidates for diagnostics.
+  return true;
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href) await main();
 

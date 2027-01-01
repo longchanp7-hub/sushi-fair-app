@@ -1,3 +1,4 @@
+import {verifyReconciled} from './quality-gate.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -76,6 +77,14 @@ function selfTest(){
  assert.equal(c.items.find(i=>i.name==='蒸しがき')?.price,407);
  assert.equal(c.items.find(i=>i.name==='冬の特選五貫盛り')?.price,1100);
  assert.ok(c.items.every(i=>i.sourceUrl===PUBLISHED&&i.saleStatus==='active'));
+ const checked=make();
+ checked.qualityGate={fallbackChains:['tokubei','sushiro']};
+ const before=structuredClone(checked.chains[0]);
+ assert.equal(verifyReconciled(checked,before,'2026-11-25'),false);
+ Object.assign(checked.chains[0],{fairName:'ぶりと北海祭り',startDate:START,endDate:END});
+ reconcileTokubeiOfficial(checked,'2026-11-25');
+ assert.equal(verifyReconciled(checked,before,'2026-11-25'),true);
+ assert.deepEqual(checked.qualityGate.fallbackChains,['sushiro']);
  const early=make();assert.equal(reconcileTokubeiOfficial(early,'2026-11-09').promoted,false);
  const expired=make();assert.equal(reconcileTokubeiOfficial(expired,'2027-01-12').promoted,false);
  const incomplete=make();incomplete.chains[0].campaignCoverage.state='partial';
@@ -96,7 +105,10 @@ export async function main(argv=process.argv.slice(2)){
    return;
  }
  const data=JSON.parse(await fs.readFile(FAIR,'utf8'));
- const result=reconcileTokubeiOfficial(data,argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst());
+  const previous=structuredClone(data.chains.find(c=>c.chain==='tokubei'));
+ const today=argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst();
+ const result=reconcileTokubeiOfficial(data,today);
+ if(result.promoted)verifyReconciled(data,previous,today);
  // Apply verified seasonal offer facts after all discovery and fallback steps.
  const totomaruCorrections=correctTotomaruOsechi(data);
  const tokubeiCorrections=correctTokubeiFukubukuro(data);

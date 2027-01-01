@@ -1,3 +1,4 @@
+import {verifyReconciled} from './quality-gate.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -86,7 +87,12 @@ export function reconcileKappaLimitedMenu(data, items, today=todayJst()){
     // Wash out stale prior content on fetch failure only after seven days,
     // without implying that the store has no active offers.
     const checked=chain.officialMenuCheckedAt||chain.startDate;
-    if(!chain.endDate&&(!checked||daySpan(checked,today)<=7)&&chain.startDate!==null)return false;
+    if(!chain.endDate&&checked&&daySpan(checked,today)>=0&&daySpan(checked,today)<=7&&
+       chain.items?.some(x=>!x.endDate||x.endDate>=today)){
+      chain.status='warning';
+      chain.message='公式メニューを再取得できなかったため、前回確認した商品を表示しています。';
+      return false;
+    }
     if(chain.endDate&&chain.endDate>=today)return false;
   }
   const rows=items||[];
@@ -310,6 +316,11 @@ function selfTest(){
   assert.match(refreshed.chains[0].representativeImageUrl,/11368/);
   assert.equal(refreshed.chains[0].officialMenuCheckedAt,day);
   assert.equal(reconcileKappaLimitedMenu(refreshed,null,day),false,'Do not erase a recently verified sale on temporary fetch failure');
+  refreshed.chains[0].startDate=null;
+  refreshed.chains[0].endDate=null;
+  assert.equal(reconcileKappaLimitedMenu(refreshed,null,day),false);
+  assert.equal(refreshed.chains[0].status,'warning');
+  assert.ok(refreshed.chains[0].items.length);
   const staleOld=mk();
   assert.equal(reconcileKappaLimitedMenu(staleOld,null,day),true);
   assert.equal(staleOld.chains[0].status,'warning');
@@ -321,6 +332,7 @@ function selfTest(){
 export async function main(argv=process.argv.slice(2)){
   if(argv.includes('--self-test'))return selfTest();
   const data=JSON.parse(await fs.readFile(FAIR,'utf8'));
+  const previous=structuredClone(data.chains.find(c=>c.chain==='kappasushi'));
   const today=argv.includes('--today')?argv[argv.indexOf('--today')+1]:todayJst();
   const result=reconcileKappaOfficial(data,today);
   if(!result.promoted){
@@ -329,6 +341,8 @@ export async function main(argv=process.argv.slice(2)){
     catch(error){console.warn('::warning title=Kappa official limited menu::'+error.message);}
     result.officialLimitedMenu=reconcileKappaLimitedMenu(data,items,today);
   }
+  if(result.promoted || (result.officialLimitedMenu && data.chains.find(c=>c.chain==='kappasushi')?.officialMenuCheckedAt===today))
+    verifyReconciled(data,previous,today);
   await fs.writeFile(FAIR,JSON.stringify(data,null,2)+'\n');
   console.log('Kappa official release reconciliation: '+JSON.stringify(result));
 }

@@ -289,10 +289,15 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
     if (href && /\/campaign\/detail\.php\?id=\d+/.test(href)) urls.push(href);
   });
   const unique = uniqueSushiroCampaignUrls(urls).slice(0, 24);
+  // A reviewed image feature can move off the index before its products sell out.
+  // Require the live article and matching current store evidence on every run.
+  if(today>='2026-12-26' && dayDistance(today,'2026-12-26')<=60 &&
+     chain.status==='ok' && chain.items?.some(x=>x.startDate==='2026-12-26'&&x.lastSeenAt===today&&x.selloutLimited) &&
+     !unique.some(url=>sushiroCampaignId(url)===sushiroCampaignId(JOBTUNE_URL)))unique.push(JOBTUNE_URL);
   const candidates = [];
   for (let offset = 0; offset < unique.length; offset += 4) {
     const batch = await Promise.all(unique.slice(offset, offset + 4).map(async url => {
-      try { return parseSushiroDetail(await fetchHtml(url, 1), url, today, chain.status==='ok' ? chain.items || [] : []); }
+      try { return parseSushiroDetail(await fetchHtml(url, sushiroCampaignId(url)===sushiroCampaignId(JOBTUNE_URL)?2:1), url, today, chain.status==='ok' ? chain.items || [] : []); }
       catch { return null; }
     }));
     candidates.push(...batch.filter(Boolean));

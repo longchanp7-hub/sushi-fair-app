@@ -147,6 +147,12 @@ export function parseDetail(html,entry,chain,today=catalogToday()){
  const texts=entry.fromOfficialList?[entry.indexText,...periods,`${heading} ${meta}`]:[...periods,entry.indexText,`${heading} ${meta}`,...lines.slice(0,45)];
  for(const text of texts){const r=parseDates(text,year);if(r.startDate||r.endDate){range=r;break;}}
  const body=lines.join(' ');
+ if(entry.directWinterCheck){
+   if(!/ぶりと北海祭り/.test(heading+' '+meta+' '+body)||!body.includes('全19品')||
+      range.startDate!=='2026-11-10'||range.endDate!=='2027-01-11'||/早期終了|販売を終了/.test(body))
+     throw new Error('Winter notice no longer matches the reviewed release');
+   title='ぶりと北海祭り';
+ }
  if(chain==='kappasushi'&&entry.sourceUrl===KAPPA_SET_URL){
   const saleLine=lines.find(line=>/販売期間/.test(line)&&/10月22日/.test(line)&&/10月25日/.test(line));
   const rangeFromSale=saleLine?parseDates(saleLine,2026):null;
@@ -255,6 +261,12 @@ async function attachTokubeiRows(rows,today,fetcher){
 export async function collectChain(chain,previous=[],today=catalogToday(),fetcher=get,previousAnchors={}){
  const attemptedAt=new Date().toISOString(),indexResults=[],entries=new Map(),failures=[];
  for(const url of SOURCES[chain].indices){try{const html=await fetcher(url),links=discoverIndex(html,url,chain);if(!links.length)throw new Error('No announcement links: index structure may have changed');indexResults.push({url,status:'ok',count:links.length});for(const e of links){const id=e.identity||e.sourceUrl,old=entries.get(id);if(!old||e.indexText.length>old.indexText.length)entries.set(id,e);}}catch(e){indexResults.push({url,status:'failed',error:e.message});failures.push({url,error:e.message});}}
+ // Keep checking the dated notice while it is valid, even after it leaves the news list.
+ const winter='https://www.nigirinotokubei.com/info/11410';
+ if(chain==='tokubei' && today>='2026-11-10' && today<='2027-01-11' &&
+    ![...entries.values()].some(e=>canonical(e.sourceUrl)===winter)){
+   entries.set(winter,{sourceUrl:winter,indexText:'',fairName:'',publishedAt:null,directWinterCheck:true});
+ }
  const inventory=[],rows=[],now=Date.parse(attemptedAt),all=[],firstObserved={...previousAnchors};
  for(const e of entries.values()){const reason=entryExclusion(e,previous,today);if(reason)inventory.push({...e,excludedReason:reason});else all.push(e);}
  if(all.length>MAX_DETAILS)throw new Error(`${chain}: ${all.length} in-scope links exceed scan limit ${MAX_DETAILS}; coverage is not complete`);
