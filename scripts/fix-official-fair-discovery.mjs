@@ -30,7 +30,7 @@ function dayDistance(a, b) {
   return Math.round((new Date(`${a}T00:00:00+09:00`) - new Date(`${b}T00:00:00+09:00`)) / 86_400_000);
 }
 
-async function fetchHtml(url, attempts = 2) {
+async function fetchHtml(url, attempts = 2, onResponse) {
   let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
@@ -39,7 +39,9 @@ async function fetchHtml(url, attempts = 2) {
         headers:{ 'user-agent':UA, 'accept-language':'ja-JP,ja;q=0.9', 'cache-control':'no-cache' },
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return await response.text();
+      const html=await response.text();
+      onResponse?.(response);
+      return html;
     } catch (error) {
       lastError = error;
       if (attempt < attempts) await new Promise(resolve => setTimeout(resolve, 700 * attempt));
@@ -280,6 +282,22 @@ async function enrichSushiroCollaboration(candidates, today) {
   }
 }
 
+// A retired TV feature redirects to the news index. Never treat that index
+// as a campaign or extrapolate store-only prices to the whole country.
+function currentStoreFeature(chain,today){
+  if(chain.status!=='ok'||chain.fairName!=='フェア商品'||!isSushiroMenuUrl(chain.sourceUrl))return null;
+  const live=(chain.items||[]).filter(x=>x.scrapeStatus==='ok'&&!x.missingSince&&
+    x.lastSeenAt===today&&x.sourceUrl===chain.sourceUrl&&x.priceScope==='reference_store'&&
+    x.startDate&&x.startDate<=today&&activeItem(x,today)&&x.price>0&&x.imageUrl);
+  const matched=live.filter(x=>x.startDate==='2026-12-26'&&x.selloutLimited&&
+    JOBTUNE_PANELS.some(([name,,qty])=>name===x.name&&qty===x.plannedQuantityMan));
+  if(new Set(matched.map(x=>x.name)).size<2||new Set(live.map(x=>x.name)).size<6)return null;
+  return {...chain,fairName:'期間限定メニュー（'+matched[0].name+' ほか）',
+    fairNameSource:'reference_store_menu',startDate:null,endDate:null,
+    officialCampaignTitle:null,officialCampaignUrl:chain.sourceUrl,
+    message:'特集ページの掲載を確認できないため、代表店の公式メニューを表示しています。販売期間は商品ごとに異なります。'};
+}
+
 async function discoverSushiro(chain, today = jstTodayKey()) {
   const indexHtml = await fetchHtml(SUSHIRO_INDEX);
   const $ = cheerio.load(indexHtml);
@@ -289,6 +307,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
     if (href && /\/campaign\/detail\.php\?id=\d+/.test(href)) urls.push(href);
   });
   const unique = uniqueSushiroCampaignUrls(urls).slice(0, 24);
+  let retiredFeature=false;
   // A reviewed image feature can move off the index before its products sell out.
   // Require the live article and matching current store evidence on every run.
   if(today>='2026-12-26' && dayDistance(today,'2026-12-26')<=60 &&
@@ -297,7 +316,14 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
   const candidates = [];
   for (let offset = 0; offset < unique.length; offset += 4) {
     const batch = await Promise.all(unique.slice(offset, offset + 4).map(async url => {
-      try { return parseSushiroDetail(await fetchHtml(url, sushiroCampaignId(url)===sushiroCampaignId(JOBTUNE_URL)?2:1), url, today, chain.status==='ok' ? chain.items || [] : []); }
+      try {
+        const reviewed=sushiroCampaignId(url)===sushiroCampaignId(JOBTUNE_URL);
+        const html=await fetchHtml(url,reviewed?2:1,response=>{
+          if(reviewed&&response.redirected&&/^https:\/\/www\.akindo-sushiro\.co\.jp\/news\/?$/.test(response.url))retiredFeature=true;
+        });
+        if(reviewed&&retiredFeature)return null;
+        return parseSushiroDetail(html,url,today,chain.status==='ok'?chain.items||[]:[]);
+      }
       catch { return null; }
     }));
     candidates.push(...batch.filter(Boolean));
@@ -306,7 +332,7 @@ async function discoverSushiro(chain, today = jstTodayKey()) {
   await enrichSushiroCollaboration(distinct, today);
   const main = distinct.filter(candidate => candidate.category === 'fair' && candidate.campaignPhase !== 'upcoming')
     .sort((a,b)=>String(b.startDate || '').localeCompare(String(a.startDate || '')));
-  if (!main.length) return { ...chain, campaigns:distinct };
+  if (!main.length) return { ...((retiredFeature&&currentStoreFeature(chain,today))||chain), campaigns:distinct };
   // Collaboration items are verified by their own store-local campaign, not the generic menu parser.
   const existing = (chain.items || []).filter(item => activeItem(item, today) && !/ポムポムプリン/.test(item.name || ''));
   const items = uniqItems([...existing, ...main.flatMap(candidate => candidate.items)]);
@@ -580,6 +606,15 @@ async function discoverKura(chain, today = jstTodayKey()) {
 }
 
 function runSelfTests() {
+  const checkDate='2027-01-01';
+  const checkUrl='https://www.akindo-sushiro.co.jp/menu/menu_detail/?s_id=179';
+  const liveMenu={status:'ok',sourceUrl:checkUrl,fairName:'フェア商品',
+    items:JOBTUNE_PANELS.map(([name,n,plannedQuantityMan])=>({name,plannedQuantityMan,price:110,
+      priceScope:'reference_store',startDate:'2026-12-26',selloutLimited:true,lastSeenAt:checkDate,
+      scrapeStatus:'ok',sourceUrl:checkUrl,imageUrl:jobtunePanel(n)}))};
+  assert.equal(currentStoreFeature(liveMenu,checkDate).officialCampaignUrl,checkUrl);
+  assert.equal(currentStoreFeature(liveMenu,'2027-01-02'),null);
+  assert.equal(currentStoreFeature({...liveMenu,items:liveMenu.items.slice(0,1)},checkDate),null);
   const sushiroFixture = `<!doctype html><html><head><meta property="og:title" content="さんまを楽しむ スシローの秋 | おすすめ一覧"></head><body>
   <h1>さんまを楽しむ スシローの秋</h1><h2>対象商品一覧</h2>
   <p>店舗によって価格が異なります。</p><p>国産 さんま 180円(税込)〜 ※通常販売商品です。</p><p>秋の山海の幸 天ぷら盛り 430円(税込)〜</p>

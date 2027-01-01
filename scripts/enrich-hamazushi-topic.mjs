@@ -152,6 +152,10 @@ async function main() {
   if (index < 0) throw new Error('Hamazushi chain row missing');
   const chain = data.chains[index];
 
+  if (!chain.officialCampaignUrl && chain.status==='warning') {
+    console.warn('::warning::Skipping shared prices because no current Hamazushi topic was verified');
+    return;
+  }
   let campaignUrl;
   try { campaignUrl = new URL(chain.officialCampaignUrl); } catch {}
   if (!campaignUrl || campaignUrl.protocol !== 'https:' || !HAMAZUSHI_HOSTS.has(campaignUrl.hostname) || !campaignUrl.pathname.startsWith('/topics/')) {

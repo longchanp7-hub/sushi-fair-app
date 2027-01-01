@@ -97,7 +97,7 @@ function parseStartDate(value, today = jstTodayKey()) {
   const month = Number(short[1]);
   const todayYear = Number(today.slice(0, 4));
   const todayMonth = Number(today.slice(5, 7));
-  const year = month + 6 < todayMonth ? todayYear + 1 : todayYear;
+  const year = month + 6 < todayMonth ? todayYear + 1 : month > todayMonth + 6 ? todayYear - 1 : todayYear;
   return isoDate(year, month, Number(short[2]));
 }
 
@@ -390,9 +390,17 @@ async function discoverCurrentTopic(today = jstTodayKey()) {
   const archive = new URL(`${year}.html`, TOPICS).href;
   const urls = new Set();
 
-  for (const indexUrl of [HOME, archive]) {
+  const priorYear=year-1;
+  const includePrior=today.slice(5,7)==='01';
+  const indices=[HOME,archive];
+  if(includePrior)indices.push(new URL(priorYear+'.html',TOPICS).href);
+  for (const indexUrl of indices) {
     try {
-      for (const url of discoverTopicLinks(await fetchHtml(indexUrl), indexUrl, year)) urls.add(url);
+      const html=await fetchHtml(indexUrl);
+      for (const url of discoverTopicLinks(html,indexUrl,year)) urls.add(url);
+      if(includePrior)for(const url of discoverTopicLinks(html,indexUrl,priorYear)){
+        if(url.includes('/topics/'+priorYear+'/12'))urls.add(url);
+      }
     } catch (error) {
       console.warn(`Hamazushi topic index unavailable (${indexUrl}): ${error.message}`);
     }
@@ -471,6 +479,9 @@ function applyTopic(chain, topic, supplemental = []) {
 }
 
 function runSelfTests() {
+  assert.equal(parseStartDate('12月22日（火）より開催','2027-01-01'),'2026-12-22');
+  assert.equal(parseStartDate('1月5日から開催','2026-12-31'),'2027-01-05');
+  assert.equal(parseStartDate('2025年12月22日より開催','2027-01-01'),'2025-12-22');
   const fixture = `<!doctype html><html><head>
     <meta property="og:title" content="とろけるような味わいの中とろが今だけ100円（税込110円）！「はま寿司の中とろ100円と大漁！旨ねた祭り」開催！">
     <meta property="og:image" content="/assets/current.jpg">
